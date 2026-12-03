@@ -369,6 +369,24 @@ Default resources are used to generate the names of the taxonomies. The language
 
 You can rename the taxonomies. You should create for each languge a different / new value to overwrite the default ones filled from resources.
 
+### Empty terms
+
+Since version 3.4, the checkbox **Clean categories at sync** (Carerix → Settings, under *Job post settings*) decides whether the plugin removes terms that no vacancy uses any more.
+
+- **Off:** the plugin removes no categories, locations, functions or other vacancy terms. Their IDs stay the same, so menus and filters that point at them keep working.
+- **On:** empty categories are removed at each sync, and other empty vacancy terms every hour. A term with a description, a subcategory or a draft vacancy is kept.
+
+To keep a term the plugin would otherwise remove, use the filter `cxwordpress_clear_taxonomies_delete_term`:
+
+```php
+add_filter('cxwordpress_clear_taxonomies_delete_term', function (bool $delete, WP_Term $term) : bool {
+    if (get_term_meta($term->term_id, 'image', true)) {
+        return false; // keep terms that have an image
+    }
+    return $delete;
+}, 10, 2);
+```
+
 
 
 ## Job Alert Subscription
