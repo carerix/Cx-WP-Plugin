@@ -618,7 +618,25 @@ https://yoursite.com/pubid/123/apply?cx_applysource=Google&cx_applytags=jobboard
 
 > [!Note]
 > - These values are stored in a 30-day cookie.
-> - They auto-apply to all applications from the same candidate.
+> - They are cleared after a successful application.
+
+### Set the source with JavaScript
+Go to **WP Admin → Carerix → Settings → Conversion tracking**. You can copy the code examples from that page. `cx` is loaded at the bottom of the page, so use it after the page has loaded.
+
+- `cx.setApplySource("linkedin")` and `cx.setApplyTags("paid,regionA")` set the source and the tags. An empty value is ignored.
+- `cx.getGaClientIDWithTimestamp()` gives the visitor's own Google Analytics Client ID. It is empty when the visitor refused analytics cookies.
+
+To store the Client ID in the match, put this in "Trackingcode vacancy apply page":
+```html
+<script>
+document.addEventListener("click", function (e) {
+  if (e.target.closest("#apply_button")) {
+    cx.setApplySource(cx.getGaClientIDWithTimestamp());
+  }
+}, true);
+</script>
+```
+It replaces a source that came from a link.
 
 ### Match Details in Carerix
 
