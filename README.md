@@ -814,6 +814,13 @@ Perhaps you have moved jobs to the trash. Remove them permanently from the trash
 
 Make sure to do a full jobs sync by clicking on the “**Enforce full sync of all items from Carerix**” button.
 
+### A Carerix notice says that vacancies are still on this website
+The plugin removes vacancies that are no longer live in Carerix. To be safe, it stops in two situations and shows a notice:
+* **Many vacancies at once** (more than 10, or 10% when that is more): check if the number is right. Then click “**Enforce full sync of all items from Carerix**” to remove them.
+* **No live vacancies in Carerix for a medium channel:** nothing is removed, also not by a full sync. Check the publications in Carerix. Is it right that there are none? Then delete the posts yourself under **Posts**.
+
+Vacancies that ended or were deleted in Carerix are always removed at the next sync.
+
 ### Can I create a custom text confirmation or confirmation page?
 Yes, follow these steps:
 1. Go to **Wordpress Dashboard** → **Carerix** → **Applicaton Forms** and open the desired form
