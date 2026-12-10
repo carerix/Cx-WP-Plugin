@@ -50,8 +50,7 @@ The Carerix WordPress plugin is the connection between the Carerix application a
 4. [Advanced Features](#4-advanced-features)
    - [Diagnostics](#diagnostics)
    - [Multilingual Websites](#multilingual-websites)
-   - [Without multilingual plugin](#without-multilingual-plugin)
-   - [Special multilingual jobs](#special-multilingual-jobs)
+   - [Several languages without WPML](#several-languages-without-wpml)
    - [Featured vacancies](#featured-vacancies)
    - [Google for Jobs](#google-for-jobs)
    - [Web analytics](#web-analytics)
@@ -179,59 +178,58 @@ Still getting spam with the internal engine? Switch to Google reCAPTCHA v3. It s
 
 ## Sources
 
-Configure how vacancies appear on your site:
-1. Template layout
-2. Apply form selection
-3. Medium settings
-4. Location display options
+A source decides which vacancies come from Carerix and how they look on your site: which Carerix medium channels to fetch, which application form to use, and the title, URL and layout of the vacancy pages. Most sites need one source, which is ready after installation. You find them under **Carerix → Sources**.
 
 > [!TIP]
-> Use different mediums (web, web2, etc.) to separate vacancy flows, see [Extra Mediums](#extra-mediums)
-
-### Configuring a Job source
+> Use different medium channels (`web`, `web2`, etc.) to separate vacancy flows, see [Extra Mediums](#extra-mediums)
 
 ### Adding New Source
-1. Click `Add New` button
-2. Configure settings
-3. Click `Synchronize` to update
+1. Go to **Carerix → Sources**, tab **Jobs**, and click **Add new**
+2. Fill in the settings below
+3. Click **Save Changes**. The plugin saves the source and syncs its vacancies right away. Keep the page open until it is done.
 
-> [!note] 
-> - Deleting sources keeps existing job posts
-> - Changes require synchronization to become effective
+> [!note]
+> When you delete a source, the plugin asks whether to delete its vacancy posts too.
 
 ### Source Settings
 | Setting | Description |
 |-------|-------------|
-| Source name | Identifier for the source configuration |
-| Publications Details Options | Select a form and fill in the Medium (or leave blank for the default 'web') |
-| Apply Form | Select the application form for this source |
-| Title - Location | Toggle work location display in title |
-| Alternative Feed Parameters | Set custom medium code for different vacancy sets |
-| Header and Footer | Add content using shortcodes |
-| Excerpt | Custom summary for listings and previews |
-| Details Body | Content structure using|
+| Source Name | Name of the source, for yourself |
+| Choose Medium Channels for fetching Job Publications | The Carerix medium channels to fetch vacancies from, see [Medium](#medium) |
+| Application form to use | The application form for vacancies of this source |
+| Create Job Post Title as | `Title` or `Title - Location` |
+| Job Post Slug structure | How the URL of a vacancy is built |
+| Publication Excerpt | Short summary for lists and previews |
+| Publication Details Header, Body and Footer | The layout of the vacancy page |
 
-Use the [Shortcodes for Sources](#shortcodes-used-in-sources) in combination with Html to create your own template.
+Use the [Shortcodes for Sources](#shortcodes-used-in-sources) in combination with HTML to create your own template.
 
 ## Medium
-Select a Form and Fill in the Medium (or leave blank for the default 'web').
+Under "Choose Medium Channels for fetching Job Publications" you tick the medium channels this source fetches. The list is read live from your Carerix app:
+* Only channels that are **Active** in Carerix are listed.
+* A code may only contain letters, digits, underscores and hyphens. A channel with other characters is shown, but you can't tick it.
+* The default channel is **.Own website** with code `web`. If you tick nothing, `web` is used.
+* Missing a channel? Check in Carerix (**Maintenance → Media**) that it exists and is Active.
+* Tick **Publish as HTML** on the medium in Carerix to keep the formatting of the vacancy texts.
+
+The **Medium channel** column on the Sources page shows which channels each source fetches. On a multilingual site it also shows the language of each channel. A channel in red, marked "not active in Carerix", doesn't exist in Carerix or isn't active. Its vacancies won't sync until you set it up in Carerix.
 
 > [!NOTE]
-> You can leave the main medium (`web`) blank in plugin settings
+> Use a hyphen in a medium code only for a language, like `web-en`. The plugin reads every hyphen followed by two letters as a language.
+> - Correct: `webagency2`
+> - Incorrect: `web-agency2`
 
 ## Extra Mediums
-You can show a extra or different 'job flow' on the website. For example, a list of ZZP projects or jobs per establishment, all published to medium 'web2'.
-You can do this by publishing to a different medium. You use this medium as follows:
+You can show an extra 'job flow' on the website. For example, a list of ZZP projects or jobs per establishment, all published to medium 'web2'.
 
 ### In Carerix
-1. Create a new medium (e.g. `web2`)
-2. Publish test job using new medium
+1. Create a new medium (e.g. `web2`) and set it to Active
+2. Publish a test job to the new medium
 
 ### In WordPress
-1. Go to: `Carerix Plugin → Settings → Sources`
-2. Add new source
-3. Set as medium parameter: (e.g. `medium=web2`)
-4. Save changes
+1. Go to **Carerix → Sources** and click **Add new**
+2. Tick the new channel (e.g. `web2`)
+3. Click **Save Changes**
 
 ### What Happens
 - Plugin creates new job category matching medium name
@@ -528,7 +526,7 @@ You can review the 'active job publications' but also the available 'medium code
 #### WPML Installation & Configuration
 1. Install and activate WPML plugin
 2. Go to **wp-admin → WPML → Languages**
-3. Set default language to **Dutch**
+3. Set your default language (any language works; the example below uses Dutch)
 4. Configure as desired for your site needs
 5. Go to **WPML → Languages → Edit languages** and verify these languages exist:
 
@@ -543,10 +541,11 @@ You can review the 'active job publications' but also the available 'medium code
 - Delete all existing job posts and empty trash (important!)
 
 #### Carerix Setup
-1. Find your Dutch job publication medium code via **Maintenance → Media** (usually "web")
-2. Create new medium with code format: `[original-code]-XX` where XX is the ICU Locale language code
-   - Example: "web" becomes "web-en" for English
-3. Copy settings from Dutch medium but give it a clear English name for recruiters
+The default WPML language uses the base medium (usually `web`). Every other language uses the base code plus `-` and the WPML language code, e.g. `web-en` for English or `web-de` for German.
+1. Find your base medium code via **Maintenance → Media** (usually "web")
+2. For each language other than the default, create a medium `web-XX`, where XX is the WPML language code, and set it to **Active**
+3. Copy settings from the base medium but give it a clear name for recruiters
+
 
 #### Publishing Jobs
 1. **First publication (Dutch)**: Use original medium (e.g., "web")
@@ -556,54 +555,21 @@ You can review the 'active job publications' but also the available 'medium code
    - **Important**: Ensure publication contains texts in the 2nd language
 
 #### WordPress Sync
-1. Go to **wp-admin → CX WP Plugin → Settings**
-2. Click **"Enforce full sync of all items from Carerix"**
-3. In WordPress posts list, you can see which posts are published in which language
+1. Go to **Carerix → Sources**, open the source and tick only the base channel (e.g. `web`). The language channels (`web-en`, ...) are fetched automatically for every WPML language.
+2. Click **Save Changes**, or go to **Carerix → Settings** and click **"Enforce full sync of all items from Carerix"**
+3. In the WordPress posts list, you can see which posts are published in which language
+
+The **Medium channel** column on the Sources page flags a language medium that is missing or not active in Carerix, for example a forgotten `web-en`.
 
 > **Note**: After initial setup, sync happens automatically every 10 minutes.
 
-## Without multilingual plugin
-> [!Important]
-> You can do steps below only in case when WPML plugin is NOT installed. If you have WPML plugin please skip this section!
+## Several languages without WPML
+Without WPML you can still show vacancies in more than one language, for example a Dutch site with some English vacancies.
 
-You can also show jobs from different languages ​​(different mediums) without multilingual plugin:
+1. In Carerix, create a medium per language (e.g. `web-en`), set it to Active, and publish the vacancies in that language to it.
+2. In WordPress, tick the channels in a source: `web` and `web-en` together in one source, or one source per language.
 
-1. Create a medium (per language) a separate job to feed source,
-2. On Set Feed Source Parameters Add `medium=web` and as parameter behind `/cxtools/wp_feed.php?`
-3. You now have several job feeds, jobs are created as separate jobs in the'd really rather know categories. The page is created only displays the jobs with the medium 'and web.
-
-
-## Special multilingual jobs
-Do you want to display job postings in multiple languages on your website? This guide explains how to configure multilingual job publications while keeping your main website in a single language.
-
-### Configuration 
-1. Carerix:
-   - Create/verify language-specific mediums (e.g., 'web-en' for English)
-   - Create job publications using these mediums
-
-<!--
-RUBEN: Ik weet niet zeker of dit nog steeds zo werkt. Sinds een tijdje heeft WP een hoofdsetting “Site Language” (WP Dash → Settings → General). In principe volgen alle plugins (waaronder de CX WP Plugin) die setting. Mogelijk dat een mediumcode met een taal code (zoals “web-fr”) dan Frans afdwingt voor de desbetreffende publicaties (vacature-posts). Het gaat dan inderdaad om de vacature-labels (introductie, aanbod, solliciteren bij etc) en de labels van het solliciatieformulier. Maar dat moet voor de zekerheid getest worden.
-
-Daarnaast ondersteunt de CX WP Plugin de WPML plugin voor multilingal sites + vacatures. Mediumcode medium=web|web-en is daarbij overbodig omdat de CX WP Plugin de mediumcode taalextensies baseert op de geconfigureerde talen in WPML.
--->
-
-
-2. WordPress Plugin:
-   - Add new source in plugin settings
-   - Set feed parameter: `medium=web|web-en` (replace web-en with your language code)
-
-### Examples
-- Dutch + English: `medium=web|web-en`
-- Dutch + German: `medium=web|web-de`
-- All: `medium=web|web-en|web-de`
-
-> [!NOTE]
-> - Headers auto-generate in medium's language
-> - Use dashes (-) only for language codes
-> - Correct: `webagency2`
-> - Incorrect: `web-agency2`
-> 
-> Medium codes with dashes will be interpreted as language indicators, resulting in language-specific formatting.
+The vacancy headings (Introduction, Offer, etc.) follow the language of the medium code: a vacancy from `web-en` gets English headings. The application form follows the site language. To set the language of a form yourself, use [`form-language`](#form-language).
 
 
 ## Featured vacancies
