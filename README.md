@@ -324,7 +324,7 @@ Place `[cx_company_logo]` where you want it in the vacancy template, for example
 
 Without a logo the shortcode shows nothing.
 
-### Google for Jobs
+### In Google for Jobs
 With **Enable Google For Jobs support** on, a public vacancy also sends the client's logo to Google. An anonymous vacancy keeps using the replacement name and logo you set under **Carerix → Settings → Google for jobs**. Those never show through `[cx_company_logo]`.
 
 ### The image
