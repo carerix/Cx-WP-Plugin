@@ -47,6 +47,8 @@ The Carerix WordPress plugin is the connection between the Carerix application a
    - [Shortcodes Reference](#shortcodes-reference)
    - [Taxonomies](#taxonomies)
    - [Job Alert Subscription](#job-alert-subscription)
+   - [Newsletter Subscription](#newsletter-subscription)
+   - [The page after the activation link](#the-page-after-the-activation-link)
 4. [Advanced Features](#4-advanced-features)
    - [Diagnostics](#diagnostics)
    - [Multilingual Websites](#multilingual-websites)
@@ -388,7 +390,6 @@ The following shortcodes are no longer supported:
 - [cx_rss_for_all]
 - [cx_print_link]
 - [cx_login_form]
-- [cx_newsletter_subscription]
 - [cx_social_icons]
 - [cx_vacancy_number]
 - [cx_rss_for_category]
@@ -397,6 +398,8 @@ The following shortcodes are no longer supported:
 Shortcodes for [Application Form](#application-forms)
 \
 Shortcode for the [Job Alert Subscription](#job-alert-subscription)
+\
+Shortcode for the [Newsletter Subscription](#newsletter-subscription)
 \
 Shortcode for [Google for Jobs](#google-for-jobs-shortcode)
 
@@ -447,8 +450,9 @@ In WordPress you can show a form for job alerts (vacancy subscription). When can
 For the following instructions you need to have Admin rights in Carerix and be familiar with [Carerix Table](https://help.carerix.com/en/articles/1810726) editing.
 
 1. Setup in Carerix: [See Job Alert guide](https://help.carerix.com/en/articles/1954170)
-2. Required email templates: `web-subscribe`, `jobalert`
-3. Create a standalone Job Alert Subscription page, use this shortcode on a regular WordPress page (don't forget to edit the parameters):
+2. Required email templates: `web-subscribe`, `jobalert`. Without an active `web-subscribe` the form is not shown: the page shows a short instruction instead.
+3. Fill in the template part `activateSubscriptionDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
+4. Create a standalone Job Alert Subscription page, use this shortcode on a regular WordPress page (don't forget to edit the parameters):
 
 ```
 [cx_job_alert_subscription
@@ -465,7 +469,7 @@ For the following instructions you need to have Admin rights in Carerix and be f
 > Maximum of 3 elements per row. More than 3 elements will fall back to full-width rendering.<BR>
 > <BR>
 > You need to **enable the Flexbox layout**: <BR>
-> `WP Dashboard` → `CX WP Plugin` → `Application Forms` → `General Forms Settings` → `CSS flexbox layout`
+> `Carerix` → `Application Forms` → `General Forms Settings` → `CSS layout` → `Flexbox layout`
 
 ### Form Fields
 - Email address
@@ -475,7 +479,7 @@ For the following instructions you need to have Admin rights in Carerix and be f
 - Three region preferences (provinces/counties/departments)
 - Two function group preferences with optional business-line selector
 - GDPR agreement checkbox
-- Captcha anti-abuse system
+- Captcha, see [Reducing spam with Captcha](#reducing-spam-with-captcha)
 
 
 
@@ -501,7 +505,65 @@ Access Carerix Tables to customize dropdown options for the Job Alert:
    - Enable desired groups and connect to business lines
    - Disable "not for web" for groups to display
 
-After modifying tables, clear cache: **Dashboard → Carerix → Application Forms → Settings → Clear DataNodes cache**
+After modifying tables, clear cache: **Carerix → Application Forms → General Forms Settings → Refresh datanodes cache**
+
+
+## Newsletter Subscription
+In WordPress you can show a signup form for a newsletter in Carerix. Someone who signs up first gets an email, and only becomes a subscriber after clicking the link in it.
+
+For the following instructions you need Admin rights in Carerix.
+
+1. Create the newsletter in Carerix and note its ID.
+2. Required email template: `web-subscribe-nl`. Install it via **Maintenance → Templates → Library** and set it to active. Without it the form is not shown: the page shows a short instruction instead, so nobody signs up for an email that can't be sent.
+3. Fill in the template part `activateNewsletterDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
+4. Put the shortcode on a regular WordPress page:
+
+```
+[cx_newsletter_subscription newsletterID="1"]
+
+[cx_newsletter_subscription newsletterID="1" form-language="en"]
+```
+
+| Parameter | Description |
+|---|---|
+| `newsletterID` | **Required.** The ID of the newsletter in Carerix |
+| `form-language` | The language of the form and of the confirmation email, see [Form language](#form-language) |
+
+The email language is only set for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
+
+The newsletter box on the application form sends the same confirmation email with `web-subscribe-nl`.
+
+### Form Fields
+- Email address (required)
+- First name
+- Last name (required)
+- Captcha, see [Reducing spam with Captcha](#reducing-spam-with-captcha)
+
+### Subscription Process
+1. Visitor submits the form
+2. Receives a confirmation email
+3. Clicks the activation link in that email
+4. Is now a subscriber of the newsletter
+
+## The page after the activation link
+The activation link in both confirmation emails opens a page in Carerix. What that page shows comes from a template part, which you set in **Maintenance → Settings → Template parts**:
+
+| Signup form | When it worked | When it failed |
+|---|---|---|
+| Job alert | `activateSubscriptionDoneMessage` | `activateSubscriptionFailedMessage` |
+| Newsletter | `activateNewsletterDoneMessage` | `activateNewsletterFailedMessage` |
+
+An empty template part gives a blank page, which looks like the signup failed. Fill it in one of two ways.
+
+**Show a message on that page:**
+```
+Thank you, your subscription is confirmed.
+```
+
+**Send the visitor to a page on your own website:**
+```
+<cx:header name="Refresh" value="0; URL=https://yoursite.com/thank-you/"/>Thank you, your subscription is confirmed.
+```
 
 
 # 4. Advanced Features
