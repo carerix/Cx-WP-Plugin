@@ -46,6 +46,7 @@ The Carerix WordPress plugin is the connection between the Carerix application a
    - [Medium](#medium)
    - [Application Forms](#application-forms)
    - [Recruiter photo](#recruiter-photo)
+   - [Company logo](#company-logo)
    - [Shortcodes Reference](#shortcodes-reference)
    - [Taxonomies](#taxonomies)
    - [Job Alert Subscription](#job-alert-subscription)
@@ -290,6 +291,52 @@ Photos are copied into your WordPress media library, so they load from your own 
 * Not supported on a WordPress multisite network.
 
 
+## Company logo
+The logo of the client a vacancy is for can be shown on the vacancy page and sent to Google for Jobs. Recruiters manage it in Carerix. Nobody needs to log into WordPress.
+
+### Switching it on
+Go to **Carerix → Settings**, section **Job post settings**, tick **Company logo** and save. It is off by default and marked **Beta**. The first sync after switching it on checks all vacancies, so it takes longer than usual.
+
+### Where the logo comes from in Carerix
+The plugin looks for an attachment whose type has the tag **LogoTag**. The name of that type differs per Carerix app, for example "Logo" or "Bedrijfs-logo".
+1. **On the job order first.** Use this when one vacancy needs another logo than the company, for example for a department or a brand.
+2. **Otherwise on the company.** Add the logo once to the company, and every vacancy for that company uses it.
+
+### When a vacancy gets no logo
+A logo is only shown when all of these are true:
+* **Company logo** is on;
+* the vacancy is not anonymous in Carerix;
+* **Always publish jobs anonymously** (**Carerix → Settings → Google for jobs**) is off.
+
+Otherwise the vacancy shows no logo, on your site and in Google, and the plugin removes the stored file.
+
+The company name `[cx_organization]` only follows the Carerix anonymous setting. The logo is stricter, because a file in the media library can be found even when no page shows it. Want the name hidden too when you publish anonymously? Leave `[cx_organization]` out of your vacancy template.
+
+### Showing the logo
+Place `[cx_company_logo]` where you want it in the vacancy template, for example `[cx_company_logo size="medium" class="client-logo"]`.
+
+| Parameter | Description |
+|---|---|
+| `size` | Any WordPress image size. Default: `medium` |
+| `class` | Extra CSS classes |
+| `alt` | Alt text. Default: the company name |
+| `raw` | `yes` gives only the image address, for your own `<img src="">` |
+
+Without a logo the shortcode shows nothing.
+
+### Google for Jobs
+With **Enable Google For Jobs support** on, a public vacancy also sends the client's logo to Google. An anonymous vacancy keeps using the replacement name and logo you set under **Carerix → Settings → Google for jobs**. Those never show through `[cx_company_logo]`.
+
+### The image
+The logo is copied into your media library and made to fit 600 by 600 pixels. A transparent background stays transparent. For Google the plugin makes a separate copy on white that meets Google's size rules. Your pages keep the original shape.
+
+### Good to know
+* File types: Carerix shows JPG, PNG and GIF; the plugin also accepts WebP. Use a transparent or white background.
+* At least 112 pixels on the short side looks best in Google.
+* The plugin checks for logo changes after each sync and once an hour. A replaced logo replaces the old file, and a removed logo is removed from the site.
+* Switching it off stops new logos. Logos already on the site stay.
+
+
 ## Shortcodes Reference
 
 ### Application Shortcodes
@@ -352,6 +399,7 @@ Furthermore these shortcodes can be used in vacancy templates to display job det
 |-----------|-------------|-------------------|
 | [cx_job_title] | Job title | Common parameters |
 | [cx_organization] | Company/organization name | Common parameters |
+| [cx_company_logo] | Logo of the client the vacancy is for, from Carerix. See [Company logo](#company-logo) | `size="thumbnail\|medium\|large\|full" class="" alt="" raw="yes\|no"` |
 | [cx_country] | Country/countries | `separator=", "` |
 | [cx_region] | Region(s) | `separator=", "` |
 | [cx_work_location] | Work location | Common parameters |
@@ -693,7 +741,7 @@ Adds structured job data to your pages for Google Jobs search integration.
 ### Setup
 1. Enable Integration
    - Navigate: `Carerix → Settings → Google for jobs`
-   - Check "Google for Jobs support"
+   - Check "Enable Google For Jobs support"
    - Save changes
 
 2. Test Implementation
@@ -702,11 +750,13 @@ Adds structured job data to your pages for Google Jobs search integration.
    - Verify "JobPosting" entity appears
 
 ### Hiring Organization Config
-- For anonymous jobs: Set your company as hiring organisation
-- Navigate: `Carerix → Settings → Google for jobs`
+- Public vacancies: Google gets the client's name, and its logo when [Company logo](#company-logo) is on.
+- Anonymous vacancies: Google gets the replacement you set here.
+- Navigate: `Carerix → Settings → Google for jobs`, section "Replacement settings for anonymous vacancies/job orders"
 - Configure:
-  - Company name
-  - Logo (optional)
+  - Hiring organization
+  - Hiring organization logo (optional)
+- "Always publish jobs anonymously" treats every vacancy as anonymous. It also hides the client logo on your own pages.
 
 ### Google for Jobs Shortcode
 `[cx_google_for_jobs]`
