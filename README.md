@@ -142,8 +142,39 @@ Note that you must first save the title of the form before you can synchronize. 
 * Agreement link (No agreement link by default):
     * Insert desired text in the “Agreement Label” and in “Agreement text” fields to display the link.
     * Insert an URL to be associated with the agreement text url. If Agreement URL field is filled it takes precedent over the Agreement text.
-* Captcha: Choose to display the Captcha code
+* Captcha: see [Reducing spam with Captcha](#reducing-spam-with-captcha)
 * Advanced: Clear Datanodes Cache. If you made a change in the Carerix System to one of the DataNodes used here, you should clean the cache.
+
+
+### Reducing spam with Captcha
+A captcha checks whether a form was filled in by a person and not by a bot. You set it up once for all forms under **Carerix → Application Forms → General Forms Settings**, section **Captcha**.
+
+**1. Choose the forms.** Under "Where to use captcha", tick the forms you want to protect:
+* Display Captcha on all (Open) Application Forms
+* Display Captcha on all Job Alert Subscribe Forms
+* Display Captcha on all Newsletter Subscribe Forms
+
+The first box covers every application form: the one behind the apply button, `[cx_apply_form]` and `[cx_open_application]`. A form without a ticked box has no protection, so check this first when spam comes in.
+
+**2. Choose the engine.** Under "Captcha engine":
+* **Internal engine (retype from image)**: the visitor retypes the characters from an image. No account needed. It stops simple bots.
+* **Google reCAPTCHA v3 (invisible)**: Google scores each visitor in the background. The visitor sees nothing extra.
+
+Still getting spam with the internal engine? Switch to Google reCAPTCHA v3. It stops more bots, and real applicants don't have to do anything.
+
+**3. Set up Google reCAPTCHA v3.**
+1. In Google, create a score-based (v3) key for your website's domain: [Create reCAPTCHA keys for websites](https://cloud.google.com/recaptcha/docs/create-key-website).
+2. Copy the keys into **reCAPTCHA Site Key** and **reCAPTCHA Secret Key**.
+3. Click **Test reCAPTCHA connection**. It checks the Secret Key with Google. It does not check whether the key belongs to your domain.
+4. Click **Save changes**.
+
+**4. Set the threshold.** Google gives every visitor a score from 0.0 (bot) to 1.0 (human). A submission with a score below "Minimum treshold value to consider a user as human" is refused.
+* Fill in a value yourself. 0.5 is a good start. When the field is empty, no submission is refused.
+* Spam still gets through? Raise it in small steps, for example to 0.7.
+* Real applicants get refused? Lower it, for example to 0.4.
+
+> [!NOTE]
+> When Google can't be reached or the keys are wrong, the form shows an error and nothing is sent. The reason is in the plugin log, see [How to enable logging](#how-to-enable-logging-and-where-is-the-logfile).
 
 
 ## Sources
