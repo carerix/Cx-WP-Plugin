@@ -23,6 +23,7 @@ This means more flexibility and a big performance boost. The plugin therefore wo
 * Support for Multilingual websites
 * SEO Optimized
 * Google for Jobs
+* Recruiter photo and company logo from Carerix
 * Diagnostic tools
 
 ### Roles & rights
@@ -44,6 +45,7 @@ The Carerix WordPress plugin is the connection between the Carerix application a
    - [Sources](#sources)
    - [Medium](#medium)
    - [Application Forms](#application-forms)
+   - [Recruiter photo](#recruiter-photo)
    - [Shortcodes Reference](#shortcodes-reference)
    - [Taxonomies](#taxonomies)
    - [Job Alert Subscription](#job-alert-subscription)
@@ -255,6 +257,39 @@ By default a form named Form 1 is ready for use. This default form can not be ch
 See the Application Shortcodes below for usage:
 
 
+## Recruiter photo
+The recruiter who owns a vacancy can have their photo on it. The photo comes from their own profile in Carerix, so they upload it once, in one place. Nobody needs to log into WordPress.
+
+### Switching it on
+Go to **Carerix → Settings**, section **Job post settings**, tick **Recruiter photo** and save. It is off by default. It is marked **Beta**: new in 3.4, and it may still change based on feedback.
+
+### Showing the photo
+* **Automatically:** if your theme shows the author's picture on a post, it now shows the recruiter's photo there.
+* **With a shortcode:** place `[cx_owner_photo]` where you want it in the vacancy template.
+
+| Parameter | Description |
+|---|---|
+| `size` | Any WordPress image size. Default: `thumbnail` |
+| `class` | Extra CSS classes |
+| `alt` | Alt text. Default: the recruiter's name |
+| `raw` | `yes` gives only the image address, for your own `<img src="">` |
+
+Without a photo in Carerix the shortcode shows nothing: no placeholder and no broken image.
+
+### How it stays up to date
+The plugin checks for new photos after each sync and once an hour. A new or changed photo shows up shortly after a sync, at the latest within a few hours. A replaced photo replaces the old file, and a photo removed in Carerix is removed from the site.
+
+Photos are copied into your WordPress media library, so they load from your own site. Each photo is made to fit 400 by 400 pixels and saved as JPEG.
+
+### Good to know
+* File types: JPEG, PNG, GIF and WebP. An iPhone photo in HEIC format doesn't show; ask the recruiter to upload a JPEG or PNG.
+* Files over 8 MB are skipped.
+* A transparent background becomes white.
+* Only recruiters who own at least one vacancy are checked.
+* Switching it off stops new photos. Photos already on the site stay.
+* Not supported on a WordPress multisite network.
+
+
 ## Shortcodes Reference
 
 ### Application Shortcodes
@@ -346,6 +381,7 @@ Furthermore these shortcodes can be used in vacancy templates to display job det
 | [cx_owner_jobtitle]              | Job title of vacancy owner                                                  | -                                                     |
 | [cx_owner_mobilenumberbusiness]  | Business mobile phone number of vacancy owner                               | `type="label\|link"     `                               |
 | [cx_owner_name]                  | Name of vacancy owner                                                       | `type="name\|id"    `                                   |
+| [cx_owner_photo]                 | Photo of vacancy owner, from Carerix. See [Recruiter photo](#recruiter-photo) | `size="thumbnail\|medium\|large\|full" class="" alt="" raw="yes\|no"` |
 | [cx_owner_phonenumberbusiness]   | Business phone number of vacancy owner                                      | `type="label\|link"   `                                 |
 | [cx_owner_promotext]             | Promotional text of vacancy owner                                           | -                                                     |
 | [cx_owner_url]                   | Social/personal URL of vacancy owner                                        | `ref="UrlLinkedInTag\|...\|UrlWebsiteTag\|etc"` [ℹ️](https://help.carerix.com/en/articles/9721456-release-5-357-10-august-20)        |
