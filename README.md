@@ -266,6 +266,29 @@ These shortcodes handle the application process.
 | `[cx_open_application openFormID="XX"]` | Use specific form - Replace XX with Form ID from Carerix → Application Forms |
 | `[cx_open_application openpubid="XX"]` | Link to specific vacancy - Replace XX with Publication ID |
 | `[cx_open_application openFormID="3" openpubid="312"]` | Combine parameters for specific form and vacancy |
+| `[cx_open_application openFormID="3" form-language="fr"]` | Show the form in French, see [Form language](#form-language) |
+
+#### Form language
+By default a form uses the language of the page it is on. With WPML that is the language of the vacancy or page. Without WPML it is the site language (**Settings → General → Site Language**).
+
+The `form-language` attribute changes this. It works on `[cx_apply_form]`, `[cx_open_application]` and `[cx_newsletter_subscription]`. It does not work on the Job Alert form.
+
+| `form-language` | Result |
+|---|---|
+| left out, or `default` | The language of the page, as above |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language |
+| a language code, e.g. `nl` or `fr` | That language |
+
+```
+[cx_apply_form form-language="wpml"]
+[cx_open_application openFormID="3" form-language="fr"]
+```
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
+
+The language applies to the labels, hints and error messages of the form. Choice lists that come from Carerix, such as gender and country, stay in the language of your Carerix app.
+
+The form behind the apply button on a vacancy page has no attribute. It always uses the default above.
 
 
 ### Shortcodes used in Sources
@@ -286,7 +309,7 @@ These shortcodes are typically used in the main content sections of a vacancy.
 | [cx_function_contact_information] | Contact info for questions | Common parameters  |
 | [cx_application_contact_information] | Application contact person | Common parameters  |
 | [cx_apply_button] | Apply button linking to form | - |
-| [cx_apply_form] | Embedded application form | - |
+| [cx_apply_form] | Embedded application form | `form-language`, see [Form language](#form-language) |
 
 Furthermore these shortcodes can be used in vacancy templates to display job details. Some have specific parameters besides the common parameters.
 
