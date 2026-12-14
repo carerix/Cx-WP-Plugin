@@ -31,12 +31,12 @@ Carerix WordPress Plugin
   - [Google for Jobs](#google-for-jobs)
   - [Web Analytics](#web-analytics)
   - [Applicant Source Tracking](#applicant-source-tracking)
+  - [JavaScript `cx` object for tracking scripts](#javascript-cx-object-for-tracking-scripts)
   - [Create RSS feeds per category](#create-rss-feeds-per-category)
 - **[Reference](#reference)**
   - [Shortcodes Reference](#shortcodes-reference)
   - [How to change titles/labels?](#how-to-change-titleslabels)
   - [How to use the 'cxwordpress_post_updated' hook?](#how-to-use-the-cxwordpress_post_updated-hook)
-  - [Cx Module – Developer Documentation](#cx-module--developer-documentation)
 - **[Problems and FAQ](#problems-and-faq)**
   - [Diagnostics](#diagnostics)
   - [FAQ (Frequently Asked Questions)](#faq-frequently-asked-questions)
@@ -706,6 +706,7 @@ The Carerix WordPress plugin allows you to embed custom JavaScript code (e.g., F
 
 > [!Tip]
 > You can test the `cx` object by typing `console.log(cx);` in your browser's developer console on a vacancy page.
+> All its functions: [JavaScript `cx` object for tracking scripts](#javascript-cx-object-for-tracking-scripts).
 
 ## Applicant Source Tracking
 
@@ -727,7 +728,7 @@ https://yoursite.com/pubid/123?cx_applysource=Google&cx_applytags=jobboard.nl,re
 > - They are cleared after a successful application.
 
 ### Set the source with JavaScript
-Go to **WP Admin → Carerix → Settings → Conversion tracking**. You can copy the code examples from that page. `cx` is loaded at the bottom of the page, so use it after the page has loaded.
+Go to **WP Admin → Carerix → Settings → Conversion tracking**. You can copy the code examples from that page. `cx` is loaded at the bottom of the page, so use it after the page has loaded. All its functions: [JavaScript `cx` object](#javascript-cx-object-for-tracking-scripts).
 
 - `cx.setApplySource("linkedin")` and `cx.setApplyTags("paid,regionA")` set the source and the tags. An empty value is ignored.
 - `cx.getGaClientIDWithTimestamp()` gives the visitor's own Google Analytics Client ID. It is empty when the visitor refused analytics cookies.
@@ -761,6 +762,14 @@ Use `applySource` and `applyTags` to enrich your Matches and take control of you
 - Identify your most effective job boards
 - Pinpoint which channels your top candidates come from
 - Fine-tune your sourcing strategy for better results
+
+## JavaScript `cx` object for tracking scripts
+<a name="cx-module--developer-documentation"></a>
+On vacancy pages the plugin loads a small JavaScript object, `cx`. Tracking scripts, like Google Tag Manager, GA4 or a Meta Pixel, can use it to:
+* read the vacancy data: publication ID, vacancy ID and title, and the visitor's Google Analytics Client ID;
+* read and set the apply source and tags that end up in the Carerix match, see [Applicant Source Tracking](#applicant-source-tracking).
+
+Type `cx.` in the browser console on a vacancy page to see what's there. All functions and examples: [Cx Module – Developer Documentation](https://github.com/carerix/Cx-WP-Plugin/blob/main/Cx%20Module%20%E2%80%93%20Developer%20Documentation.md).
 
 ## Create RSS feeds per category
 Build an RSS feed for all your jobs as posts in WordPress or build a Feed for each Category or any tag. Use the built-in feature of WordPress for generating feeds.
@@ -2315,13 +2324,6 @@ add_action( 'cxwordpress_post_updated', 'my_cx_post_preparation', 10, 3);
 <!--
 ## 🔴 Checken: 
 -->
-## Cx Module – Developer Documentation
-For more technical documentation for developers implementing the Carerix WordPress plugin, see [Cx Module – Developer Documentation](https://github.com/carerix/Cx-WP-Plugin/blob/main/Cx%20Module%20%E2%80%93%20Developer%20Documentation.md)
-<br>
-<br>
-<br>
-<br>
-
 # Problems and FAQ
 
 ## Diagnostics
