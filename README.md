@@ -4,10 +4,12 @@ Carerix WordPress Plugin
 <a name="table-of-contents"></a>
 - **[Getting started](#getting-started)**
   - [Introduction](#introduction)
+  - [Your first vacancy on your site (5 steps)](#your-first-vacancy-on-your-site-5-steps)
+- **[Installation and connection](#installation-and-connection)**
   - [System Requirements](#system-requirements)
   - [Install the Plugin](#install-the-plugin)
   - [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
-  - [Set up Carerix](#set-up-carerix)
+  - [Email templates](#email-templates)
   - [Configure ApplyURL](#configure-applyurl)
   - [Sync the vacancies](#sync-the-vacancies)
 - **[Setting up](#setting-up)**
@@ -45,16 +47,6 @@ Carerix WordPress Plugin
   - [Disclaimer](#disclaimer)
 
 # Getting started
-> [!Tip]
-> 1. Check the [system requirements](#system-requirements)
-> 2. [Install the plugin](#install-the-plugin)
-> 3. [Connect the plugin to Carerix](#authorisation-of-the-plugin-for-the-specified-carerix-application)
-> 4. [Set up Carerix](#set-up-carerix)
-> 5. [Configure ApplyURL](#configure-applyurl)
-> 6. [Sync the vacancies](#sync-the-vacancies)
->
-> See the Demo website at [plugin.carerix.com](https://plugin.carerix.com/)
-
 ## Introduction
 <a name="1-introduction"></a>
 The Carerix WordPress Plugin converts vacancies from Carerix to WordPress Posts (posts), making use of the power of WordPress.
@@ -77,6 +69,49 @@ This means more flexibility and a big performance boost. The plugin therefore wo
 The Carerix WordPress plugin is the connection between the Carerix application and the WordPress website. Therefor there are certain roles/rights for different tasks:
 * **Carerix administrator**: Has the administrator user role and is able to manage the Carerix data-tables (e.g. Country table), mediums and email templates.
 * **WordPress administrator**: Webbuilder with rights to manage the settings of WordPress, can install/configure plugins and knows how to create/edit pages (with sidebars). HTML skills are useful
+
+## Your first vacancy on your site (5 steps)
+Two people do this: an administrator of the Carerix application and an administrator of the WordPress website. After step 5 a vacancy from Carerix is on your site, and an application from your site has arrived in Carerix.
+
+### 1. Carerix administrator: create the connection
+In Carerix, create a Confidential client under **Identity Access → Clients → New → Confidential**. Step by step: [Confidential client](#confidential-client-recommended).
+
+Then give the WordPress administrator 3 values: the **Client ID**, the **Client Secret** and the **OpenID Configuration URL**. Send the Client Secret safely: it gives access to your Carerix data.
+
+### 2. Carerix administrator: publish a vacancy
+Publish a job order to the medium with code `web`:
+* the start date of the publication is today or earlier;
+* the end date (Publication Basic tab: Last publication date) and the closing date (Publication Admin tab: Closing date) are empty or still in the future.
+
+The job order marked as open application doesn't count: it never shows as a vacancy.
+
+### 3. WordPress administrator: install and connect
+1. [Install the plugin](#install-the-plugin). Check the [system requirements](#system-requirements) first.
+2. Go to **Carerix → Settings**. At **Connection method**, choose **Confidential client (recommended)**.
+3. Fill in **Client Secret**, **Client ID** and **OpenID Configuration URL**, and click **Save changes**.
+
+### 4. WordPress administrator: check that the vacancy arrives
+After you save, the plugin starts a full sync by itself. Then the vacancy shows:
+* under **Posts**, and
+* under **Carerix → Help & Diagnostics → Diagnostics**, in **Active job publications in your live Carerix system**.
+
+No vacancy? See [Why don't I see any vacancies?](#why-dont-i-see-any-vacancies)
+
+### 5. WordPress administrator: send a test application
+Open the vacancy on your site, click the apply button, fill in the form and send it. The application arrives in Carerix as a match on the publication.
+
+The candidate only gets a confirmation email when the email template `web-confirm` is set up, see [Email templates](#email-templates).
+
+### What's next
+That's the whole round trip. What you can change next:
+* the fields of the [application form](#application-forms)
+* more [medium channels](#extra-mediums), for example a second flow of vacancies
+* the layout of the vacancy page, in the [source](#sources)
+* a [job alert](#job-alert-subscription) or [newsletter](#newsletter-subscription) signup form
+* the [ApplyURL](#configure-applyurl), so links in Carerix emails open your site
+
+# Installation and connection
+<a name="installation--configuration"></a>
 
 ## System Requirements
 
@@ -127,20 +162,18 @@ The Carerix WordPress plugin is the connection between the Carerix application a
 > Still fully supported, but Carerix is phasing it out. You need the Application name, which is the first part of **applicationname**.carerix.net, and an Application Token. You always get the Application Token from the Carerix helpdesk: [support@carerix.com](mailto:support@carerix.com).
 
 
-<a name="installation--configuration"></a>
-## Set up Carerix
-A Carerix administrator does this in the Carerix application.
+## Email templates
+<a name="set-up-carerix"></a>
+A Carerix administrator sets up the email templates the plugin uses:
 
-1. Set up the email templates the plugin uses:
-   | Email template | Description |
-   |----------|---------|
-   | web-confirm  | Confirmation mail to Candidate |
-   | web-notify | Internal notification email |
-   | web-dupwarn | Internal notification about a possible duplicate Candidate |
-   | JobAlert | Job alert emails |
-   | web-subscribe | Job alert signup confirmation |
-   | web-subscribe-nl | Newsletter signup confirmation |
-2. Make sure at least 1 vacancy is published: medium code `web`, start date in the past, end date in the future.
+| Email template | Description |
+|----------|---------|
+| web-confirm  | Confirmation mail to Candidate |
+| web-notify | Internal notification email |
+| web-dupwarn | Internal notification about a possible duplicate Candidate |
+| JobAlert | Job alert emails |
+| web-subscribe | Job alert signup confirmation |
+| web-subscribe-nl | Newsletter signup confirmation |
 
 ## Configure ApplyURL
 > [!IMPORTANT]
@@ -2291,13 +2324,13 @@ You only need these for the classic connection. The recommended Confidential cli
 * For the Application Token see: [Application name + token](#application-name--token-classic)
 
 ### Why don't I see any vacancies?
-Jobs are displayed under the following conditions (You need Carerix administrator):
-* In Carerix, the medium-code of publications have to be set to web
-(or intentionally match a custom medium-code which is used in the plugin)
-* Last publication date is on or after today. Please note, check if necessary in the Carerix application:
-    * Publication Basic tab: Last publication date
-    * Publication Admin tab: Closing date
-    * Job: Start Date
+Jobs are displayed under these conditions (check them as Carerix administrator):
+* The medium code of the publication is `web`, or a code that a source in the plugin uses.
+* The start date of the publication is today or earlier.
+* The end date (Publication Basic tab: Last publication date) and the closing date (Publication Admin tab: Closing date) are empty or still in the future.
+* The job order is not deleted and is not the open application.
+
+The job order's own start and end date don't matter.
 
 You can always verify if publications have been synced during the last sync via the diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**)
 
