@@ -353,7 +353,7 @@ The logo is copied into your media library and made to fit 600 by 600 pixels. A 
 
 ## Shortcodes Reference
 
-This list comes from the plugin itself. In WordPress you find the same list under **Carerix → Help & Diagnostics → Shortcodes**.
+This list comes from the plugin itself.
 
 You can use the vacancy shortcodes in the Excerpt, Header, Body or Footer of a Source, to build your vacancy template.
 
