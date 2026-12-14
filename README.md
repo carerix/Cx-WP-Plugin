@@ -81,11 +81,11 @@ Then give the WordPress administrator 3 values: the **Client ID**, the **Client 
 Also set the **ApplyURL**, so links in Carerix emails open your site: `https://yoursite.com/?pub_id=<cx:write value="$publication.publicationID"/>`. More: [Configure ApplyURL](#configure-applyurl).
 
 ### 2. Carerix administrator: publish a vacancy
-Publish a job order to the medium with code `web`:
+Publish a job to the medium with code `web`:
 * the start date of the publication is today or earlier;
 * the end date (Publication Basic tab: Last publication date) and the closing date (Publication Admin tab: Closing date) are empty or still in the future.
 
-The job order marked as open application doesn't count: it never shows as a vacancy.
+The job marked as open application doesn't count: it never shows as a vacancy.
 
 ### 3. WordPress administrator: install and connect
 1. [Install the plugin](#install-the-plugin). Check the [system requirements](#system-requirements) first.
@@ -276,7 +276,7 @@ You can show an extra 'vacancy flow' on the website. For example, a list of ZZP 
 
 ### In Carerix
 1. Create a new medium (e.g. `web2`) and set it to Active
-2. Publish a test job order to the new medium
+2. Publish a test job to the new medium
 
 ### In WordPress
 1. Go to **Carerix → Sources** and click **Add new**
@@ -499,13 +499,13 @@ Go to **Carerix → Settings**, section **Job post settings**, tick **Company lo
 
 ### Where the logo comes from in Carerix
 The plugin looks for an attachment whose type has the tag **LogoTag**. The name of that type differs per Carerix app, for example "Logo" or "Bedrijfs-logo".
-1. **On the job order first.** Use this when one vacancy needs another logo than the company, for example for a department or a brand.
+1. **On the job first.** Use this when one vacancy needs another logo than the company, for example for a department or a brand.
 2. **Otherwise on the company.** Add the logo once to the company, and every vacancy for that company uses it.
 
 ### When a vacancy gets no logo
 A logo is only shown when all of these are true:
 * the logo was fetched while **Company logo** was on;
-* the vacancy is not anonymous in Carerix;
+* the job is not anonymous in Carerix;
 * **Always publish jobs anonymously** (**Carerix → Settings → Google for jobs**) is off.
 
 Otherwise the vacancy shows no logo, on your site and in Google, and the plugin removes the stored file.
@@ -581,7 +581,7 @@ add_filter('cxwordpress_clear_taxonomies_delete_term', function (bool $delete, W
 
 You can find the feature in **WordPress Dashboard → Carerix → Settings → Additional fields**
 
-In the Carerix system extra/additional fields can be added to Job orders and Publications. Tick **"Enable Additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
+In the Carerix system extra/additional fields can be added to Jobs and Publications. Tick **"Enable Additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
 
 **Use case:** a "featured/highlighted" vacancy widget to highlight some vacancies. For this, create in Carerix an additional field called "featured on website" (type single checkbox) and attach it to the “Publications entity”.
 In Carerix, recruiters can tag preferred publications as “Featured on website”.
@@ -628,7 +628,7 @@ The default WPML language uses the base medium (usually `web`). Every other lang
 <a name="publishing-jobs"></a>
 1. **First publication (Dutch)**: Use original medium (e.g., "web")
 2. **Additional publication (English)**: 
-   - Create extra publication of the same job order
+   - Create extra publication of the same job
    - Use new medium (e.g., "web-en") 
    - **Important**: Ensure publication contains texts in the 2nd language
 
@@ -805,7 +805,7 @@ Displays the application form for an open application. In *Dashboard->Carerix->A
 
 **Requirements**
 
-For this functionality to work, in the Carerix system, a published job order marked as an "open application" must be present.
+For this functionality to work, in the Carerix system, a published job marked as an "open application" must be present.
 
 **Options**
 
@@ -2349,9 +2349,9 @@ Vacancies are shown under these conditions (check them as Carerix administrator)
 * The medium code of the publication is `web`, or a code that a source in the plugin uses.
 * The start date of the publication is today or earlier.
 * The end date (Publication Basic tab: Last publication date) and the closing date (Publication Admin tab: Closing date) are empty or still in the future.
-* The job order is not deleted and is not the open application.
+* The job is not deleted and is not the open application.
 
-The job order's own start and end date don't matter.
+The job's own start and end date don't matter.
 
 Check which publications should be on your site in the diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**), and compare that list with **Posts**.
 
