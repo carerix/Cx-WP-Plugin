@@ -370,7 +370,7 @@ Displays the application form for an open application. In *Dashboard->Carerix->A
 
 **Requirements**
 
-- In Carerix, a published job order marked as an "open application" must be present.
+For this functionality to work, in the Carerix system, a published job order marked as an "open application" must be present.
 
 **Options**
 
@@ -444,7 +444,7 @@ The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code s
 
 **Notes**
 
-- The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
+The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
 
 </details>
 
@@ -470,7 +470,7 @@ After filling in, the subscriber will first receive an email (sent from the Care
 
 **Requirements**
 
-- Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
+Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
 
 **Options**
 
@@ -502,7 +502,7 @@ How often each `frequency` value sends the job alert:
 
 **Notes**
 
-- This form has no `form-language` option.
+This form has no `form-language` option.
 
 </details>
 
@@ -514,7 +514,7 @@ After filling in, the subscriber will first receive an email (sent from the Care
 
 **Requirements**
 
-- In Carerix: a newsletter to subscribe to, and an active email template with code `web-subscribe-nl`. Install it via *Maintenance → Templates → Library*. Without it, the form is not displayed.
+Requirements in the Carerix system: a newsletter to subscribe to, and an active email template with code `web-subscribe-nl`. Install it via *Maintenance → Templates → Library*. Without it, the form is not displayed.
 
 **Options**
 
@@ -710,7 +710,7 @@ Outputs nothing on an anonymous vacancy, when "Always publish jobs anonymously" 
 
 **Requirements**
 
-- This requires "Company logo" to be switched on under Carerix → Settings.
+This requires "Company logo" to be switched on under Carerix → Settings.
 
 **Options**
 
@@ -815,8 +815,7 @@ Displays an extra/additional field that is activated in joborders or publication
 
 **Requirements**
 
-- This is an advanced feature. Prepared configuration in the Carerix system is required.
-- In the settings of this plugin extra/additional field support must be enabled.
+This is an advanced feature. Prepared configuration in the Carerix system is required. In the settings of this plugin extra/additional field support must be enabled.
 
 **Options**
 
@@ -1179,7 +1178,7 @@ Displays the salary range.
 
 **Requirements**
 
-- In the Carerix system the "publish salary" checkbox must be checked.
+In the Carerix system the "publish salary" checkbox must be checked.
 
 **Options**
 
@@ -1398,7 +1397,7 @@ If the recruiter has no photo in Carerix, this shortcode outputs nothing at all.
 
 **Requirements**
 
-- This requires "Recruiter photo" to be switched on under Carerix → Settings.
+This requires "Recruiter photo" to be switched on under Carerix → Settings.
 
 **Options**
 
