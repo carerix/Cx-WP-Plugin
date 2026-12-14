@@ -3,7 +3,7 @@ Carerix WordPress Plugin
 ## Getting started
 > [!Tip]
 > 1. Download and install the [latest plugin version](https://github.com/carerix/Cx-WP-Plugin/releases)
-> 2. [Authorize of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
+> 2. [Connect the plugin to Carerix](#authorisation-of-the-plugin-for-the-specified-carerix-application)
 > 3. [Configure ApplyURL](#configure-applyurl)
 > 4. Sync all Publications
 >
@@ -92,18 +92,32 @@ The Carerix WordPress plugin is the connection between the Carerix application a
    | web-subscribe | Job alert signup confirmation |
 
 
-5. Authorize the plugin with your Application Token
+5. Connect the plugin to Carerix, see [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
 6. Make sure to have at least 1 Vacancy published: Medium code 'web', Start date in the past, End date in the future
 
 
 > [!IMPORTANT]
 > ## Authorisation of the Plugin for the specified Carerix application
-> 
-> The plugin needs to be authenticated with the Carerix application. Therefor you need the Application name (which can be derived from **applicationname**.carerix.net) and the Application Token. 
-> 
-> The Admin of a Carerix application can generate an Application Token. If you don't have access to the Carerix application you can ask an admin. He can provide you the Application token using the email template 'Application Token'.
-> Or request a token via our Helpdesk ([support@carerix.com](mailto:support@carerix.com)) \
-> Carerix will not be able to provide you the Application token directly, as this is part of the authorization procedure.
+>
+> The plugin needs a connection to your Carerix application. You set it up in WordPress under **Carerix → Settings**, at **Connection method**. There are two ways.
+>
+> ### Confidential client (recommended)
+> Since version 3.4 an admin of the Carerix application can make this connection without help from Carerix support.
+>
+> 1. In Carerix, go to **Identity Access → Clients → New → Confidential** and fill in:
+>    * **Name**: a name you will recognise later, for example your website's address
+>    * **Code**: in the format `urn:{vendor}/{unique name}`. The plugin's settings screen suggests one for your website.
+>    * **Default scopes**: `urn:cx/xmlapi:data:manage`
+>    * **Active**: Yes
+>    * **Permission matrix**: leave it empty
+> 2. Click **Save**. Carerix shows the **Client Secret** and the **Client ID**. Copy the Client Secret right away: you can't see it again later.
+> 3. Back in **Identity Access → Clients**, click the **OpenID Configuration** button. It opens a new tab. Copy the address of that tab, or the `issuer` value on the page.
+> 4. In WordPress, fill in **Client Secret**, **Client ID** and **OpenID Configuration URL**, and click **Save changes**.
+>
+> A new install starts with this way. A site that already uses a token keeps it until you switch.
+>
+> ### Application name + token (classic)
+> Still fully supported, but Carerix is phasing it out. You need the Application name, which is the first part of **applicationname**.carerix.net, and an Application Token. You always get the Application Token from the Carerix helpdesk: [support@carerix.com](mailto:support@carerix.com).
 
 5. Configure ApplyURL in Carerix:
 > [!IMPORTANT]  
@@ -958,8 +972,9 @@ Further Technical documentation for developers implementing the Carerix WordPres
 # 5. FAQ (Frequently Asked Questions)
 
 ### How do I get the Application Name and Token?
+You only need these for the classic connection. The recommended Confidential client doesn't use them, see [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application).
 * Application name is the first part of the customers application: `applicationname.carerix.net`
-* For the Application Token see: [Application Token](#authorisation-of-the-plugin-for-the-specified-carerix-application)
+* For the Application Token see: [Application name + token](#application-name--token-classic)
 
 ### Why don't I see any vacancies?
 Jobs are displayed under the following conditions (You need Carerix administrator):
