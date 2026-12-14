@@ -111,6 +111,7 @@ That's the whole round trip. What you can change next:
 * changing the layout of the vacancy page, in the [source](#sources)
 * a vacancy overview with search and filters, made with a search/filter plugin and the vacancy taxonomies, see [How to search / filter by taxonomy?](#how-to-search--filter-by-taxonomy)
 * a [job alert](#job-alert-subscription) or [newsletter](#newsletter-subscription) signup form
+* vacancies in more languages with WPML, see [Multilingual Websites](#multilingual-websites)
 * more [medium channels](#extra-mediums), for example a second flow of vacancies
 
 # Installation and connection
