@@ -366,8 +366,11 @@ Click a shortcode to see its options and an example.
 <details>
 <summary><code>[cx_open_application]</code> &nbsp; Application form for an open application.</summary>
 
-Displays the application form for an open application. In *Dashboard->Carerix->Application Forms* you can find the form ID.  
-For this functionality to work, in the Carerix system, a published job order marked as an "open application" must be present.
+Displays the application form for an open application. In *Dashboard->Carerix->Application Forms* you can find the form ID.
+
+**Requirements**
+
+- In Carerix, a published job order marked as an "open application" must be present.
 
 **Options**
 
@@ -439,7 +442,9 @@ What changes:
 
 The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
 
-The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
+**Notes**
+
+- The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
 
 </details>
 
@@ -463,7 +468,9 @@ To display the application form and avoid a separate application form page, use 
 Displays the job alert signup form.  
 After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
 
-Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
+**Requirements**
+
+- Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
 
 **Options**
 
@@ -493,7 +500,9 @@ How often each `frequency` value sends the job alert:
 [cx_job_alert_subscription confirmation_url="/thank_you/" frequency="weekly"]
 ```
 
-This form has no `form-language` option.
+**Notes**
+
+- This form has no `form-language` option.
 
 </details>
 
@@ -503,7 +512,9 @@ This form has no `form-language` option.
 Displays a newsletter signup form for existing newsletters in the Carerix system.  
 After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
 
-Requirements in the Carerix system: a newsletter to subscribe to, and an active email template with code `web-subscribe-nl`. Install it via *Maintenance → Templates → Library*. Without it, the form is not displayed.
+**Requirements**
+
+- In Carerix: a newsletter to subscribe to, and an active email template with code `web-subscribe-nl`. Install it via *Maintenance → Templates → Library*. Without it, the form is not displayed.
 
 **Options**
 
@@ -694,8 +705,12 @@ Displays the final application date in the general WordPress format setting or a
 <summary><code>[cx_company_logo]</code> &nbsp; Logo of the client the vacancy is for, from Carerix.</summary>
 
 Displays the client's logo for the vacancy, taken from the attachment in Carerix whose type has the tag "LogoTag" (its name differs per Carerix app, for example "Logo" or "Bedrijfs-logo"): the vacancy's own logo, or its company's when the vacancy has none.  
-This requires "Company logo" to be switched on under Carerix → Settings. The logo is copied into your media library, so it is served from your own site.  
+The logo is copied into your media library, so it is served from your own site.  
 Outputs nothing on an anonymous vacancy, when "Always publish jobs anonymously" is on, or when there is no logo.
+
+**Requirements**
+
+- This requires "Company logo" to be switched on under Carerix → Settings.
 
 **Options**
 
@@ -712,10 +727,8 @@ Outputs nothing on an anonymous vacancy, when "Always publish jobs anonymously" 
 
 ```
 [cx_company_logo size="medium" class="client-logo"]
-<img src="[cx_company_logo raw='yes']
+<img src="[cx_company_logo raw='yes']" alt="Our client">
 ```
-
-`<img src="[cx_company_logo raw='yes']`: " alt="Our client">
 
 </details>
 
@@ -800,9 +813,10 @@ Displays the publication end date. Please consider using `[cx_apply_until]` if y
 
 Displays an extra/additional field that is activated in joborders or publications in the Carerix system.
 
-Notes:  
-1) This is an advanced feature. Prepared configuration in the Carerix system is required.  
-2) In the settings of this plugin extra/additional field support must be enabled.
+**Requirements**
+
+- This is an advanced feature. Prepared configuration in the Carerix system is required.
+- In the settings of this plugin extra/additional field support must be enabled.
 
 **Options**
 
@@ -1161,7 +1175,11 @@ Displays the required experience (expressed in time).
 <details>
 <summary><code>[cx_salary]</code> &nbsp; Salary range.</summary>
 
-Displays the salary range. In the Carerix system the "publish salary" checkbox must be checked.
+Displays the salary range.
+
+**Requirements**
+
+- In the Carerix system the "publish salary" checkbox must be checked.
 
 **Options**
 
@@ -1330,10 +1348,8 @@ Displays the business mobile phone number of the owner/recruiter of the vacancy 
 **Example**
 
 ```
-<a href="[cx_owner_phonenumberbusiness type='link']
+<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
 ```
-
-`<a href="[cx_owner_phonenumberbusiness type='link']`: ">[cx_owner_phonenumberbusiness]</a>
 
 </details>
 
@@ -1368,10 +1384,8 @@ Displays the business phone number of the owner/recruiter of the vacancy post (i
 **Example**
 
 ```
-<a href="[cx_owner_phonenumberbusiness type='link']
+<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
 ```
-
-`<a href="[cx_owner_phonenumberbusiness type='link']`: ">[cx_owner_phonenumberbusiness]</a>
 
 </details>
 
@@ -1379,8 +1393,12 @@ Displays the business phone number of the owner/recruiter of the vacancy post (i
 <summary><code>[cx_owner_photo]</code> &nbsp; Photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.</summary>
 
 Displays the photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.  
-This requires "Recruiter photo" to be switched on under Carerix → Settings. The photo is copied into your media library, so it is served from your own site.  
+The photo is copied into your media library, so it is served from your own site.  
 If the recruiter has no photo in Carerix, this shortcode outputs nothing at all.
+
+**Requirements**
+
+- This requires "Recruiter photo" to be switched on under Carerix → Settings.
 
 **Options**
 
@@ -1397,10 +1415,8 @@ If the recruiter has no photo in Carerix, this shortcode outputs nothing at all.
 
 ```
 [cx_owner_photo size="medium" class="recruiter-portrait"]
-<img src="[cx_owner_photo raw='yes']
+<img src="[cx_owner_photo raw='yes']" alt="Your recruiter">
 ```
-
-`<img src="[cx_owner_photo raw='yes']`: " alt="Your recruiter">
 
 </details>
 
