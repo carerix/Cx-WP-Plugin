@@ -29,7 +29,7 @@ This means more flexibility and a big performance boost. The plugin therefore wo
 ### Roles & rights
 The Carerix WordPress plugin is the connection between the Carerix application and the WordPress website. Therefor there are certain roles/rights for different tasks:
 * **Carerix administrator**: Has the administrator user role and is able to manage the Carerix data-tables (e.g. Country table), mediums and email templates.
-* **Wordpress administrator**: Webbuilder with rights to manage the settings of Wordpress, can install/configure plugins and knows how to create/edit pages (with sidebars). HTML skills are useful
+* **WordPress administrator**: Webbuilder with rights to manage the settings of WordPress, can install/configure plugins and knows how to create/edit pages (with sidebars). HTML skills are useful
 
 # Table of Contents
 1. [Introduction](#1-introduction)
@@ -1977,7 +1977,7 @@ Thank you, your subscription is confirmed.
 # 4. Advanced Features
 ## Diagnostics
 
-The jobs synchronizing process will be fully handled by the REST API. The diagnostics tool (**Wordpress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your Wordpress site.
+The jobs synchronizing process will be fully handled by the REST API. The diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your WordPress site.
 
 You can review the 'active job publications' but also the available 'medium codes'.
 * General plugin (version) information (Active mediums, Open application found, etc)
@@ -2051,7 +2051,7 @@ In the Carerix system extra/additional fields can be added to Job orders and Pub
 **Use case** A nice use case is a "featured/highlighted" vacancy widget to highlight some vacancies. Therefore in Carerix you need to create an additional field called "featured on website" (type single checkbox) and attach it to the “Publications entity”.
 In Carerix, recruiters can tag preferred publications as “Featured on website”.
 
-The Wordpress developer can create a "Featured vacancies section" based on a “vacancy post loop” restricted to the custom-field "featured on website".
+The WordPress developer can create a "Featured vacancies section" based on a “vacancy post loop” restricted to the custom-field "featured on website".
 
 
 ## Google for Jobs
@@ -2227,7 +2227,7 @@ add_action( 'cxwordpress_post_updated', 'my_cx_post_preparation', 10, 3);
 Method for language edits
 The idea is to override portions of the plugin's language file within your own child theme. That way you are sure the language modifications aren't reverted when a new plugin version is released. You need webdevelopers skills to do this. 
 
-In this example we will change the heading text “Introductie” (introduction) which appears in the vacancy texts. We assume you've set the Wordpress site language to Dutch and have the site running in a child theme.
+In this example we will change the heading text “Introductie” (introduction) which appears in the vacancy texts. We assume you've set the WordPress site language to Dutch and have the site running in a child theme.
 
 **1. Create a blank PHP-file called**
 
@@ -2256,7 +2256,7 @@ apply = "Versturen (formerly Solliciteren)"
 ```
 **3. Do a full sync from Carerix to regenerate the job posts**
 
-**Wordpress Dashboard** → **Carerix** → **Settings** → **Button** “Enforce full sync of all items from Carerix” or “Synchronize new/changed items from Carerix”
+**WordPress Dashboard** → **Carerix** → **Settings** → **Button** “Enforce full sync of all items from Carerix” or “Synchronize new/changed items from Carerix”
 
 > [!Note]
 > Our new file nl-NL.resources.php is based on {WORDPRESS-ROOT}/wp-content/plugins/CxWordpress/assets/resources/nl-NL.resources.php. You can copy all desired elements from there to your own resource file.
@@ -2288,19 +2288,19 @@ Jobs are displayed under the following conditions (You need Carerix administrato
     * Publication Admin tab: Closing date
     * Job: Start Date
 
-You can always verify if publications have been synced during the last sync via the diagnostics tool (**Wordpress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**)
+You can always verify if publications have been synced during the last sync via the diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**)
 
 
 ### Can I edit the job posts?
 Yes and No: You can manually add a Featured Image (open the job post and add Featured image). But be aware that manual changes in the job posts texts are overridden by the next vacancy sync, but as the featured image is not part of vacancy syncs it won't be removed)
-You can check by forcing a manual sync: Located in **Wordpress → Dashboard → Carerix → Settings → Tab Settings → Button** '**Synchronize new/changed items from Carerix**'.
+You can check by forcing a manual sync: Located in **WordPress → Dashboard → Carerix → Settings → Tab Settings → Button** '**Synchronize new/changed items from Carerix**'.
 
 ### Can I show a featured image in a vacancy post?
 Yes, you can manually add a Featured Image. Simply open the job post and add Featured image. You need editing rights in WordPress. 
 Be aware that manual changes in the job posts texts are overridden by the next vacancy sync, but as the featured image is not part of vacancy syncs it won't be removed.
 
 ### Can I show the application form below the vacancy texts?
-Yes, go to **Wordpress Dashboard** → **Carerix** → **Sources**
+Yes, go to **WordPress Dashboard** → **Carerix** → **Sources**
 In the 'Publication Details Header/Body/Footer' (or in the Header or Boday) of a source, you can use HTML and Shortcodes to build your own template. 
 For example use the shortcode `[cx_apply_form]` (instead of `[cx_apply_button]` which generates a button) in the Publication Details Footer.
 
@@ -2343,7 +2343,7 @@ Yes, follow these steps:
 ### Can I monitor conversions with Google Analytics?
 Yes, absolutely:
 * Make sure the Google Analytics (page) tracker code is already present for all site pages
-* Create a specific Wordpress page as confirmation page
+* Create a specific WordPress page as confirmation page
 * In Google Analytics you can track the statistics of this page
 * You could also add this confirmation page as one of your Goals
 
@@ -2357,7 +2357,7 @@ Jobs include taxonomy by Country and Region, Function and Training. Use those ta
 ### 🔴 CHECKEN: Can I use a search radius from a postal code area?
 Opmerking: de search widget is verder een beperkte widget in functionaliteit. Aangeraden wordt om zoek & filter mogelijkheden met 3rd party plugins te bouwen. Helaas kun je dan niet gebruik maken van post code radius, tenzij ontwikkelaars zelf iets bouwen.
 -->
-With the 'Carerix Search widget' it is possible to search by radius. These can be found under Wordpress → Dashboard → Appearance → Widgets. You need WordPress editing rights. However, if you use a third party search-plugin (like Search & Filter or Jet SmartFilters) you cannot use this radius function because of technical limitations.
+With the 'Carerix Search widget' it is possible to search by radius. These can be found under WordPress → Dashboard → Appearance → Widgets. You need WordPress editing rights. However, if you use a third party search-plugin (like Search & Filter or Jet SmartFilters) you cannot use this radius function because of technical limitations.
 See the example in https://demo.carerix.com/plugin/zoeken-filteren/
 
 ### Can I change the Layout or styling of the vacancies?
@@ -2394,7 +2394,7 @@ Partly. Under **Carerix → Taxonomies → Slugs** you set the URL part of each 
 We can continue to make the plugin better and better with the necessary feedback that we receive from the plugin. No vacancy or candidate data is send, for the protection of confidential information, and it gives no performance issues.
 
 ### How to enable logging and where is the logfile?
-You can enable the logging in Wordpress → Dashboard → Carerix → Settings → Tab Settings. The logfile is created in
+You can enable the logging in WordPress → Dashboard → Carerix → Settings → Tab Settings. The logfile is created in
 {WORDPRESS-ROOT}/wp-content/plugins/CxWordpress/tmp/logs/
 > [!WARNING] 
 > The logfile directory can grow fast in size which may lead to your site running out of disk space. So make sure you **only** enable it if you experience problems.
@@ -2423,7 +2423,7 @@ Currently we have chosen not offering Jobs as Custom Post Types because many of 
 
 # 6. Support
 
-* If you run into issues regarding the Carerix Wordpress Plugin, please create it as issue under [Plugin issues](https://github.com/carerix/Cx-WP-Plugin/issues):
+* If you run into issues regarding the Carerix WordPress Plugin, please create it as issue under [Plugin issues](https://github.com/carerix/Cx-WP-Plugin/issues):
 * Give a clear description of the issue 
 * Use screenshots and visuals to enhance clarity.
 * Include clear code snippets if necessary.
@@ -2464,7 +2464,7 @@ If someone alters (the code of) the plugin this will invalidate any form of supp
 
 ### **Updating the Plugin**
 1. Make sure to make a backup of your website before updating the plugin which is good practice for updating WordPress plugins. Also check your Website after updating.
-2. In Wordpress dashboard → Plugins, locate the Carerix Wordpress Plugin
+2. In WordPress dashboard → Plugins, locate the Carerix WordPress Plugin
 3. If there's an update available you can click on the 'Update now' link
 
 
