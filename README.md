@@ -106,6 +106,7 @@ The candidate only gets a confirmation email when the email template `web-confir
 
 ### What's next
 That's the whole round trip. What you can change next:
+* an open application form, for people who want to apply without a specific vacancy, see [`[cx_open_application]`](#cx_open_application)
 * the fields of the [application form](#application-forms)
 * more [medium channels](#extra-mediums), for example a second flow of vacancies
 * the layout of the vacancy page, in the [source](#sources)
