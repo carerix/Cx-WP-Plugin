@@ -1,15 +1,62 @@
 Carerix WordPress Plugin
 ----------------
-## Getting started
+## Table of Contents
+<a name="table-of-contents"></a>
+- **[Getting started](#getting-started)**
+  - [Introduction](#introduction)
+  - [System Requirements](#system-requirements)
+  - [Install the Plugin](#install-the-plugin)
+  - [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
+  - [Set up Carerix](#set-up-carerix)
+  - [Configure ApplyURL](#configure-applyurl)
+  - [Sync the vacancies](#sync-the-vacancies)
+- **[Setting up](#setting-up)**
+  - [Sources](#sources)
+  - [Medium](#medium)
+  - [Extra Mediums](#extra-mediums)
+  - [Application Forms](#application-forms)
+  - [Job Alert Subscription](#job-alert-subscription)
+  - [Newsletter Subscription](#newsletter-subscription)
+  - [The page after the activation link](#the-page-after-the-activation-link)
+  - [Recruiter photo](#recruiter-photo)
+  - [Company logo](#company-logo)
+  - [Taxonomies](#taxonomies)
+  - [Featured vacancies](#featured-vacancies)
+- **[Multiple languages](#multiple-languages)**
+  - [Multilingual Websites](#multilingual-websites)
+  - [Several languages without WPML](#several-languages-without-wpml)
+- **[Search engines and tracking](#search-engines-and-tracking)**
+  - [Google for Jobs](#google-for-jobs)
+  - [Web Analytics](#web-analytics)
+  - [Applicant Source Tracking](#applicant-source-tracking)
+  - [Create RSS feeds per category](#create-rss-feeds-per-category)
+- **[Reference](#reference)**
+  - [Shortcodes Reference](#shortcodes-reference)
+  - [How to change titles/labels?](#how-to-change-titleslabels)
+  - [How to use the 'cxwordpress_post_updated' hook?](#how-to-use-the-cxwordpress_post_updated-hook)
+  - [Cx Module – Developer Documentation](#cx-module--developer-documentation)
+- **[Problems and FAQ](#problems-and-faq)**
+  - [Diagnostics](#diagnostics)
+  - [FAQ (Frequently Asked Questions)](#faq-frequently-asked-questions)
+- **[Support](#support)**
+  - [Updating the Plugin](#updating-the-plugin)
+  - [Downgrading the Plugin](#downgrading-the-plugin)
+  - [Uninstall the Plugin](#uninstall-the-plugin)
+  - [Disclaimer](#disclaimer)
+
+# Getting started
 > [!Tip]
-> 1. Download and install the [latest plugin version](https://github.com/carerix/Cx-WP-Plugin/releases)
-> 2. [Connect the plugin to Carerix](#authorisation-of-the-plugin-for-the-specified-carerix-application)
-> 3. [Configure ApplyURL](#configure-applyurl)
-> 4. Sync all Publications
+> 1. Check the [system requirements](#system-requirements)
+> 2. [Install the plugin](#install-the-plugin)
+> 3. [Connect the plugin to Carerix](#authorisation-of-the-plugin-for-the-specified-carerix-application)
+> 4. [Set up Carerix](#set-up-carerix)
+> 5. [Configure ApplyURL](#configure-applyurl)
+> 6. [Sync the vacancies](#sync-the-vacancies)
 >
 > See the Demo website at [plugin.carerix.com](https://plugin.carerix.com/)
 
-## 1. Introduction
+## Introduction
+<a name="1-introduction"></a>
 The Carerix WordPress Plugin converts vacancies from Carerix to WordPress Posts (posts), making use of the power of WordPress.
 Applications for each Vacancy are automatically processed in Carerix.
 This means more flexibility and a big performance boost. The plugin therefore works ideally for responsive websites, and also ensures search engine optimized vacancies on your website.
@@ -31,70 +78,29 @@ The Carerix WordPress plugin is the connection between the Carerix application a
 * **Carerix administrator**: Has the administrator user role and is able to manage the Carerix data-tables (e.g. Country table), mediums and email templates.
 * **WordPress administrator**: Webbuilder with rights to manage the settings of WordPress, can install/configure plugins and knows how to create/edit pages (with sidebars). HTML skills are useful
 
-# Table of Contents
-1. [Introduction](#1-introduction)
-   - [Features](#features)
-   - [Roles & rights](#roles--rights)
-2. [Installation & Configuration](#installation--configuration)
-   - [Latest release](#latest-release)
-   - [System Requirements](#system-requirements)
-   - [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
-   - [Configure ApplyURL](#configure-applyurl)
-   - [Custom URL in Email Templates](#custom-url-in-email-templates)
-3. [Settings & Usage](#3-settings--usage)
-   - [Sources](#sources)
-   - [Medium](#medium)
-   - [Application Forms](#application-forms)
-   - [Recruiter photo](#recruiter-photo)
-   - [Company logo](#company-logo)
-   - [Shortcodes Reference](#shortcodes-reference)
-   - [Taxonomies](#taxonomies)
-   - [Job Alert Subscription](#job-alert-subscription)
-   - [Newsletter Subscription](#newsletter-subscription)
-   - [The page after the activation link](#the-page-after-the-activation-link)
-4. [Advanced Features](#4-advanced-features)
-   - [Diagnostics](#diagnostics)
-   - [Multilingual Websites](#multilingual-websites)
-   - [Several languages without WPML](#several-languages-without-wpml)
-   - [Featured vacancies](#featured-vacancies)
-   - [Google for Jobs](#google-for-jobs)
-   - [Web analytics](#web-analytics)
-   - [Applicant Source Tracking](#applicant-source-tracking)
-   - [Create RSS feeds per category](#create-rss-feeds-per-category)
-   - [How to use the 'cxwordpress_post_updated' hook?](https://github.com/carerix/Cx-WP-Plugin/blob/main/README.md#how-to-use-the-cxwordpress_post_updated-hook)
-   - [How to change titles/labels?](https://github.com/carerix/Cx-WP-Plugin/blob/main/README.md#how-to-change-titleslabels)
-   - [Cx Module – Developer Documentation](https://github.com/carerix/Cx-WP-Plugin/blob/main/README.md#cx-module--developer-documentation)
-5. [FAQ (Frequently Asked Questions)](#5-faq-frequently-asked-questions)
-6. [Support](#6-support)
-   - [System Requirements](#system-requirements)
-   - [Updating the Plugin](#updating-the-plugin)
-   - [Uninstall the Plugin](#uninstall-the-plugin)
-7. [Disclaimer](#disclaimer)
-8. [Required and recommended specifications](#required-and-recommended-specifications)
+## System Requirements
 
+**Mandatory**:
+* Linux with Apache 2.x, NGINX or (Open)LiteSpeed
+* WordPress 5.8 or higher
+* PHP 8.2 or higher
+   * Curl
+   * OpenSSL
+   * JSON
+* MySQL 5+ / MariaDB
+* PHP Memory: 256MB recommended (128MB min, 512MB+ for complex sites)
 
-## Latest release
-
-> [!Tip]
-> Download the [Latest Release of the Carerix WordPress plugin](https://github.com/carerix/Cx-WP-Plugin/releases)
-
-# Installation & Configuration
-
-1. Download and install the [latest plugin version](https://github.com/carerix/Cx-WP-Plugin/releases)
-2. WordPress website: Configure permalinks: **Settings → Permalinks** (choose any structure except plain)
-3. Carerix application: Set up required email templates:
-   | Email template | Description |
-   |----------|---------|
-   | web-confirm  | Confirmation mail to Candidate |
-   | web-notify | Internal notification email |
-   | web-dupwarn | Internal notification about a possible duplicate Candidate |
-   | JobAlert | Job alert emails |
-   | web-subscribe | Job alert signup confirmation |
-   | web-subscribe-nl | Newsletter signup confirmation |
-
-
-5. Connect the plugin to Carerix, see [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
-6. Make sure to have at least 1 Vacancy published: Medium code 'web', Start date in the past, End date in the future
+## Install the Plugin
+* Make sure the hosting environment meets the technical requirements
+* Go to **Plugins** → **Add New** → **Upload**
+    * Upload the archive you have just saved
+    * Click **Install**
+* When the upload is completed, click on the **Activate Plugin** link
+* Go to the **Settings** → **Permalinks** panel and choose any structure except **Plain**.
+* Do NOT put your site url in the permalinks field. You must use one of the structure tags, or a combination of tags only.
+    * Make sure you don't cache the Vacancy Posts with caching plugins like W3 total cache, Comet cache, Rocket cache.
+* Check your Administration Panels or WordPress blog to see if the Plugin is working.
+* Then [connect the plugin to Carerix](#authorisation-of-the-plugin-for-the-specified-carerix-application).
 
 
 > [!IMPORTANT]
@@ -120,11 +126,26 @@ The Carerix WordPress plugin is the connection between the Carerix application a
 > ### Application name + token (classic)
 > Still fully supported, but Carerix is phasing it out. You need the Application name, which is the first part of **applicationname**.carerix.net, and an Application Token. You always get the Application Token from the Carerix helpdesk: [support@carerix.com](mailto:support@carerix.com).
 
-5. Configure ApplyURL in Carerix:
-> [!IMPORTANT]  
-> The ApplyURL is crucial for the correct link to a Job or Application form on the website.
+
+<a name="installation--configuration"></a>
+## Set up Carerix
+A Carerix administrator does this in the Carerix application.
+
+1. Set up the email templates the plugin uses:
+   | Email template | Description |
+   |----------|---------|
+   | web-confirm  | Confirmation mail to Candidate |
+   | web-notify | Internal notification email |
+   | web-dupwarn | Internal notification about a possible duplicate Candidate |
+   | JobAlert | Job alert emails |
+   | web-subscribe | Job alert signup confirmation |
+   | web-subscribe-nl | Newsletter signup confirmation |
+2. Make sure at least 1 vacancy is published: medium code `web`, start date in the past, end date in the future.
 
 ## Configure ApplyURL
+> [!IMPORTANT]
+> The ApplyURL is crucial for the correct link to a Job or Application form on the website.
+
 In templates use the standard ApplyURL setting when you need the same URL structure across multiple templates. This is the CxScript to fetch the Apply URL in templates:
 ```
 <cx:write value="$activity.toPublication.applyUrl" />
@@ -150,52 +171,13 @@ Common use cases:
 - Newsletters
 - Social media posts
 
-# 3. Settings & Usage
+## Sync the vacancies
+The plugin fetches new and changed vacancies from Carerix every 10 minutes. To fetch them right away, go to **Carerix → Settings** and click **Synchronize new/changed items from Carerix**.
 
-### Settings of a (custom) Application Form
-You can create a new form and link it to the desired Job feed source. For each form you can synchronize the fields from Carerix.
-Note that you must first save the title of the form before you can synchronize. You can compose each form yourself by or (un)checking the appropriate (and/or required) fields.
+Don't see any vacancies? See [Why don't I see any vacancies?](#why-dont-i-see-any-vacancies) and [Diagnostics](#diagnostics).
 
-These settings are for all forms together, under **Carerix → Application Forms → General Forms Settings**:
-
-* Address format: International / Dutch. For Dutch each field is split on it's own form field while for International the entire addres can be inserted in one textarea.
-* Agreement link (No agreement link by default):
-    * Insert desired text in the “Agreement Label” and in “Agreement text” fields to display the link.
-    * Insert an URL to be associated with the agreement text url. If Agreement URL field is filled it takes precedent over the Agreement text.
-* Captcha: see [Reducing spam with Captcha](#reducing-spam-with-captcha)
-* Advanced: **Refresh datanodes cache**. If you made a change in the Carerix System to one of the DataNodes used here, you should clean the cache.
-
-
-### Reducing spam with Captcha
-A captcha checks whether a form was filled in by a person and not by a bot. You set it up once for all forms under **Carerix → Application Forms → General Forms Settings**, section **Captcha**.
-
-**1. Choose the forms.** Under "Where to use captcha", tick the forms you want to protect:
-* Display Captcha on all (Open) Application Forms
-* Display Captcha on all Job Alert Subscribe Forms
-* Display Captcha on all Newsletter Subscribe Forms
-
-The first box covers every application form: the one behind the apply button, `[cx_apply_form]` and `[cx_open_application]`. A form without a ticked box has no protection, so check this first when spam comes in.
-
-**2. Choose the engine.** Under "Captcha engine":
-* **Internal engine (retype from image)**: the visitor retypes the characters from an image. No account needed. It stops simple bots.
-* **Google reCAPTCHA v3 (invisible)**: Google scores each visitor in the background. The visitor sees nothing extra.
-
-Still getting spam with the internal engine? Switch to Google reCAPTCHA v3. It stops more bots, and real applicants don't have to do anything.
-
-**3. Set up Google reCAPTCHA v3.**
-1. In Google, create a score-based (v3) key for your website's domain: [Create reCAPTCHA keys for websites](https://cloud.google.com/recaptcha/docs/create-key-website).
-2. Copy the keys into **reCAPTCHA Site Key** and **reCAPTCHA Secret Key**.
-3. Click **Test reCAPTCHA connection**. It checks the Secret Key with Google. It does not check whether the key belongs to your domain.
-4. Click **Save changes**.
-
-**4. Set the threshold.** Google gives every visitor a score from 0.0 (bot) to 1.0 (human). A submission with a score below "Minimum treshold value to consider a user as human" is refused.
-* Fill in a value yourself. 0.5 is a good start. When the field is empty, no submission is refused.
-* Spam still gets through? Raise it in small steps, for example to 0.7.
-* Real applicants get refused? Lower it, for example to 0.4.
-
-> [!NOTE]
-> When Google can't be reached or the keys are wrong, the form shows an error and nothing is sent. The reason is in the plugin log, see [How to enable logging](#how-to-enable-logging-and-where-is-the-logfile).
-
+# Setting up
+<a name="3-settings--usage"></a>
 
 ## Sources
 
@@ -267,11 +249,171 @@ By default a form named **Default Form** is ready for use. You can edit it, but 
 4. You can reorder fields with drag and drop and you can drag & drop whole sections (on the right side)
 5. Copy paste the shortcode of the form to the page where you want to use it as an 'Open Application form', for example:
 ```
-[cx_open_application openFormID="2"]
+[cx_open_application openformid="2"]
 ```
 (Make sure the Open Application in the Carerix system meets all requirements (see [Open Application](https://help.carerix.com/en/articles/2349466-open-application)). By default this is Vacancy 1 with a publication is assigned as Open Application)
 
-See the Application Shortcodes below for usage:
+All options: [`[cx_apply_form]`](#cx_apply_form), [`[cx_open_application]`](#cx_open_application) and [`[cx_apply_button]`](#cx_apply_button) in the Shortcodes Reference.
+
+
+### Settings of a (custom) Application Form
+You can create a new form and link it to the desired Job feed source. For each form you can synchronize the fields from Carerix.
+Note that you must first save the title of the form before you can synchronize. You can compose each form yourself by or (un)checking the appropriate (and/or required) fields.
+
+These settings are for all forms together, under **Carerix → Application Forms → General Forms Settings**:
+
+* Address format: International / Dutch. For Dutch each field is split on it's own form field while for International the entire addres can be inserted in one textarea.
+* Agreement link (No agreement link by default):
+    * Insert desired text in the “Agreement Label” and in “Agreement text” fields to display the link.
+    * Insert an URL to be associated with the agreement text url. If Agreement URL field is filled it takes precedent over the Agreement text.
+* Captcha: see [Reducing spam with Captcha](#reducing-spam-with-captcha)
+* Advanced: **Refresh datanodes cache**. If you made a change in the Carerix System to one of the DataNodes used here, you should clean the cache.
+
+
+### Reducing spam with Captcha
+A captcha checks whether a form was filled in by a person and not by a bot. You set it up once for all forms under **Carerix → Application Forms → General Forms Settings**, section **Captcha**.
+
+**1. Choose the forms.** Under "Where to use captcha", tick the forms you want to protect:
+* Display Captcha on all (Open) Application Forms
+* Display Captcha on all Job Alert Subscribe Forms
+* Display Captcha on all Newsletter Subscribe Forms
+
+The first box covers every application form: the one behind the apply button, `[cx_apply_form]` and `[cx_open_application]`. A form without a ticked box has no protection, so check this first when spam comes in.
+
+**2. Choose the engine.** Under "Captcha engine":
+* **Internal engine (retype from image)**: the visitor retypes the characters from an image. No account needed. It stops simple bots.
+* **Google reCAPTCHA v3 (invisible)**: Google scores each visitor in the background. The visitor sees nothing extra.
+
+Still getting spam with the internal engine? Switch to Google reCAPTCHA v3. It stops more bots, and real applicants don't have to do anything.
+
+**3. Set up Google reCAPTCHA v3.**
+1. In Google, create a score-based (v3) key for your website's domain: [Create reCAPTCHA keys for websites](https://cloud.google.com/recaptcha/docs/create-key-website).
+2. Copy the keys into **reCAPTCHA Site Key** and **reCAPTCHA Secret Key**.
+3. Click **Test reCAPTCHA connection**. It checks the Secret Key with Google. It does not check whether the key belongs to your domain.
+4. Click **Save changes**.
+
+**4. Set the threshold.** Google gives every visitor a score from 0.0 (bot) to 1.0 (human). A submission with a score below "Minimum treshold value to consider a user as human" is refused.
+* Fill in a value yourself. 0.5 is a good start. When the field is empty, no submission is refused.
+* Spam still gets through? Raise it in small steps, for example to 0.7.
+* Real applicants get refused? Lower it, for example to 0.4.
+
+> [!NOTE]
+> When Google can't be reached or the keys are wrong, the form shows an error and nothing is sent. The reason is in the plugin log, see [How to enable logging](#how-to-enable-logging-and-where-is-the-logfile).
+
+
+## Job Alert Subscription
+In WordPress you can show a form for job alerts (vacancy subscription). When candidates signup they will receive emails in the future containing vacancies that fit their selected criteria: daily by default, or as set with `frequency`.
+
+For the following instructions you need to have Admin rights in Carerix and be familiar with [Carerix Table](https://help.carerix.com/en/articles/1810726) editing.
+
+1. Setup in Carerix: [See Job Alert guide](https://help.carerix.com/en/articles/1954170)
+2. Required email templates: `web-subscribe`, `JobAlert`. Without an active `web-subscribe` the form is not shown: the page shows a short instruction instead.
+3. Fill in the template part `activateSubscriptionDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
+4. Create a standalone Job Alert Subscription page, use this shortcode on a regular WordPress page (don't forget to edit the parameters). All options: [`[cx_job_alert_subscription]`](#cx_job_alert_subscription).
+
+```
+[cx_job_alert_subscription
+  confirmation_message="Thank you!"
+  confirmation_url="/thank_you/"
+  frequency="twiceweekly"
+  layout="firstname,lastnameprefix,lastname;
+          email:1/1;
+          gender:1/3;
+          functions:1/2,regions:1/2;"]
+```
+> [!TIP]
+> The layout attribute allows developers to control the visual layout of fields in the [cx_job_alert_subscription] shortcode with 1/1, 1/3 or 1/2 or the regular full width.
+> Maximum of 3 elements per row. More than 3 elements will fall back to full-width rendering.<BR>
+> <BR>
+> You need to **enable the Flexbox layout**: <BR>
+> `Carerix` → `Application Forms` → `General Forms Settings` → `CSS layout` → `Flexbox layout`
+
+### Form Fields
+- Email address
+- First/Last name (with prefix)
+- Gender
+- Country preferences (if multiple available)
+- Three region preferences (provinces/counties/departments)
+- Two function group preferences with optional business-line selector
+- GDPR agreement checkbox
+- Captcha, see [Reducing spam with Captcha](#reducing-spam-with-captcha)
+
+
+### Subscription Process
+1. Candidate submits form with job preferences
+2. Receives opt-in activation email
+3. Clicks activation link to confirm subscription
+4. Starts receiving job alerts matching their criteria
+5. Can unsubscribe via link in alert emails
+
+### Customizing Job Alert Selection Options
+Access Carerix Tables to customize dropdown options for the Job Alert:
+1. **Countries** (table: 'Land')
+   - Uncheck "not for web" to hide unwanted countries
+   - Single enabled country removes dropdown entirely
+
+2. **Business Lines** (table: 'Vakgebied/Business line') 
+   - Enable "not for web" for unused business lines
+   - Keep "Standard" business line with "not for web" disabled
+   
+3. **Function Groups** (table: 'functie 0 / function 0')
+   - Enable desired groups and connect to business lines
+   - Disable "not for web" for groups to display
+
+After modifying tables, clear cache: **Carerix → Application Forms → General Forms Settings → Refresh datanodes cache**
+
+
+## Newsletter Subscription
+In WordPress you can show a signup form for a newsletter in Carerix. Someone who signs up first gets an email, and only becomes a subscriber after clicking the link in it.
+
+For the following instructions you need Admin rights in Carerix.
+
+1. Create the newsletter in Carerix and note its ID.
+2. Required email template: `web-subscribe-nl`. Install it via **Maintenance → Templates → Library** and set it to active. Without it the form is not shown: the page shows a short instruction instead, so nobody signs up for an email that can't be sent.
+3. Fill in the template part `activateNewsletterDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
+4. Put the shortcode on a regular WordPress page:
+
+```
+[cx_newsletter_subscription newsletterID="1"]
+
+[cx_newsletter_subscription newsletterID="1" form-language="en"]
+```
+
+All options, including the form language: [`[cx_newsletter_subscription]`](#cx_newsletter_subscription).
+
+The newsletter box on the application form sends the same confirmation email with `web-subscribe-nl`.
+
+### Form Fields
+- Email address (required)
+- First name
+- Last name (required)
+- Captcha, see [Reducing spam with Captcha](#reducing-spam-with-captcha)
+
+### Subscription Process
+1. Visitor submits the form
+2. Receives a confirmation email
+3. Clicks the activation link in that email
+4. Is now a subscriber of the newsletter
+
+## The page after the activation link
+The activation link in both confirmation emails opens a page in Carerix. What that page shows comes from a template part, which you set in **Maintenance → Settings → Template parts**:
+
+| Signup form | When it worked | When it failed |
+|---|---|---|
+| Job alert | `activateSubscriptionDoneMessage` | `activateSubscriptionFailedMessage` |
+| Newsletter | `activateNewsletterDoneMessage` | `activateNewsletterFailedMessage` |
+
+An empty template part gives a blank page, which looks like the signup failed. Fill it in one of two ways.
+
+**Show a message on that page:**
+```
+Thank you, your subscription is confirmed.
+```
+
+**Send the visitor to a page on your own website:**
+```
+<cx:header name="Refresh" value="0; URL=https://yoursite.com/thank-you/"/>Thank you, your subscription is confirmed.
+```
 
 
 ## Recruiter photo
@@ -282,14 +424,7 @@ Go to **Carerix → Settings**, section **Job post settings**, tick **Recruiter 
 
 ### Showing the photo
 * **Automatically:** if your theme shows the author's picture on a post, it now shows the recruiter's photo there.
-* **With a shortcode:** place `[cx_owner_photo]` where you want it in the vacancy template.
-
-| Parameter | Description |
-|---|---|
-| `size` | Any WordPress image size. Default: `thumbnail` |
-| `class` | Extra CSS classes |
-| `alt` | Alt text. Default: the recruiter's name |
-| `raw` | `yes` gives only the image address, for your own `<img src="">` |
+* **With a shortcode:** place `[cx_owner_photo]` where you want it in the vacancy template. All options: [`[cx_owner_photo]`](#cx_owner_photo).
 
 Without a photo in Carerix the shortcode shows nothing: no placeholder and no broken image.
 
@@ -329,14 +464,7 @@ Otherwise the vacancy shows no logo, on your site and in Google, and the plugin 
 The company name `[cx_organization]` only follows the Carerix anonymous setting. The logo is stricter, because a file in the media library can be found even when no page shows it. Want the name hidden too when you publish anonymously? Leave `[cx_organization]` out of your vacancy template.
 
 ### Showing the logo
-Place `[cx_company_logo]` where you want it in the vacancy template, for example `[cx_company_logo size="medium" class="client-logo"]`.
-
-| Parameter | Description |
-|---|---|
-| `size` | Any WordPress image size. Default: `medium` |
-| `class` | Extra CSS classes |
-| `alt` | Alt text. Default: the company name |
-| `raw` | `yes` gives only the image address, for your own `<img src="">` |
+Place `[cx_company_logo]` where you want it in the vacancy template, for example `[cx_company_logo size="medium" class="client-logo"]`. All options: [`[cx_company_logo]`](#cx_company_logo).
 
 Without a logo the shortcode shows nothing.
 
@@ -352,1457 +480,6 @@ The logo is copied into your media library and made to fit 600 by 600 pixels. A 
 * The plugin checks for logo changes after each sync and once an hour. A replaced logo replaces the old file, and a removed logo is removed from the site.
 * Switching it off stops new logos. Logos already on the site stay.
 
-
-## Shortcodes Reference
-
-This list comes from the plugin itself.
-
-You can use the vacancy shortcodes in the Excerpt, Header, Body or Footer of a Source, to build your vacancy template.
-
-### Forms
-
-Forms for applying and signing up. Put them in any page or post.
-
-Click a shortcode to see its options and an example.
-
-<details>
-<summary><code>[cx_open_application]</code> &nbsp; Application form for an open application.</summary>
-
-Displays the application form for an open application. In *Dashboard->Carerix->Application Forms* you can find the form ID.
-
-**Requirements**
-
-For this functionality to work, in the Carerix system, a published job order marked as an "open application" must be present.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `openformid` | `x` | required | Replace x by the application form ID |
-| `openpubid` | `y` | – | Optionally force to use a different Carerix publication-ID |
-| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
-
-**Example**
-
-```
-[cx_open_application openformid="1"]
-[cx_open_application openformid="1" form-language="fr"]
-```
-
-**Form language**
-
-Add `form-language` to choose the language the form speaks.
-
-| You write | The form speaks |
-|---|---|
-| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
-| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
-| a language code, like `nl` or `fr` | That language, always. |
-
-What changes:
-
-- Labels, hints and error messages of the form.
-- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
-
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
-
-</details>
-
-<details>
-<summary><code>[cx_apply_form]</code> &nbsp; Application form for the current vacancy post.</summary>
-
-Displays the application form for the current vacancy post. Typically use this to display both the vacancy information and application form at the same page.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
-
-**Example**
-
-```
-[cx_apply_form]
-[cx_apply_form form-language="wpml"]
-[cx_apply_form form-language="fr"]
-```
-
-**Form language**
-
-Add `form-language` to choose the language the form speaks.
-
-| You write | The form speaks |
-|---|---|
-| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
-| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
-| a language code, like `nl` or `fr` | That language, always. |
-
-What changes:
-
-- Labels, hints and error messages of the form.
-- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
-
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
-
-**Notes**
-
-The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
-
-</details>
-
-<details>
-<summary><code>[cx_apply_button]</code> &nbsp; Apply button which links to the application form on a separate URL.</summary>
-
-Displays the apply button which links to the application form on a separate URL. Typically, this shortcode is used under the vacancy information.  
-To display the application form and avoid a separate application form page, use `[cx_apply_form]` instead.
-
-**Example**
-
-```
-[cx_apply_button]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_job_alert_subscription]</code> &nbsp; Job alert signup form.</summary>
-
-Displays the job alert signup form.  
-After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
-
-**Requirements**
-
-Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `confirmation_message` | `abc` | – | Replace abc by a suitable UI message which appears after a successful signup |
-| `confirmation_url` | `abc` | – | Optionally redirect to a specific (relative) URL after a successful signup |
-| `frequency` | `daily`, `bidaily`, `tridaily`, `twiceweekly`, `weekly`, `biweekly`, `monthly` | `daily` | Optionally specify a different default time schedule for the subscriber |
-
-How often each `frequency` value sends the job alert:
-
-| Value | How often | Days |
-|---|---|---|
-| `daily` | Every day | – |
-| `bidaily` | Every 2 days | Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday... |
-| `tridaily` | Every 3 days | Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday... |
-| `twiceweekly` | Twice a week | Sunday, Wednesday, Sunday... |
-| `weekly` | Once a week | Sunday, Sunday... |
-| `biweekly` | Every 2 weeks | Every Sunday every other week |
-| `monthly` | Once a month | Every first day of the month |
-
-**Example**
-
-```
-[cx_job_alert_subscription]
-[cx_job_alert_subscription confirmation_url="/thank_you/" frequency="weekly"]
-```
-
-**Notes**
-
-This form has no `form-language` option.
-
-</details>
-
-<details>
-<summary><code>[cx_newsletter_subscription]</code> &nbsp; Newsletter signup form for existing newsletters in the Carerix system.</summary>
-
-Displays a newsletter signup form for existing newsletters in the Carerix system.  
-After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
-
-**Requirements**
-
-Requirements in the Carerix system: a newsletter to subscribe to, and an active email template with code `web-subscribe-nl`. Install it via *Maintenance → Templates → Library*. Without it, the form is not displayed.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `newsletterID` | `x` | required | Set x to the corresponding newsletter ID listed in the Carerix system. |
-| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
-
-**Example**
-
-```
-[cx_newsletter_subscription newsletterID="1"]
-[cx_newsletter_subscription newsletterID="1" form-language="en"]
-```
-
-**Form language**
-
-Add `form-language` to choose the language the form speaks.
-
-| You write | The form speaks |
-|---|---|
-| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
-| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
-| a language code, like `nl` or `fr` | That language, always. |
-
-What changes:
-
-- Labels, hints and error messages of the form.
-- Also the confirmation email, but only for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
-- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
-
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
-
-</details>
-
-### Vacancy texts
-
-The text sections of the vacancy, as written in Carerix.
-
-Click a shortcode to see its options and an example.
-
-<details>
-<summary><code>[cx_intro_information]</code> &nbsp; Vacancy introduction information.</summary>
-
-Displays the vacancy introduction information.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_intro_information heading="no"]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_vacancy_information]</code> &nbsp; Description of the position.</summary>
-
-Displays the description of the position.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_vacancy_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_requirements_information]</code> &nbsp; Description of the requirements for the position.</summary>
-
-Displays the description of the requirements for the position.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_requirements_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_offer_information]</code> &nbsp; What the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).</summary>
-
-Displays what the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_offer_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_company_information]</code> &nbsp; Description of the organization and/or department where the vacancy is located.</summary>
-
-Displays the description of the organization and/or department where the vacancy is located.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_company_information heading="h2"]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_function_contact_information]</code> &nbsp; Contact details for the applicant to obtain more information about the position and the organization.</summary>
-
-Displays the contact details for the applicant to obtain more information about the position and the organization.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_function_contact_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_application_contact_information]</code> &nbsp; Person at the client who serves as the first point of contact.</summary>
-
-Displays the person at the client who serves as the first point of contact.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_application_contact_information heading="h2"]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-### Vacancy details
-
-Single facts about the vacancy.
-
-Click a shortcode to see its options and an example.
-
-<details>
-<summary><code>[cx_apply_until]</code> &nbsp; Final application date in the general WordPress format setting or a custom format.</summary>
-
-Displays the final application date in the general WordPress format setting or a custom format.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
-
-**Example**
-
-```
-[cx_apply_until]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_company_logo]</code> &nbsp; Logo of the client the vacancy is for, from Carerix.</summary>
-
-Displays the client's logo for the vacancy, taken from the attachment in Carerix whose type has the tag "LogoTag" (its name differs per Carerix app, for example "Logo" or "Bedrijfs-logo"): the vacancy's own logo, or its company's when the vacancy has none.  
-The logo is copied into your media library, so it is served from your own site.  
-Outputs nothing on an anonymous vacancy, when "Always publish jobs anonymously" is on, or when there is no logo.
-
-**Requirements**
-
-This requires "Company logo" to be switched on under Carerix → Settings.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `size` | `thumbnail`, `medium`, `large`, `full` | `medium` | Any registered WordPress image size |
-| `class` | any text | – | Extra CSS class on the &lt;img&gt; |
-| `alt` | any text | – | Alt text; defaults to the company name |
-| `raw` | `yes`, `no` | `no` | Use `yes` to output only the URL, for placing inside your own &lt;img src=""&gt; |
-
-**Example**
-
-```
-[cx_company_logo size="medium" class="client-logo"]
-<img src="[cx_company_logo raw='yes']" alt="Our client">
-```
-
-</details>
-
-<details>
-<summary><code>[cx_country]</code> &nbsp; Country or countries of the vacancy.</summary>
-
-Displays the country or countries of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `separator` | any text | `, ` | Separate each country by a comma or another character. |
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_country]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_education]</code> &nbsp; Educational requirements of the vacancy.</summary>
-
-Displays the educational requirements of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `separator` | any text | `, ` | Separate each education by a comma or another character. |
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_education]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_employment]</code> &nbsp; Contract type of employment, e.g. Temporarily contract.</summary>
-
-Displays the contract type of employment, e.g. Temporarily contract.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_employment]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_end_date]</code> &nbsp; Publication end date.</summary>
-
-Displays the publication end date. Please consider using `[cx_apply_until]` if you want to show the date of the final day applicants can apply.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
-
-**Example**
-
-```
-[cx_end_date label="no" raw="no" container="span"]
-[cx_end_date raw="yes"]
-```
-
-`[cx_end_date label="no" raw="no" container="span"]`: nicely date formatted  
-`[cx_end_date raw="yes"]`: raw ODBC date
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_extra]</code> &nbsp; Extra/additional field that is activated in joborders or publications in the Carerix system.</summary>
-
-Displays an extra/additional field that is activated in joborders or publications in the Carerix system.
-
-**Requirements**
-
-This is an advanced feature. Prepared configuration in the Carerix system is required. In the settings of this plugin extra/additional field support must be enabled.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `field` | `yourcarerixfieldcode` | required | The configured code (ID) of the field to identify it in the Carerix system |
-| `separator` | any text | `, ` | Separate each item by a comma or another character. Useful for outputing multiple entries like checkboxes |
-| `type` | `string`, `date` | `string` | Formats a date field as configured in the general WordPress settings |
-| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
-
-**Example**
-
-```
-[cx_extra field="coffee_preference"]
-[cx_extra field="coffee_purchase_date" type="date"]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_field]</code> &nbsp; Field (area of expertise) of the vacancy.</summary>
-
-Displays the field (area of expertise) of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_field]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_function_group]</code> &nbsp; Function group of the vacancy, for example "ICT professionals."</summary>
-
-Function group of the vacancy, for example "ICT professionals."
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_function_group]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_function_position]</code> &nbsp; The position within the function group to which the vacancy belongs, for example "Network administrator" from the group "ICT professionals".</summary>
-
-The position within the function group to which the vacancy belongs, for example "Network administrator" from the group "ICT professionals".
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_function_position]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_hours_per_week]</code> &nbsp; Working hours per week.</summary>
-
-Displays the working hours per week.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_hours_per_week]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_industry]</code> &nbsp; Industry of the vacancy, e.g. <i>Accountancy</i> (as part of the sector <i>Business services</i>).</summary>
-
-Displays the industry of the vacancy, e.g. *Accountancy* (as part of the sector *Business services*).
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_industry]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_job_end_date]</code> &nbsp; Date of the last working day of the employee.</summary>
-
-Displays the date of the last working day of the employee. Field in Carerix: Job -> Administration ->  End Date.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
-
-**Example**
-
-```
-[cx_job_end_date label="no" container="span"]
-[cx_job_end_date dateformat="F Y"]
-[cx_job_end_date raw="yes"]
-```
-
-`[cx_job_end_date label="no" container="span"]`: nicely date formatted  
-`[cx_job_end_date dateformat="F Y"]`: date formatted as month and year  
-`[cx_job_end_date raw="yes"]`: raw ODBC date
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_job_group]</code> &nbsp; Group(s) the vacancy is appointed to.</summary>
-
-Displays the group(s) the vacancy is appointed to. Don't confuse this one with [cx_function_group]. Groups are free to be defined in the Carerix system. A useful group for website purposes is *top vacancies* to use for a vacancy carousel.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `separator` | any text | `, ` | Separate each group by a comma or another character. |
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_job_group]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_job_start_date]</code> &nbsp; Date of the first working day of the employee.</summary>
-
-Displays the date of the first working day of the employee. Field in Carerix: Job -> Administration ->  Start Date.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
-
-**Example**
-
-```
-[cx_job_start_date label="no" container="span"]
-[cx_job_start_date dateformat="F Y"]
-[cx_job_start_date raw="yes"]
-```
-
-`[cx_job_start_date label="no" container="span"]`: nicely date formatted  
-`[cx_job_start_date dateformat="F Y"]`: date formatted as month and year  
-`[cx_job_start_date raw="yes"]`: raw ODBC date
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_job_title]</code> &nbsp; Job title of the vacancy.</summary>
-
-Displays the job title of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_job_title]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_medium]</code> &nbsp; Medium-code of the Carerix publication of the job post.</summary>
-
-Displays medium-code of the Carerix publication of the job post.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `type` | letters, see what it does | `code` | Uses the mediumcode, other options reserved for future changes |
-
-**Example**
-
-```
-[cx_medium]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_office_name]</code> &nbsp; Office name (agency) which is connected to the vacancy.</summary>
-
-Displays the office name (agency) which is connected to the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_office_name]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_organization]</code> &nbsp; Organization/company name of the vacancy.</summary>
-
-Displays the organization/company name of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_organization]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_procedure]</code> &nbsp; Hiring procedure of the vacancy, e.g. Recruitment &amp; Selection or Secondment.</summary>
-
-Displays the hiring procedure of the vacancy, e.g. Recruitment &amp; Selection or Secondment.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_procedure]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_procedure_category]</code> &nbsp; Category of the hiring procedure of the vacancy, e.g. Temporary work for procedure Secondment.</summary>
-
-Displays the category of the hiring procedure of the vacancy, e.g. Temporary work for procedure Secondment.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_procedure_category]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_professional_level]</code> &nbsp; Required professional level.</summary>
-
-Displays the required professional level.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_professional_level]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_publication_id]</code> &nbsp; Carerix publication ID of the current job post.</summary>
-
-Displays the Carerix publication ID of the current job post.
-
-**Example**
-
-```
-[cx_publication_id]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_region]</code> &nbsp; Region or regions of the vacancy.</summary>
-
-Displays the region or regions of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `separator` | any text | `, ` | Separate each region by a comma or another character. |
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_region]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_required_drivinglicense]</code> &nbsp; Driving license requirement</summary>
-
-Displays driving license requirement
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_required_drivinglicense]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_required_experience]</code> &nbsp; Required experience (expressed in time).</summary>
-
-Displays the required experience (expressed in time).
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_required_experience]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_salary]</code> &nbsp; Salary range.</summary>
-
-Displays the salary range.
-
-**Requirements**
-
-In the Carerix system the "publish salary" checkbox must be checked.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `show` | letters, see what it does | `csu` | Include these elements, c=currency, s=salary (range), u=(period) unit |
-| `raw` | `yes`, `no` | `no` | Render as (un)formatted text |
-
-**Example**
-
-```
-[cx_salary]
-[cx_salary show="s"]
-[cx_salary show="c" raw="yes"]
-```
-
-`[cx_salary]`: e.g. € 2000-2500 per month  
-`[cx_salary show="s"]`: e.g. 2000-2500  
-`[cx_salary show="c" raw="yes"]`: e.g. EUR
-
-</details>
-
-<details>
-<summary><code>[cx_sector]</code> &nbsp; Sector of the vacancy, e.g. Health care.</summary>
-
-Displays the sector of the vacancy, e.g. Health care.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_sector]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_vacancy_code]</code> &nbsp; Either the vacancy reference code or the vacancy ID.</summary>
-
-Displays either the vacancy reference code or the vacancy ID. The reference code can be manually set in the Carerix system, but defaults to the (autogenerated) vacancy ID aka "vacancy number".
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `type` | `code`, `id` | `code` | Use the reference code or the ID |
-
-**Example**
-
-```
-[cx_vacancy_code]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_vacancy_status]</code> &nbsp; Vacancy status like Lead, New, Active, Filled, On hold, Filled by others, Cancelled, Returned</summary>
-
-Displays the vacancy status like Lead, New, Active, Filled, On hold, Filled by others, Cancelled, Returned
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `type` | `label`, `classification` | `label` | Use label or technical classification tag |
-
-**Example**
-
-```
-[cx_vacancy_status]
-[cx_vacancy_status type="classification"]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_work_location]</code> &nbsp; Work location of the vacancy.</summary>
-
-Displays the work location of the vacancy.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_work_location]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_work_postal_code]</code> &nbsp; Postal code of the work location.</summary>
-
-Displays the postal code of the work location. It's empty if the job order is set to anonymous in the Carerix system.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_work_postal_code]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><code>[cx_workplace_type]</code> &nbsp; Workplace type, e.g. <i>Remote</i>, <i>On site</i> or <i>Hybrid</i></summary>
-
-Displays the workplace type, e.g. *Remote*, *On site* or *Hybrid*
-
-**Example**
-
-```
-[cx_workplace_type]
-```
-
-</details>
-
-### Recruiter
-
-The recruiter who owns the vacancy in Carerix.
-
-Click a shortcode to see its options and an example.
-
-<details>
-<summary><code>[cx_owner_emailaddressbusiness]</code> &nbsp; Business email address of the owner/recruiter of the vacancy post.</summary>
-
-Displays the business email address of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
-
-**Example**
-
-```
-[cx_owner_emailaddressbusiness]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_jobtitle]</code> &nbsp; Job title of the owner/recruiter of the vacancy post.</summary>
-
-Displays the job title of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
-
-**Example**
-
-```
-[cx_owner_jobtitle]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_mobilenumberbusiness]</code> &nbsp; Business mobile phone number of the owner/recruiter of the vacancy post.</summary>
-
-Displays the business mobile phone number of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `type` | `label`, `link` | `label` | Use `link` for a cleaned up digits only tel: link-url |
-
-**Example**
-
-```
-<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_name]</code> &nbsp; "less formal name" of the owner/recruiter of the vacancy post.</summary>
-
-Displays the "less formal name" of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `type` | `name`, `id` | `name` | Use `id` for the Carerix user ID |
-
-**Example**
-
-```
-[cx_owner_name]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_phonenumberbusiness]</code> &nbsp; Business phone number of the owner/recruiter of the vacancy post.</summary>
-
-Displays the business phone number of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `type` | `label`, `link` | `label` | Use `link` for a cleaned up digits only tel: link-url |
-
-**Example**
-
-```
-<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_photo]</code> &nbsp; Photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.</summary>
-
-Displays the photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.  
-The photo is copied into your media library, so it is served from your own site.  
-If the recruiter has no photo in Carerix, this shortcode outputs nothing at all.
-
-**Requirements**
-
-This requires "Recruiter photo" to be switched on under Carerix → Settings.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `size` | `thumbnail`, `medium`, `large`, `full` | `thumbnail` | Any registered WordPress image size |
-| `class` | any text | – | Extra CSS class on the &lt;img&gt; |
-| `alt` | any text | – | Alt text; defaults to the recruiter's name |
-| `raw` | `yes`, `no` | `no` | Use `yes` to output only the URL, for placing inside your own &lt;img src=""&gt; |
-
-**Example**
-
-```
-[cx_owner_photo size="medium" class="recruiter-portrait"]
-<img src="[cx_owner_photo raw='yes']" alt="Your recruiter">
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_promotext]</code> &nbsp; Promotional text of the owner/recruiter of the vacancy post.</summary>
-
-Displays the promotional text of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
-
-**Example**
-
-```
-[cx_owner_promotext]
-```
-
-</details>
-
-<details>
-<summary><code>[cx_owner_url]</code> &nbsp; Personal (social media) URL of the owner/recruiter of the vacancy post.</summary>
-
-Displays a personal (social media) URL of the owner/recruiter of the vacancy post (i.e., the Carerix publication).  
-To ensure this works, make sure that in your Carerix system, the URL types (such as `UrlLinkedInTag`) are assigned in the "Label URL" table. Additionally, all recruiters publishing vacancies to this site should verify that their account profiles in Carerix are up to date with their (social) URLs.  
-If you do not have sufficient privileges to make these changes, ask your Carerix administrator for assistance.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `ref` | `UrlLinkedInTag`, `UrlXTag`, `UrlFacebookTag`, `UrlYouTubeTag`, `UrlWebsiteTag`, `UrlTiktokTag`, `UrlInstagramTag`, `UrlXingTag`, `UrlPinterestTag` | required | Option 1 (preferred): choice of URL type |
-| `ref` | `code-field` | required | Option 2: based on the code-field of the "Label URL" table. **Note that if you fill in the code field in your Carerix system, options 1 and 3 will be neglected!** |
-| `ref` | `label-field` | required | Option 3: based on the label-field entry in the "Label URL" table. However, this option is discouraged because it may lead to unexpected outcomes when labels are changed. |
-
-**Example**
-
-```
-[cx_owner_url ref="UrlLinkedInTag"]
-```
-
-</details>
-
-### Other
-
-Click a shortcode to see its options and an example.
-
-<details>
-<summary><code>[cx_google_for_jobs]</code> &nbsp; Forcefully generates JobPosting structured data as application/ld+json script.</summary>
-
-Forcefully generates JobPosting structured data as application/ld+json script. Only use this shortcode if you are *completely* overriding WordPress single-post templates. This may be the case when using page builders like Elementor or Divi to display the vacancy information pages.
-
-**Example**
-
-```
-[cx_google_for_jobs]
-```
-
-</details>
-
-### Deprecated shortcodes
-
-These no longer work. Remove them from your pages.
-
-- `[cx_brief_section]`
-- `[cx_campaign]`
-- `[cx_job_alert_subscription_link]`
-- `[cx_login_form]`
-- `[cx_print_link]`
-- `[cx_rss_for_all]`
-- `[cx_rss_for_category]`
-- `[cx_social_icons]`
-- `[cx_vacancy_number]`
 
 ## Taxonomies
 
@@ -1851,138 +528,19 @@ add_filter('cxwordpress_clear_taxonomies_delete_term', function (bool $delete, W
 ```
 
 
+## Featured vacancies
 
-## Job Alert Subscription
-In WordPress you can show a form for job alerts (vacancy subscription). When candidates signup they will receive emails in the future containing vacancies that fit their selected criteria: daily by default, or as set with `frequency`.
+You can find the feature in **Carerix Dashboard → Carerix → Settings → Additional fields**
 
-For the following instructions you need to have Admin rights in Carerix and be familiar with [Carerix Table](https://help.carerix.com/en/articles/1810726) editing.
+In the Carerix system extra/additional fields can be added to Job orders and Publications. Tick **"Enable additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
 
-1. Setup in Carerix: [See Job Alert guide](https://help.carerix.com/en/articles/1954170)
-2. Required email templates: `web-subscribe`, `JobAlert`. Without an active `web-subscribe` the form is not shown: the page shows a short instruction instead.
-3. Fill in the template part `activateSubscriptionDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
-4. Create a standalone Job Alert Subscription page, use this shortcode on a regular WordPress page (don't forget to edit the parameters):
+**Use case** A nice use case is a "featured/highlighted" vacancy widget to highlight some vacancies. Therefore in Carerix you need to create an additional field called "featured on website" (type single checkbox) and attach it to the “Publications entity”.
+In Carerix, recruiters can tag preferred publications as “Featured on website”.
 
-```
-[cx_job_alert_subscription
-  confirmation_message="Thank you!"
-  confirmation_url="/thank_you/"
-  frequency="twiceweekly"
-  layout="firstname,lastnameprefix,lastname;
-          email:1/1;
-          gender:1/3;
-          functions:1/2,regions:1/2;"]
-```
-> [!TIP]
-> The layout attribute allows developers to control the visual layout of fields in the [cx_job_alert_subscription] shortcode with 1/1, 1/3 or 1/2 or the regular full width.
-> Maximum of 3 elements per row. More than 3 elements will fall back to full-width rendering.<BR>
-> <BR>
-> You need to **enable the Flexbox layout**: <BR>
-> `Carerix` → `Application Forms` → `General Forms Settings` → `CSS layout` → `Flexbox layout`
-
-### Form Fields
-- Email address
-- First/Last name (with prefix)
-- Gender
-- Country preferences (if multiple available)
-- Three region preferences (provinces/counties/departments)
-- Two function group preferences with optional business-line selector
-- GDPR agreement checkbox
-- Captcha, see [Reducing spam with Captcha](#reducing-spam-with-captcha)
+The WordPress developer can create a "Featured vacancies section" based on a “vacancy post loop” restricted to the custom-field "featured on website".
 
 
-
-
-### Subscription Process
-1. Candidate submits form with job preferences
-2. Receives opt-in activation email
-3. Clicks activation link to confirm subscription
-4. Starts receiving job alerts matching their criteria
-5. Can unsubscribe via link in alert emails
-
-### Customizing Job Alert Selection Options
-Access Carerix Tables to customize dropdown options for the Job Alert:
-1. **Countries** (table: 'Land')
-   - Uncheck "not for web" to hide unwanted countries
-   - Single enabled country removes dropdown entirely
-
-2. **Business Lines** (table: 'Vakgebied/Business line') 
-   - Enable "not for web" for unused business lines
-   - Keep "Standard" business line with "not for web" disabled
-   
-3. **Function Groups** (table: 'functie 0 / function 0')
-   - Enable desired groups and connect to business lines
-   - Disable "not for web" for groups to display
-
-After modifying tables, clear cache: **Carerix → Application Forms → General Forms Settings → Refresh datanodes cache**
-
-
-## Newsletter Subscription
-In WordPress you can show a signup form for a newsletter in Carerix. Someone who signs up first gets an email, and only becomes a subscriber after clicking the link in it.
-
-For the following instructions you need Admin rights in Carerix.
-
-1. Create the newsletter in Carerix and note its ID.
-2. Required email template: `web-subscribe-nl`. Install it via **Maintenance → Templates → Library** and set it to active. Without it the form is not shown: the page shows a short instruction instead, so nobody signs up for an email that can't be sent.
-3. Fill in the template part `activateNewsletterDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
-4. Put the shortcode on a regular WordPress page:
-
-```
-[cx_newsletter_subscription newsletterID="1"]
-
-[cx_newsletter_subscription newsletterID="1" form-language="en"]
-```
-
-| Parameter | Description |
-|---|---|
-| `newsletterID` | **Required.** The ID of the newsletter in Carerix |
-| `form-language` | The language of the form and of the confirmation email, see `[cx_newsletter_subscription]` under [Forms](#forms) |
-
-The email language is only set for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
-
-The newsletter box on the application form sends the same confirmation email with `web-subscribe-nl`.
-
-### Form Fields
-- Email address (required)
-- First name
-- Last name (required)
-- Captcha, see [Reducing spam with Captcha](#reducing-spam-with-captcha)
-
-### Subscription Process
-1. Visitor submits the form
-2. Receives a confirmation email
-3. Clicks the activation link in that email
-4. Is now a subscriber of the newsletter
-
-## The page after the activation link
-The activation link in both confirmation emails opens a page in Carerix. What that page shows comes from a template part, which you set in **Maintenance → Settings → Template parts**:
-
-| Signup form | When it worked | When it failed |
-|---|---|---|
-| Job alert | `activateSubscriptionDoneMessage` | `activateSubscriptionFailedMessage` |
-| Newsletter | `activateNewsletterDoneMessage` | `activateNewsletterFailedMessage` |
-
-An empty template part gives a blank page, which looks like the signup failed. Fill it in one of two ways.
-
-**Show a message on that page:**
-```
-Thank you, your subscription is confirmed.
-```
-
-**Send the visitor to a page on your own website:**
-```
-<cx:header name="Refresh" value="0; URL=https://yoursite.com/thank-you/"/>Thank you, your subscription is confirmed.
-```
-
-
-# 4. Advanced Features
-## Diagnostics
-
-The jobs synchronizing process will be fully handled by the REST API. The diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your WordPress site.
-
-You can review the 'active job publications' but also the available 'medium codes'.
-* General plugin (version) information (Active mediums, Open application found, etc)
-* Active job publications (synced from Carerix, with Pub ID, Title, start date, Visibility sensitive data)
-* Available mediums (in Carerix)
+# Multiple languages
 
 ## Multilingual Websites
 
@@ -2042,17 +600,8 @@ Without WPML you can still show vacancies in more than one language, for example
 The vacancy headings (Introduction, Offer, etc.) follow the language of the medium code: a vacancy from `web-en` gets English headings. The application form follows the site language. To set the language of a form yourself, use `form-language` (see [Forms](#forms)).
 
 
-## Featured vacancies
-
-You can find the feature in **Carerix Dashboard → Carerix → Settings → Additional fields**
-
-In the Carerix system extra/additional fields can be added to Job orders and Publications. Tick **"Enable additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
-
-**Use case** A nice use case is a "featured/highlighted" vacancy widget to highlight some vacancies. Therefore in Carerix you need to create an additional field called "featured on website" (type single checkbox) and attach it to the “Publications entity”.
-In Carerix, recruiters can tag preferred publications as “Featured on website”.
-
-The WordPress developer can create a "Featured vacancies section" based on a “vacancy post loop” restricted to the custom-field "featured on website".
-
+# Search engines and tracking
+<a name="4-advanced-features"></a>
 
 ## Google for Jobs
 Google for Jobs is an enhanced search functionality from Google. It aggregates listings from job boards and vacancy sites and displays them prominently in Google search.
@@ -2083,7 +632,7 @@ Adds structured job data to your pages for Google Jobs search integration.
 - "Always publish jobs anonymously" treats every vacancy as anonymous. It also hides the client logo on your own pages.
 
 ### Google for Jobs Shortcode
-`[cx_google_for_jobs]`
+[`[cx_google_for_jobs]`](#cx_google_for_jobs)
 
 > [!Important]
 > Web developers should use the shortcode [cx_google_for_jobs] only if the "Custom Vacancy template" from the Sources is not used in the theme. This happens when theme engines like Divi and Elementor fully render the vacancy pages using cx-shortcodes.
@@ -2178,6 +727,1499 @@ https://yoursite.com/category/marketing/feed
 This will result in a standard RSS page containing all posts from category ''marketing'' as generated by the Carerix plugin.
 
 
+# Reference
+
+## Shortcodes Reference
+
+This list comes from the plugin itself.
+
+You can use the vacancy shortcodes in the Excerpt, Header, Body or Footer of a Source, to build your vacancy template.
+
+### Forms
+
+Forms for applying and signing up. Put them in any page or post.
+
+Click a shortcode to see its options and an example.
+
+<details>
+<summary><a name="cx_open_application"></a><code>[cx_open_application]</code> &nbsp; Application form for an open application.</summary>
+
+Displays the application form for an open application. In *Dashboard->Carerix->Application Forms* you can find the form ID.
+
+**Requirements**
+
+For this functionality to work, in the Carerix system, a published job order marked as an "open application" must be present.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `openformid` | `x` | required | Replace x by the application form ID |
+| `openpubid` | `y` | – | Optionally force to use a different Carerix publication-ID |
+| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
+
+**Example**
+
+```
+[cx_open_application openformid="1"]
+[cx_open_application openformid="1" form-language="fr"]
+```
+
+**Form language**
+
+Add `form-language` to choose the language the form speaks.
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+What changes:
+
+- Labels, hints and error messages of the form.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
+
+</details>
+
+<details>
+<summary><a name="cx_apply_form"></a><code>[cx_apply_form]</code> &nbsp; Application form for the current vacancy post.</summary>
+
+Displays the application form for the current vacancy post. Typically use this to display both the vacancy information and application form at the same page.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
+
+**Example**
+
+```
+[cx_apply_form]
+[cx_apply_form form-language="wpml"]
+[cx_apply_form form-language="fr"]
+```
+
+**Form language**
+
+Add `form-language` to choose the language the form speaks.
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+What changes:
+
+- Labels, hints and error messages of the form.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
+
+**Notes**
+
+The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
+
+</details>
+
+<details>
+<summary><a name="cx_apply_button"></a><code>[cx_apply_button]</code> &nbsp; Apply button which links to the application form on a separate URL.</summary>
+
+Displays the apply button which links to the application form on a separate URL. Typically, this shortcode is used under the vacancy information.  
+To display the application form and avoid a separate application form page, use `[cx_apply_form]` instead.
+
+**Example**
+
+```
+[cx_apply_button]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_job_alert_subscription"></a><code>[cx_job_alert_subscription]</code> &nbsp; Job alert signup form.</summary>
+
+Displays the job alert signup form.  
+After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
+
+**Requirements**
+
+Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `confirmation_message` | `abc` | – | Replace abc by a suitable UI message which appears after a successful signup |
+| `confirmation_url` | `abc` | – | Optionally redirect to a specific (relative) URL after a successful signup |
+| `frequency` | `daily`, `bidaily`, `tridaily`, `twiceweekly`, `weekly`, `biweekly`, `monthly` | `daily` | Optionally specify a different default time schedule for the subscriber |
+
+How often each `frequency` value sends the job alert:
+
+| Value | How often | Days |
+|---|---|---|
+| `daily` | Every day | – |
+| `bidaily` | Every 2 days | Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday... |
+| `tridaily` | Every 3 days | Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday... |
+| `twiceweekly` | Twice a week | Sunday, Wednesday, Sunday... |
+| `weekly` | Once a week | Sunday, Sunday... |
+| `biweekly` | Every 2 weeks | Every Sunday every other week |
+| `monthly` | Once a month | Every first day of the month |
+
+**Example**
+
+```
+[cx_job_alert_subscription]
+[cx_job_alert_subscription confirmation_url="/thank_you/" frequency="weekly"]
+```
+
+**Notes**
+
+This form has no `form-language` option.
+
+</details>
+
+<details>
+<summary><a name="cx_newsletter_subscription"></a><code>[cx_newsletter_subscription]</code> &nbsp; Newsletter signup form for existing newsletters in the Carerix system.</summary>
+
+Displays a newsletter signup form for existing newsletters in the Carerix system.  
+After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
+
+**Requirements**
+
+Requirements in the Carerix system: a newsletter to subscribe to, and an active email template with code `web-subscribe-nl`. Install it via *Maintenance → Templates → Library*. Without it, the form is not displayed.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `newsletterID` | `x` | required | Set x to the corresponding newsletter ID listed in the Carerix system. |
+| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
+
+**Example**
+
+```
+[cx_newsletter_subscription newsletterID="1"]
+[cx_newsletter_subscription newsletterID="1" form-language="en"]
+```
+
+**Form language**
+
+Add `form-language` to choose the language the form speaks.
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+What changes:
+
+- Labels, hints and error messages of the form.
+- Also the confirmation email, but only for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
+
+</details>
+
+### Vacancy texts
+
+The text sections of the vacancy, as written in Carerix.
+
+Click a shortcode to see its options and an example.
+
+<details>
+<summary><a name="cx_intro_information"></a><code>[cx_intro_information]</code> &nbsp; Vacancy introduction information.</summary>
+
+Displays the vacancy introduction information.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_intro_information heading="no"]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_vacancy_information"></a><code>[cx_vacancy_information]</code> &nbsp; Description of the position.</summary>
+
+Displays the description of the position.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_vacancy_information]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_requirements_information"></a><code>[cx_requirements_information]</code> &nbsp; Description of the requirements for the position.</summary>
+
+Displays the description of the requirements for the position.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_requirements_information]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_offer_information"></a><code>[cx_offer_information]</code> &nbsp; What the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).</summary>
+
+Displays what the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_offer_information]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_company_information"></a><code>[cx_company_information]</code> &nbsp; Description of the organization and/or department where the vacancy is located.</summary>
+
+Displays the description of the organization and/or department where the vacancy is located.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_company_information heading="h2"]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_function_contact_information"></a><code>[cx_function_contact_information]</code> &nbsp; Contact details for the applicant to obtain more information about the position and the organization.</summary>
+
+Displays the contact details for the applicant to obtain more information about the position and the organization.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_function_contact_information]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_application_contact_information"></a><code>[cx_application_contact_information]</code> &nbsp; Person at the client who serves as the first point of contact.</summary>
+
+Displays the person at the client who serves as the first point of contact.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_application_contact_information heading="h2"]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+### Vacancy details
+
+Single facts about the vacancy.
+
+Click a shortcode to see its options and an example.
+
+<details>
+<summary><a name="cx_apply_until"></a><code>[cx_apply_until]</code> &nbsp; Final application date in the general WordPress format setting or a custom format.</summary>
+
+Displays the final application date in the general WordPress format setting or a custom format.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+
+**Example**
+
+```
+[cx_apply_until]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_company_logo"></a><code>[cx_company_logo]</code> &nbsp; Logo of the client the vacancy is for, from Carerix.</summary>
+
+Displays the client's logo for the vacancy, taken from the attachment in Carerix whose type has the tag "LogoTag" (its name differs per Carerix app, for example "Logo" or "Bedrijfs-logo"): the vacancy's own logo, or its company's when the vacancy has none.  
+The logo is copied into your media library, so it is served from your own site.  
+Outputs nothing on an anonymous vacancy, when "Always publish jobs anonymously" is on, or when there is no logo.
+
+**Requirements**
+
+This requires "Company logo" to be switched on under Carerix → Settings.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `size` | `thumbnail`, `medium`, `large`, `full` | `medium` | Any registered WordPress image size |
+| `class` | any text | – | Extra CSS class on the &lt;img&gt; |
+| `alt` | any text | – | Alt text; defaults to the company name |
+| `raw` | `yes`, `no` | `no` | Use `yes` to output only the URL, for placing inside your own &lt;img src=""&gt; |
+
+**Example**
+
+```
+[cx_company_logo size="medium" class="client-logo"]
+<img src="[cx_company_logo raw='yes']" alt="Our client">
+```
+
+</details>
+
+<details>
+<summary><a name="cx_country"></a><code>[cx_country]</code> &nbsp; Country or countries of the vacancy.</summary>
+
+Displays the country or countries of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `separator` | any text | `, ` | Separate each country by a comma or another character. |
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_country]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_education"></a><code>[cx_education]</code> &nbsp; Educational requirements of the vacancy.</summary>
+
+Displays the educational requirements of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `separator` | any text | `, ` | Separate each education by a comma or another character. |
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_education]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_employment"></a><code>[cx_employment]</code> &nbsp; Contract type of employment, e.g. Temporarily contract.</summary>
+
+Displays the contract type of employment, e.g. Temporarily contract.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_employment]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_end_date"></a><code>[cx_end_date]</code> &nbsp; Publication end date.</summary>
+
+Displays the publication end date. Please consider using `[cx_apply_until]` if you want to show the date of the final day applicants can apply.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+
+**Example**
+
+```
+[cx_end_date label="no" raw="no" container="span"]
+[cx_end_date raw="yes"]
+```
+
+`[cx_end_date label="no" raw="no" container="span"]`: nicely date formatted  
+`[cx_end_date raw="yes"]`: raw ODBC date
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_extra"></a><code>[cx_extra]</code> &nbsp; Extra/additional field that is activated in joborders or publications in the Carerix system.</summary>
+
+Displays an extra/additional field that is activated in joborders or publications in the Carerix system.
+
+**Requirements**
+
+This is an advanced feature. Prepared configuration in the Carerix system is required. In the settings of this plugin extra/additional field support must be enabled.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `field` | `yourcarerixfieldcode` | required | The configured code (ID) of the field to identify it in the Carerix system |
+| `separator` | any text | `, ` | Separate each item by a comma or another character. Useful for outputing multiple entries like checkboxes |
+| `type` | `string`, `date` | `string` | Formats a date field as configured in the general WordPress settings |
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+
+**Example**
+
+```
+[cx_extra field="coffee_preference"]
+[cx_extra field="coffee_purchase_date" type="date"]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_field"></a><code>[cx_field]</code> &nbsp; Field (area of expertise) of the vacancy.</summary>
+
+Displays the field (area of expertise) of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_field]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_function_group"></a><code>[cx_function_group]</code> &nbsp; Function group of the vacancy, for example "ICT professionals."</summary>
+
+Function group of the vacancy, for example "ICT professionals."
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_function_group]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_function_position"></a><code>[cx_function_position]</code> &nbsp; The position within the function group to which the vacancy belongs, for example "Network administrator" from the group "ICT professionals".</summary>
+
+The position within the function group to which the vacancy belongs, for example "Network administrator" from the group "ICT professionals".
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_function_position]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_hours_per_week"></a><code>[cx_hours_per_week]</code> &nbsp; Working hours per week.</summary>
+
+Displays the working hours per week.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_hours_per_week]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_industry"></a><code>[cx_industry]</code> &nbsp; Industry of the vacancy, e.g. <i>Accountancy</i> (as part of the sector <i>Business services</i>).</summary>
+
+Displays the industry of the vacancy, e.g. *Accountancy* (as part of the sector *Business services*).
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_industry]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_job_end_date"></a><code>[cx_job_end_date]</code> &nbsp; Date of the last working day of the employee.</summary>
+
+Displays the date of the last working day of the employee. Field in Carerix: Job -> Administration ->  End Date.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+
+**Example**
+
+```
+[cx_job_end_date label="no" container="span"]
+[cx_job_end_date dateformat="F Y"]
+[cx_job_end_date raw="yes"]
+```
+
+`[cx_job_end_date label="no" container="span"]`: nicely date formatted  
+`[cx_job_end_date dateformat="F Y"]`: date formatted as month and year  
+`[cx_job_end_date raw="yes"]`: raw ODBC date
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_job_group"></a><code>[cx_job_group]</code> &nbsp; Group(s) the vacancy is appointed to.</summary>
+
+Displays the group(s) the vacancy is appointed to. Don't confuse this one with [cx_function_group]. Groups are free to be defined in the Carerix system. A useful group for website purposes is *top vacancies* to use for a vacancy carousel.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `separator` | any text | `, ` | Separate each group by a comma or another character. |
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_job_group]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_job_start_date"></a><code>[cx_job_start_date]</code> &nbsp; Date of the first working day of the employee.</summary>
+
+Displays the date of the first working day of the employee. Field in Carerix: Job -> Administration ->  Start Date.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+
+**Example**
+
+```
+[cx_job_start_date label="no" container="span"]
+[cx_job_start_date dateformat="F Y"]
+[cx_job_start_date raw="yes"]
+```
+
+`[cx_job_start_date label="no" container="span"]`: nicely date formatted  
+`[cx_job_start_date dateformat="F Y"]`: date formatted as month and year  
+`[cx_job_start_date raw="yes"]`: raw ODBC date
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_job_title"></a><code>[cx_job_title]</code> &nbsp; Job title of the vacancy.</summary>
+
+Displays the job title of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_job_title]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_medium"></a><code>[cx_medium]</code> &nbsp; Medium-code of the Carerix publication of the job post.</summary>
+
+Displays medium-code of the Carerix publication of the job post.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `type` | letters, see what it does | `code` | Uses the mediumcode, other options reserved for future changes |
+
+**Example**
+
+```
+[cx_medium]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_office_name"></a><code>[cx_office_name]</code> &nbsp; Office name (agency) which is connected to the vacancy.</summary>
+
+Displays the office name (agency) which is connected to the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_office_name]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_organization"></a><code>[cx_organization]</code> &nbsp; Organization/company name of the vacancy.</summary>
+
+Displays the organization/company name of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_organization]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_procedure"></a><code>[cx_procedure]</code> &nbsp; Hiring procedure of the vacancy, e.g. Recruitment &amp; Selection or Secondment.</summary>
+
+Displays the hiring procedure of the vacancy, e.g. Recruitment &amp; Selection or Secondment.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_procedure]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_procedure_category"></a><code>[cx_procedure_category]</code> &nbsp; Category of the hiring procedure of the vacancy, e.g. Temporary work for procedure Secondment.</summary>
+
+Displays the category of the hiring procedure of the vacancy, e.g. Temporary work for procedure Secondment.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_procedure_category]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_professional_level"></a><code>[cx_professional_level]</code> &nbsp; Required professional level.</summary>
+
+Displays the required professional level.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_professional_level]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_publication_id"></a><code>[cx_publication_id]</code> &nbsp; Carerix publication ID of the current job post.</summary>
+
+Displays the Carerix publication ID of the current job post.
+
+**Example**
+
+```
+[cx_publication_id]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_region"></a><code>[cx_region]</code> &nbsp; Region or regions of the vacancy.</summary>
+
+Displays the region or regions of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `separator` | any text | `, ` | Separate each region by a comma or another character. |
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_region]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_required_drivinglicense"></a><code>[cx_required_drivinglicense]</code> &nbsp; Driving license requirement</summary>
+
+Displays driving license requirement
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_required_drivinglicense]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_required_experience"></a><code>[cx_required_experience]</code> &nbsp; Required experience (expressed in time).</summary>
+
+Displays the required experience (expressed in time).
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_required_experience]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_salary"></a><code>[cx_salary]</code> &nbsp; Salary range.</summary>
+
+Displays the salary range.
+
+**Requirements**
+
+In the Carerix system the "publish salary" checkbox must be checked.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `show` | letters, see what it does | `csu` | Include these elements, c=currency, s=salary (range), u=(period) unit |
+| `raw` | `yes`, `no` | `no` | Render as (un)formatted text |
+
+**Example**
+
+```
+[cx_salary]
+[cx_salary show="s"]
+[cx_salary show="c" raw="yes"]
+```
+
+`[cx_salary]`: e.g. € 2000-2500 per month  
+`[cx_salary show="s"]`: e.g. 2000-2500  
+`[cx_salary show="c" raw="yes"]`: e.g. EUR
+
+</details>
+
+<details>
+<summary><a name="cx_sector"></a><code>[cx_sector]</code> &nbsp; Sector of the vacancy, e.g. Health care.</summary>
+
+Displays the sector of the vacancy, e.g. Health care.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_sector]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_vacancy_code"></a><code>[cx_vacancy_code]</code> &nbsp; Either the vacancy reference code or the vacancy ID.</summary>
+
+Displays either the vacancy reference code or the vacancy ID. The reference code can be manually set in the Carerix system, but defaults to the (autogenerated) vacancy ID aka "vacancy number".
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `type` | `code`, `id` | `code` | Use the reference code or the ID |
+
+**Example**
+
+```
+[cx_vacancy_code]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_vacancy_status"></a><code>[cx_vacancy_status]</code> &nbsp; Vacancy status like Lead, New, Active, Filled, On hold, Filled by others, Cancelled, Returned</summary>
+
+Displays the vacancy status like Lead, New, Active, Filled, On hold, Filled by others, Cancelled, Returned
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `type` | `label`, `classification` | `label` | Use label or technical classification tag |
+
+**Example**
+
+```
+[cx_vacancy_status]
+[cx_vacancy_status type="classification"]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_work_location"></a><code>[cx_work_location]</code> &nbsp; Work location of the vacancy.</summary>
+
+Displays the work location of the vacancy.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_work_location]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_work_postal_code"></a><code>[cx_work_postal_code]</code> &nbsp; Postal code of the work location.</summary>
+
+Displays the postal code of the work location. It's empty if the job order is set to anonymous in the Carerix system.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | – | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+
+**Example**
+
+```
+[cx_work_postal_code]
+```
+
+**Notes**
+
+`label` and `quotes` still work, but are old. Don't use them in new pages.
+
+</details>
+
+<details>
+<summary><a name="cx_workplace_type"></a><code>[cx_workplace_type]</code> &nbsp; Workplace type, e.g. <i>Remote</i>, <i>On site</i> or <i>Hybrid</i></summary>
+
+Displays the workplace type, e.g. *Remote*, *On site* or *Hybrid*
+
+**Example**
+
+```
+[cx_workplace_type]
+```
+
+</details>
+
+### Recruiter
+
+The recruiter who owns the vacancy in Carerix.
+
+Click a shortcode to see its options and an example.
+
+<details>
+<summary><a name="cx_owner_emailaddressbusiness"></a><code>[cx_owner_emailaddressbusiness]</code> &nbsp; Business email address of the owner/recruiter of the vacancy post.</summary>
+
+Displays the business email address of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
+
+**Example**
+
+```
+[cx_owner_emailaddressbusiness]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_jobtitle"></a><code>[cx_owner_jobtitle]</code> &nbsp; Job title of the owner/recruiter of the vacancy post.</summary>
+
+Displays the job title of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
+
+**Example**
+
+```
+[cx_owner_jobtitle]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_mobilenumberbusiness"></a><code>[cx_owner_mobilenumberbusiness]</code> &nbsp; Business mobile phone number of the owner/recruiter of the vacancy post.</summary>
+
+Displays the business mobile phone number of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `type` | `label`, `link` | `label` | Use `link` for a cleaned up digits only tel: link-url |
+
+**Example**
+
+```
+<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_name"></a><code>[cx_owner_name]</code> &nbsp; "less formal name" of the owner/recruiter of the vacancy post.</summary>
+
+Displays the "less formal name" of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `type` | `name`, `id` | `name` | Use `id` for the Carerix user ID |
+
+**Example**
+
+```
+[cx_owner_name]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_phonenumberbusiness"></a><code>[cx_owner_phonenumberbusiness]</code> &nbsp; Business phone number of the owner/recruiter of the vacancy post.</summary>
+
+Displays the business phone number of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `type` | `label`, `link` | `label` | Use `link` for a cleaned up digits only tel: link-url |
+
+**Example**
+
+```
+<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_photo"></a><code>[cx_owner_photo]</code> &nbsp; Photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.</summary>
+
+Displays the photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.  
+The photo is copied into your media library, so it is served from your own site.  
+If the recruiter has no photo in Carerix, this shortcode outputs nothing at all.
+
+**Requirements**
+
+This requires "Recruiter photo" to be switched on under Carerix → Settings.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `size` | `thumbnail`, `medium`, `large`, `full` | `thumbnail` | Any registered WordPress image size |
+| `class` | any text | – | Extra CSS class on the &lt;img&gt; |
+| `alt` | any text | – | Alt text; defaults to the recruiter's name |
+| `raw` | `yes`, `no` | `no` | Use `yes` to output only the URL, for placing inside your own &lt;img src=""&gt; |
+
+**Example**
+
+```
+[cx_owner_photo size="medium" class="recruiter-portrait"]
+<img src="[cx_owner_photo raw='yes']" alt="Your recruiter">
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_promotext"></a><code>[cx_owner_promotext]</code> &nbsp; Promotional text of the owner/recruiter of the vacancy post.</summary>
+
+Displays the promotional text of the owner/recruiter of the vacancy post (i.e., the Carerix publication).
+
+**Example**
+
+```
+[cx_owner_promotext]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_owner_url"></a><code>[cx_owner_url]</code> &nbsp; Personal (social media) URL of the owner/recruiter of the vacancy post.</summary>
+
+Displays a personal (social media) URL of the owner/recruiter of the vacancy post (i.e., the Carerix publication).  
+To ensure this works, make sure that in your Carerix system, the URL types (such as `UrlLinkedInTag`) are assigned in the "Label URL" table. Additionally, all recruiters publishing vacancies to this site should verify that their account profiles in Carerix are up to date with their (social) URLs.  
+If you do not have sufficient privileges to make these changes, ask your Carerix administrator for assistance.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `ref` | `UrlLinkedInTag`, `UrlXTag`, `UrlFacebookTag`, `UrlYouTubeTag`, `UrlWebsiteTag`, `UrlTiktokTag`, `UrlInstagramTag`, `UrlXingTag`, `UrlPinterestTag` | required | Option 1 (preferred): choice of URL type |
+| `ref` | `code-field` | required | Option 2: based on the code-field of the "Label URL" table. **Note that if you fill in the code field in your Carerix system, options 1 and 3 will be neglected!** |
+| `ref` | `label-field` | required | Option 3: based on the label-field entry in the "Label URL" table. However, this option is discouraged because it may lead to unexpected outcomes when labels are changed. |
+
+**Example**
+
+```
+[cx_owner_url ref="UrlLinkedInTag"]
+```
+
+</details>
+
+### Other
+
+Click a shortcode to see its options and an example.
+
+<details>
+<summary><a name="cx_google_for_jobs"></a><code>[cx_google_for_jobs]</code> &nbsp; Forcefully generates JobPosting structured data as application/ld+json script.</summary>
+
+Forcefully generates JobPosting structured data as application/ld+json script. Only use this shortcode if you are *completely* overriding WordPress single-post templates. This may be the case when using page builders like Elementor or Divi to display the vacancy information pages.
+
+**Example**
+
+```
+[cx_google_for_jobs]
+```
+
+</details>
+
+### Deprecated shortcodes
+
+These no longer work. Remove them from your pages.
+
+- `[cx_brief_section]`
+- `[cx_campaign]`
+- `[cx_job_alert_subscription_link]`
+- `[cx_login_form]`
+- `[cx_print_link]`
+- `[cx_rss_for_all]`
+- `[cx_rss_for_category]`
+- `[cx_social_icons]`
+- `[cx_vacancy_number]`
+
+## How to change titles/labels?
+
+Method for language edits
+The idea is to override portions of the plugin's language file within your own child theme. That way you are sure the language modifications aren't reverted when a new plugin version is released. You need webdevelopers skills to do this. 
+
+In this example we will change the heading text “Introductie” (introduction) which appears in the vacancy texts. We assume you've set the WordPress site language to Dutch and have the site running in a child theme.
+
+**1. Create a blank PHP-file called**
+
+`nl-NL.resources.php`
+
+in `{WORDPRESS-ROOT}/wp-content/themes/your-child-theme/CxWordpress/assets/resources/` Change your-child-theme to your child theme directory name and create the subdirectories (CxWordpress/assets/resources) if needed.
+
+**2. Edit the new file**
+
+'nl-NL.resources.php as follows'
+```
+;<?php die()?>
+
+[CxPortal.message.field]
+introduction = "Intro (formerly Introductie)"
+requirements = "Wat neem jij mee? (formerly Functie-eisen)"
+offer = "Wat bieden wij? (formerly Aanbod)"
+organization = "Over deze werkgever (formerly Organisatie)"
+function = "Wat ga je doen? (formerly Functie)"
+information = "Meer informatie (formerly Inlichtingen)"
+application = "Solliciteren bij (formerly Sollicitatie)"
+closingDate = "Sluitingsdatum (formerly Sluitdatum)"
+
+[general.button]
+apply = "Versturen (formerly Solliciteren)"
+```
+**3. Do a full sync from Carerix to regenerate the job posts**
+
+**WordPress Dashboard** → **Carerix** → **Settings** → **Button** “Enforce full sync of all items from Carerix” or “Synchronize new/changed items from Carerix”
+
+> [!Note]
+> Our new file nl-NL.resources.php is based on {WORDPRESS-ROOT}/wp-content/plugins/CxWordpress/assets/resources/nl-NL.resources.php. You can copy all desired elements from there to your own resource file.
+> Each section of language elements starts with a section heading [xxxxxxx] (recognized by the brackets).
+
 ## How to use the 'cxwordpress_post_updated' hook?
 <!-- waar hoort dit thuis? Wanneer of voor wie is dit nuttig? -->
 
@@ -2222,49 +2264,6 @@ add_action( 'cxwordpress_post_updated', 'my_cx_post_preparation', 10, 3);
 <!--
 ## 🔴 Checken: 
 -->
-## How to change titles/labels?
-
-Method for language edits
-The idea is to override portions of the plugin's language file within your own child theme. That way you are sure the language modifications aren't reverted when a new plugin version is released. You need webdevelopers skills to do this. 
-
-In this example we will change the heading text “Introductie” (introduction) which appears in the vacancy texts. We assume you've set the WordPress site language to Dutch and have the site running in a child theme.
-
-**1. Create a blank PHP-file called**
-
-`nl-NL.resources.php`
-
-in `{WORDPRESS-ROOT}/wp-content/themes/your-child-theme/CxWordpress/assets/resources/` Change your-child-theme to your child theme directory name and create the subdirectories (CxWordpress/assets/resources) if needed.
-
-**2. Edit the new file**
-
-'nl-NL.resources.php as follows'
-```
-;<?php die()?>
-
-[CxPortal.message.field]
-introduction = "Intro (formerly Introductie)"
-requirements = "Wat neem jij mee? (formerly Functie-eisen)"
-offer = "Wat bieden wij? (formerly Aanbod)"
-organization = "Over deze werkgever (formerly Organisatie)"
-function = "Wat ga je doen? (formerly Functie)"
-information = "Meer informatie (formerly Inlichtingen)"
-application = "Solliciteren bij (formerly Sollicitatie)"
-closingDate = "Sluitingsdatum (formerly Sluitdatum)"
-
-[general.button]
-apply = "Versturen (formerly Solliciteren)"
-```
-**3. Do a full sync from Carerix to regenerate the job posts**
-
-**WordPress Dashboard** → **Carerix** → **Settings** → **Button** “Enforce full sync of all items from Carerix” or “Synchronize new/changed items from Carerix”
-
-> [!Note]
-> Our new file nl-NL.resources.php is based on {WORDPRESS-ROOT}/wp-content/plugins/CxWordpress/assets/resources/nl-NL.resources.php. You can copy all desired elements from there to your own resource file.
-> Each section of language elements starts with a section heading [xxxxxxx] (recognized by the brackets).
-
-### How do I show the vacancies in other languages ​​on a multilingual website?
-See [Multilingual Websites](#multilingual-websites)
-
 ## Cx Module – Developer Documentation
 Further Technical documentation for developers implementing the Carerix WordPress plugin, see: [Cx Module – Developer Documentation](https://github.com/carerix/Cx-WP-Plugin/blob/main/Cx%20Module%20%E2%80%93%20Developer%20Documentation.md)
 <br>
@@ -2272,7 +2271,19 @@ Further Technical documentation for developers implementing the Carerix WordPres
 <br>
 <br>
 
-# 5. FAQ (Frequently Asked Questions)
+# Problems and FAQ
+
+## Diagnostics
+
+The jobs synchronizing process will be fully handled by the REST API. The diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your WordPress site.
+
+You can review the 'active job publications' but also the available 'medium codes'.
+* General plugin (version) information (Active mediums, Open application found, etc)
+* Active job publications (synced from Carerix, with Pub ID, Title, start date, Visibility sensitive data)
+* Available mediums (in Carerix)
+
+<a name="5-faq-frequently-asked-questions"></a>
+## FAQ (Frequently Asked Questions)
 
 ### How do I get the Application Name and Token?
 You only need these for the classic connection. The recommended Confidential client doesn't use them, see [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application).
@@ -2419,9 +2430,11 @@ After a few hours the files are automatically removed by the plugin and will onl
 
 Currently we have chosen not offering Jobs as Custom Post Types because many of our customers use the standard features like blog listing.
 
+### How do I show the vacancies in other languages ​​on a multilingual website?
+See [Multilingual Websites](#multilingual-websites)
 
-
-# 6. Support
+# Support
+<a name="6-support"></a>
 
 * If you run into issues regarding the Carerix WordPress Plugin, please create it as issue under [Plugin issues](https://github.com/carerix/Cx-WP-Plugin/issues):
 * Give a clear description of the issue 
@@ -2431,51 +2444,20 @@ Currently we have chosen not offering Jobs as Custom Post Types because many of 
 
 These issues are publicly visible, so that other web builders can benefit from the answers or solutions.
 
-## Disclaimer
-**Altering the plugin**
-If someone alters (the code of) the plugin this will invalidate any form of support. Carerix can not support customizations. Also customizations will be lost at each update of the plugin!
-
-## Required and recommended specifications
-
-## System Requirements
-
-**Mandatory**:
-* Linux with Apache 2.x, NGINX or (Open)LiteSpeed
-* WordPress 5.8 or higher
-* PHP 8.2 or higher
-   * Curl
-   * OpenSSL
-   * JSON
-* MySQL 5+ / MariaDB
-* PHP Memory: 256MB recommended (128MB min, 512MB+ for complex sites)
-
-### **Install the Plugin**
-* Make sure the hosting environment meets the technical requirements
-* Go to **Plugins** → **Add New** → **Upload**
-    * Upload the archive you have just saved
-    * Click **Install**
-* When the upload is completed, click on the **Activate Plugin** link
-* Go to the **Settings** → **Permalinks** panel and choose any structure except **Plain**.
-* Do NOT put your site url in the permalinks field. You must use one of the structure tags, or a combination of tags only.
-    * Make sure you don't cache the Vacancy Posts with caching plugins like W3 total cache, Comet cache, Rocket cache.
-* Check your Administration Panels or WordPress blog to see if the Plugin is working.
-* Follow the instructions in the Settings section to setup the plugin.
-
-
-### **Updating the Plugin**
+## Updating the Plugin
 1. Make sure to make a backup of your website before updating the plugin which is good practice for updating WordPress plugins. Also check your Website after updating.
 2. In WordPress dashboard → Plugins, locate the Carerix WordPress Plugin
 3. If there's an update available you can click on the 'Update now' link
 
 
-### **Downgrading the Plugin**
+## Downgrading the Plugin
 If an update is not satisfactory:
 * Download an old version from [Releases](https://github.com/carerix/Cx-WP-Plugin/releases)
 * Go to the Dashboard → Plugins → Add new plugin
 * Upload the older version plugin
 * Confirm that you want to override the current and newer version
 
-### **Uninstall the Plugin**
+## Uninstall the Plugin
 * Deactivate
     * Go to Plugins section
     * Find the plugin,
@@ -2486,6 +2468,12 @@ If an update is not satisfactory:
     * Click on **Deactivate** (if the plugin is active)
     * Click on **Delete**
 
+## Disclaimer
+**Altering the plugin**
+If someone alters (the code of) the plugin this will invalidate any form of support. Carerix can not support customizations. Also customizations will be lost at each update of the plugin!
+
+<a name="required-and-recommended-specifications"></a>
+<a name="latest-release"></a>
 _____________
 <!--
 > [!NOTE]
