@@ -375,8 +375,8 @@ For this functionality to work, in the Carerix system, a published job order mar
   replace x by the application form ID
 - `openpubid="y"`  
   optionally force to use a different Carerix publication-ID
-- `form-language`: **`default`** (default), `wpml`, `xx`  
-  overrides the form label language. **default** (or omit): site default. `wpml`: follow the visitor's current WPML language. `xx`: force a 2-letter language code, e.g. `fr`.
+- `form-language`  
+  the language of the form, see **Form language** below
 
 **Example**
 
@@ -384,6 +384,23 @@ For this functionality to work, in the Carerix system, a published job order mar
 [cx_open_application openformid="1"]
 [cx_open_application openformid="1" form-language="fr"]
 ```
+
+**Form language**
+
+Add `form-language` to choose the language the form speaks.
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+What changes:
+
+- Labels, hints and error messages of the form.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
 
 </details>
 
@@ -394,8 +411,8 @@ Displays the application form for the current vacancy post. Typically use this t
 
 **Options**
 
-- `form-language`: **`default`** (default), `wpml`, `xx`  
-  overrides the form label language. **default** (or omit): follow the vacancy's language (medium code). `wpml`: follow the visitor's current WPML language. `xx`: force a 2-letter language code, e.g. `fr`. *Note: this applies to the `[cx_apply_form]` shortcode only. The `?apply=true` form URL always renders in the vacancy's own language.*
+- `form-language`  
+  the language of the form, see **Form language** below
 
 **Example**
 
@@ -404,6 +421,25 @@ Displays the application form for the current vacancy post. Typically use this t
 [cx_apply_form form-language="wpml"]
 [cx_apply_form form-language="fr"]
 ```
+
+**Form language**
+
+Add `form-language` to choose the language the form speaks.
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+What changes:
+
+- Labels, hints and error messages of the form.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
+
+The form behind the apply button on a vacancy page has no `form-language`. It always speaks the language of the page.
 
 </details>
 
@@ -427,14 +463,17 @@ To display the application form and avoid a separate application form page, use 
 Displays the job alert signup form.  
 After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
 
-Meaning of the frequency  
-daily: Every day  
-bidaily: Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday...  
-tridaily: Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday...  
-twiceweekly: Sunday, Wednesday, Sunday...  
-weekly: Sunday, Sunday...  
-biweekly: Every Sunday every other week  
-monthly: Every first day of the month
+How often each `frequency` sends the job alert:
+
+| Value | How often | Days |
+|---|---|---|
+| `daily` | Every day | – |
+| `bidaily` | Every 2 days | Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday... |
+| `tridaily` | Every 3 days | Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday... |
+| `twiceweekly` | Twice a week | Sunday, Wednesday, Sunday... |
+| `weekly` | Once a week | Sunday, Sunday... |
+| `biweekly` | Every 2 weeks | Every Sunday every other week |
+| `monthly` | Once a month | Every first day of the month |
 
 Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
 
@@ -454,6 +493,8 @@ Requires an active email template with code `web-subscribe` in the Carerix syste
 [cx_job_alert_subscription confirmation_url="/thank_you/" frequency="weekly"]
 ```
 
+This form has no `form-language` option.
+
 </details>
 
 <details>
@@ -468,8 +509,8 @@ Requirements in the Carerix system: a newsletter to subscribe to, and an active 
 
 - `newsletterID="x"` (required)  
   set x to the corresponding newsletter ID listed in the Carerix system.
-- `form-language`: **`default`** (default), `wpml`, `xx`  
-  the language this form speaks: it sets the form labels, and the language of the confirmation email a new subscriber receives. **default** (or omit): the language of the page itself. `wpml`: follow the language the visitor is currently browsing in (WPML). `xx`: force a 2-letter language code, e.g. `en`. *Note: the email language is only applied to people Carerix does not know yet. Someone already on file keeps the language on their own record.*
+- `form-language`  
+  the language of the form, see **Form language** below
 
 **Example**
 
@@ -478,27 +519,9 @@ Requirements in the Carerix system: a newsletter to subscribe to, and an active 
 [cx_newsletter_subscription newsletterID="1" form-language="en"]
 ```
 
-</details>
+**Form language**
 
-#### Form language
-
-Add `form-language` to a form shortcode to choose the language the form speaks.
-
-```
-[cx_apply_form form-language="fr"]
-```
-
-**Which forms**
-
-| Form | `form-language` |
-|---|---|
-| `[cx_apply_form]` | Yes |
-| `[cx_open_application]` | Yes |
-| `[cx_newsletter_subscription]` | Yes, also for the confirmation email |
-| `[cx_job_alert_subscription]` | No |
-| The form behind the apply button on a vacancy page | No, always the language of the page |
-
-**The values**
+Add `form-language` to choose the language the form speaks.
 
 | You write | The form speaks |
 |---|---|
@@ -506,15 +529,15 @@ Add `form-language` to a form shortcode to choose the language the form speaks.
 | `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
 | a language code, like `nl` or `fr` | That language, always. |
 
-**What changes**
+What changes:
 
 - Labels, hints and error messages of the form.
-- For the newsletter: also the confirmation email. This only applies to people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
+- Also the confirmation email, but only for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
 - Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
 
-**Languages**
-
 The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
+
+</details>
 
 ### Vacancy texts
 
@@ -1600,7 +1623,7 @@ For the following instructions you need Admin rights in Carerix.
 | Parameter | Description |
 |---|---|
 | `newsletterID` | **Required.** The ID of the newsletter in Carerix |
-| `form-language` | The language of the form and of the confirmation email, see [Form language](#form-language) |
+| `form-language` | The language of the form and of the confirmation email, see `[cx_newsletter_subscription]` under [Forms](#forms) |
 
 The email language is only set for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
 
@@ -1704,7 +1727,7 @@ Without WPML you can still show vacancies in more than one language, for example
 1. In Carerix, create a medium per language (e.g. `web-en`), set it to Active, and publish the vacancies in that language to it.
 2. In WordPress, tick the channels in a source: `web` and `web-en` together in one source, or one source per language.
 
-The vacancy headings (Introduction, Offer, etc.) follow the language of the medium code: a vacancy from `web-en` gets English headings. The application form follows the site language. To set the language of a form yourself, use [`form-language`](#form-language).
+The vacancy headings (Introduction, Offer, etc.) follow the language of the medium code: a vacancy from `web-en` gets English headings. The application form follows the site language. To set the language of a form yourself, use `form-language` (see [Forms](#forms)).
 
 
 ## Featured vacancies
