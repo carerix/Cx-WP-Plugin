@@ -2,9 +2,9 @@
 
 ## Purpose
 
-The JavaSCript `cx` module is a frontend API that provides a clean interface for reading/setting basic vacancy information to enrich 3rd-party tracking or attribution scripts like Google Tag Manager (GTM), Google Analytics 4 (GA4) and Meta Pixel.
+The JavaScript `cx` module is a frontend API that provides a clean interface for reading/setting basic vacancy information to enrich 3rd-party tracking or attribution scripts like Google Tag Manager (GTM), Google Analytics 4 (GA4) and Meta Pixel.
 
-Secondly Carerix Applicant Tracking parameters (`applySource` and `applyTags`) can be read, set or modified which are stored as metadata in the Matching File when an applicant has applied..
+Secondly, the Carerix Applicant Source Tracking values (`applySource` and `applyTags`) can be read, set or changed. When someone applies, they are stored in the match in Carerix.
 This gives recruiters insight into application origins (for example: campaign, platform, or referrer).
 
 ---
@@ -43,22 +43,22 @@ This gives a quick overview of what data is currently available and can be read 
 | `vacancyID`                    | value    | page-level data | Alias of getVacancyID()      |
 | `getTitle()`                   | function | page-level data | Get vacancy title            |
 | `title`                        | value    | page-level data | Alias of getTitle()          |
-| `getGaClientID()`              | function | page-level data | Get GA client ID             |
-| `gaClientID`                   | value    | page-level data | Alias of getGaClientID()     |
-| `getGaClientIDWithTimestamp()` | function | page-level data | Get GA Client ID + timestamp |
-| `gaClientIDWithTimestamp`      | value    | page-level data | Alias of getGaClientIDWithTimestamp() |
-| `setApplySource()`             | function | cookie (30d)    | Set application source. Will appear in the Carerix Match File  |
-| `getApplySource()`             | function | cookie fallback | Get application source (from URL param cx_applysource or cookie)  |
+| `getGaClientID()`              | function | `_ga` cookie    | Get the visitor's GA Client ID, read from their own `_ga` cookie each time. Empty without analytics consent |
+| `gaClientID`                   | value    | `_ga` cookie    | Alias of getGaClientID()     |
+| `getGaClientIDWithTimestamp()` | function | `_ga` cookie    | Get GA Client ID + timestamp, read the same way |
+| `gaClientIDWithTimestamp`      | value    | `_ga` cookie    | Alias of getGaClientIDWithTimestamp() |
+| `setApplySource()`             | function | cookie (30d)    | Set application source. Will appear in the match in Carerix. An empty value is ignored  |
+| `getApplySource()`             | function | cookie fallback | Get application source (from the cookie, which the plugin fills from URL param cx_applysource)  |
 | `applySource`                  | value    | cookie fallback | Same as getApplySource()     |
-| `setApplyTags()`               | function | cookie (30d)    | Set tags (comma-separated). Will appear in the Carerix Match File  |
-| `getApplyTags()`               | function | cookie fallback | Get tags (from URL param cx_applytags or cookie)  |
+| `setApplyTags()`               | function | cookie (30d)    | Set tags (comma-separated). Will appear in the match in Carerix. An empty value is ignored  |
+| `getApplyTags()`               | function | cookie fallback | Get tags (from the cookie, which the plugin fills from URL param cx_applytags)  |
 | `applyTags`                    | value    | cookie fallback | Same as getApplyTags()        |
 
 > Some setter functions that aren’t relevant have been left out.
 
 ---
 
-## Carerix Application Tracking (to the Match File)
+## Carerix Applicant Source Tracking (to the match)
 1. The applicant arrives on a vacancy detail page extended with **additional** URL parameters such as:
 ```
 ?cx_applysource=email&cx_applytags=campaign-abcd
@@ -67,7 +67,7 @@ This gives a quick overview of what data is currently available and can be read 
 3. These cookie values are then automatically read by the JavaScript `cx` object at page load. This means the JS version of `applySource` and `applyTags` always starts with the values provided by the URL (if present), ensuring full alignment between URL → cookie → JavaScript → Carerix Application Tracking.
 4. This JavaScript module lets 3rd-party scripts read/modify/override them
 5. When the applicant submits their application form, the CX WP Plugin sends the final `applySource` and `applyTags` values to Carerix.
-6. In the Carerix App, these values appear in the **match file**, giving the recruiter insight into application origin and campaign attribution.
+6. In the Carerix App, these values appear in the **match**, giving the recruiter insight into application origin and campaign attribution.
 
 
 ### `applySource`
@@ -117,7 +117,7 @@ dataLayer.push({
   publicationID: cx.getPublicationID(),
   title: cx.getTitle(),
   applySource: cx.getApplySource(), // get from URL param `cx_applysource` or an earlier set cookie
-  applyTags: cx.getApplyTags(), // // get from URL param `cx_applytags` or an earlier set cookie
+  applyTags: cx.getApplyTags(), // get from URL param `cx_applytags` or an earlier set cookie
 });
 ```
 
@@ -127,7 +127,7 @@ This enables integration with:
 - Attribution pipelines
 - External marketing or tracking scripts
 
-### Setting Carerix Match File tracking values
+### Setting the tracking values for the match
 
 This will override any apply source apply tags from the URL params or stored earlier in a cookie.
 
@@ -140,6 +140,8 @@ cx.setApplyTags('linkedin,campaign-abcd');
 ## Notes for Integrators
 
 - Cookies are automatically read when the module initializes.
+- The apply source and tags cookies are cleared after a successful application.
+- `setGaClientID()` and `setGaClientIDWithTimestamp()` do nothing on purpose: the GA Client ID always comes from the visitor's own `_ga` cookie.
 - All other fields are page-specific and sourced from the WordPress vacancy post (reloaded fresh per vacancy view).
 
 ---
