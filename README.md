@@ -272,11 +272,11 @@ The **Medium channel** column on the Sources page shows which channels each sour
 > - Incorrect: `web-agency2`
 
 ## Extra Mediums
-You can show an extra 'job flow' on the website. For example, a list of ZZP projects or jobs per establishment, all published to medium 'web2'.
+You can show an extra 'vacancy flow' on the website. For example, a list of ZZP projects or vacancies per establishment, all published to medium 'web2'.
 
 ### In Carerix
 1. Create a new medium (e.g. `web2`) and set it to Active
-2. Publish a test job to the new medium
+2. Publish a test job order to the new medium
 
 ### In WordPress
 1. Go to **Carerix → Sources** and click **Add new**
@@ -284,9 +284,9 @@ You can show an extra 'job flow' on the website. For example, a list of ZZP proj
 3. Click **Save Changes**
 
 ### What Happens
-- Plugin creates a new job category named after the medium code (e.g. `web2`)
-- Jobs appear under a new category
-- Use WordPress tags/categories to display jobs
+- Plugin creates a new vacancy category named after the medium code (e.g. `web2`)
+- Vacancies appear under a new category
+- Use WordPress tags/categories to display vacancies
 
 
 ## Application Forms
@@ -532,7 +532,7 @@ The logo is copied into your media library and made to fit 600 by 600 pixels. A 
 
 ## Taxonomies
 
-The plugin automatically creates these job taxonomies in WordPress:
+The plugin automatically creates these vacancy taxonomies in WordPress:
 
 | System name | Display name |
 |---|---|
@@ -615,7 +615,7 @@ The WordPress developer can create a "Featured vacancies section" based on a “
 <img src="https://github.com/user-attachments/assets/cd9604df-2c3c-49e1-a687-c5ba4937cbc1" width="600" height="" />
 
 #### WordPress Cleanup
-- Delete all existing job posts and empty trash (important!)
+- Delete all existing vacancy posts and empty trash (important!)
 
 #### Carerix Setup
 The default WPML language uses the base medium (usually `web`). Every other language uses the base code plus `-` and the WPML language code, e.g. `web-en` for English or `web-de` for German.
@@ -624,10 +624,11 @@ The default WPML language uses the base medium (usually `web`). Every other lang
 3. Copy settings from the base medium but give it a clear name for recruiters
 
 
-#### Publishing Jobs
+#### Publishing vacancies
+<a name="publishing-jobs"></a>
 1. **First publication (Dutch)**: Use original medium (e.g., "web")
 2. **Additional publication (English)**: 
-   - Create extra publication of the same job
+   - Create extra publication of the same job order
    - Use new medium (e.g., "web-en") 
    - **Important**: Ensure publication contains texts in the 2nd language
 
@@ -655,10 +656,10 @@ Without WPML the vacancy headings (Introduction, Offer, etc.) use the site langu
 ## Google for Jobs
 Google for Jobs is an enhanced search functionality from Google. It aggregates listings from job boards and vacancy sites and displays them prominently in Google search.
 
-You need to add "structured job posting data" to have your jobs included in these listings. This information is invisible, so your job pages still look the same. When Google is indexing your site, the structured data is recognized and added to Google for Jobs.
+You need to add "structured job posting data" to have your vacancies included in these listings. This information is invisible, so your vacancy pages still look the same. When Google is indexing your site, the structured data is recognized and added to Google for Jobs.
 
 ### Overview
-Adds structured job data to your pages for Google Jobs search integration.
+Adds structured vacancy data to your pages for Google for Jobs.
 
 ### Setup
 1. Enable Integration
@@ -772,7 +773,7 @@ On vacancy pages the plugin loads a small JavaScript object, `cx`. Tracking scri
 Type `cx.` in the browser console on a vacancy page to see what's there. All functions and examples: [Cx Module – Developer Documentation](https://github.com/carerix/Cx-WP-Plugin/blob/main/Cx%20Module%20%E2%80%93%20Developer%20Documentation.md).
 
 ## Create RSS feeds per category
-Build an RSS feed for all your jobs as posts in WordPress or build a Feed for each Category or any tag. Use the built-in feature of WordPress for generating feeds.
+Build an RSS feed for all your vacancies in WordPress or build a Feed for each Category or any tag. Use the built-in feature of WordPress for generating feeds.
 
 Example: Build the feed for **category = marketing** on website:
 
@@ -2272,7 +2273,7 @@ closingDate = "Sluitingsdatum (formerly Sluitdatum)"
 [general.button]
 apply = "Versturen (formerly Solliciteren)"
 ```
-**3. Do a full sync from Carerix to regenerate the job posts**
+**3. Do a full sync from Carerix to regenerate the vacancy posts**
 
 **WordPress Dashboard** → **Carerix** → **Settings** → **Button** “Enforce full sync of all items from Carerix”
 
@@ -2328,7 +2329,7 @@ add_action( 'cxwordpress_post_updated', 'my_cx_post_preparation', 10, 3);
 
 ## Diagnostics
 
-The job sync runs over the REST API. The diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your WordPress site.
+The vacancy sync runs over the REST API. The diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your WordPress site.
 
 You can review the 'active job publications' but also the available 'medium codes'.
 * General plugin (version) information (Active mediums, Open application found, etc)
@@ -2344,7 +2345,7 @@ You only need these for the classic connection. The recommended Confidential cli
 * For the Application Token see: [Application name + token](#application-name--token-classic)
 
 ### Why don't I see any vacancies?
-Jobs are displayed under these conditions (check them as Carerix administrator):
+Vacancies are shown under these conditions (check them as Carerix administrator):
 * The medium code of the publication is `web`, or a code that a source in the plugin uses.
 * The start date of the publication is today or earlier.
 * The end date (Publication Basic tab: Last publication date) and the closing date (Publication Admin tab: Closing date) are empty or still in the future.
@@ -2355,13 +2356,14 @@ The job order's own start and end date don't matter.
 Check which publications should be on your site in the diagnostics tool (**WordPress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**), and compare that list with **Posts**.
 
 
-### Can I edit the job posts?
-Yes and No: You can manually add a Featured Image (open the job post and add Featured image). Be aware that manual changes in the job post texts are overwritten by the next vacancy sync. The featured image is not part of the sync, so it won't be removed.
+### Can I edit the vacancy posts?
+<a name="can-i-edit-the-job-posts"></a>
+Yes and No: You can manually add a Featured Image (open the vacancy post and add Featured image). Be aware that manual changes in the vacancy post texts are overwritten by the next vacancy sync. The featured image is not part of the sync, so it won't be removed.
 You can check by forcing a manual sync: Located in **WordPress → Dashboard → Carerix → Settings → Tab Settings → Button** '**Synchronize new/changed items from Carerix**'.
 
 ### Can I show a featured image in a vacancy post?
-Yes, you can manually add a Featured Image. Simply open the job post and add Featured image. You need editing rights in WordPress. 
-Be aware that manual changes in the job posts texts are overridden by the next vacancy sync, but as the featured image is not part of vacancy syncs it won't be removed.
+Yes, you can manually add a Featured Image. Simply open the vacancy post and add Featured image. You need editing rights in WordPress. 
+Be aware that manual changes in the vacancy post texts are overwritten by the next vacancy sync, but as the featured image is not part of vacancy syncs it won't be removed.
 
 ### Can I show the application form below the vacancy texts?
 Yes, go to **WordPress Dashboard** → **Carerix** → **Sources**
@@ -2384,10 +2386,11 @@ use for example:
 * ``https://www.youtube.com/watch?v=4bUS0k5L6v8`` 
 * or a shortcode like `[embed width="600px"]https://www.youtube.com/watch?v=4bUS0k5L6v8[/embed]`
 
-### It seems as if one or more jobs do not sync?
-Perhaps you have moved jobs to the trash. Remove them permanently from the trash. After synchronization, they are recreated again and will be visible.
+### It seems as if one or more vacancies do not sync?
+<a name="it-seems-as-if-one-or-more-jobs-do-not-sync"></a>
+Perhaps you have moved vacancy posts to the trash. Remove them permanently from the trash. After synchronization, they are recreated again and will be visible.
 
-Make sure to do a full jobs sync by clicking on the “**Enforce full sync of all items from Carerix**” button.
+Make sure to do a full sync by clicking on the “**Enforce full sync of all items from Carerix**” button.
 
 ### A Carerix notice says that vacancies are still on this website
 The plugin removes vacancies that are no longer live in Carerix. To be safe, it stops in two situations and shows a notice:
@@ -2432,7 +2435,8 @@ Or you can build your own Vacancy templates with themes/builders like Divi Build
 ### Can I change the text of the headings, labels, buttons for vacancy texts and application forms?
 Yes, with a language file in your child theme, see [How to change titles/labels?](#how-to-change-titleslabels).
 
-### Can I offer an RSS feed of all job vacancies or by function?
+### Can I offer an RSS feed of all vacancies or by function?
+<a name="can-i-offer-an-rss-feed-of-all-job-vacancies-or-by-function"></a>
 Yes, you can use standard WordPress RSS feeds. The URLs for this example:
 * /category/publications/feed/
 * /tag/utrecht/feed/
@@ -2443,12 +2447,12 @@ For example https://plugin.carerix.com/category/vacatures/techniek-engineering/f
 Yes, use the following URL:
 https://yoursite.com/?carerix_sitemap
 
-### When I enable 'Google For Jobs' why do I get warnings from a (structured data) testing tool?
+### When I enable 'Google for Jobs' why do I get warnings from a (structured data) testing tool?
 These are warnings and not blocking errors.
 
-Google recommends you to provide detailed information about the vacancies. At the moment it's not possible to fully map the Carerix vacancy information to the Google For Jobs structure. But the most important data is covered.
+Google recommends you to provide detailed information about the vacancies. At the moment it's not possible to fully map the Carerix vacancy information to the Google for Jobs structure. But the most important data is covered.
 
-Also, Google For Jobs wants to know the address location of the jobs. Not all customers want to reveal this because it's sensitive business information. Therefore this level of detail is left out.
+Also, Google for Jobs wants to know the address location of the vacancies. Not all customers want to reveal this because it's sensitive business information. Therefore this level of detail is left out.
 
 ### Can I customize the labels in the URL (such as ../category/, ../publications/ etc)?
 Partly. Under **Carerix → Taxonomies → Slugs** you set the URL part of each vacancy taxonomy, and under **Carerix → Taxonomies → Translations** the name of the main category (publications). The `/category/` part itself belongs to WordPress: **Settings → Permalinks**.
@@ -2469,15 +2473,15 @@ After a few hours the files are automatically removed by the plugin and will onl
 
 ### Why does the plugin not use Custom Post Types instead of regular posts for Vacancies?
 **Pros**
-* Templates: Web builder can use a custom template specifically for job post types.
+* Templates: Web builder can use a custom template specifically for vacancy posts.
 * Filters: 3rd Party filters specifically for Custom post types are set
-* Consistency: Difference between news and jobs is clear in the admin area.
+* Consistency: Difference between news and vacancies is clear in the admin area.
 
 **Cons**
 * Blog post listings: It is not possible to show vacancies in the main blog listing.
 * Compatibility: Switching between regular posts and custom post types can cause synchronization problems.
 
-Currently we have chosen not to offer Jobs as Custom Post Types because many of our customers use the standard features like blog listing.
+Currently we have chosen not to offer vacancies as Custom Post Types because many of our customers use the standard features like blog listing.
 
 ### How do I show the vacancies in other languages on a multilingual website?
 See [Multilingual Websites](#multilingual-websites)
