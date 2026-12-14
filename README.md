@@ -78,6 +78,8 @@ In Carerix, create a Confidential client under **Identity Access → Clients →
 
 Then give the WordPress administrator 3 values: the **Client ID**, the **Client Secret** and the **OpenID Configuration URL**. Send the Client Secret safely: it gives access to your Carerix data.
 
+Also set the **ApplyURL**, so links in Carerix emails open your site: `https://yoursite.com/?pub_id=<cx:write value="$publication.publicationID"/>`. More: [Configure ApplyURL](#configure-applyurl).
+
 ### 2. Carerix administrator: publish a vacancy
 Publish a job order to the medium with code `web`:
 * the start date of the publication is today or earlier;
@@ -108,7 +110,6 @@ That's the whole round trip. What you can change next:
 * more [medium channels](#extra-mediums), for example a second flow of vacancies
 * the layout of the vacancy page, in the [source](#sources)
 * a [job alert](#job-alert-subscription) or [newsletter](#newsletter-subscription) signup form
-* the [ApplyURL](#configure-applyurl), so links in Carerix emails open your site
 
 # Installation and connection
 <a name="installation--configuration"></a>
@@ -176,15 +177,26 @@ A Carerix administrator sets up the email templates the plugin uses:
 | web-subscribe-nl | Newsletter signup confirmation |
 
 ## Configure ApplyURL
-> [!IMPORTANT]
-> The ApplyURL is crucial for the correct link to a Job or Application form on the website.
+The ApplyURL is a setting in Carerix, not in the plugin. Carerix uses it to build the link to a vacancy, for example in its email templates. The plugin doesn't read it.
 
-In templates use the standard ApplyURL setting when you need the same URL structure across multiple templates. This is the CxScript to fetch the Apply URL in templates:
+A Carerix administrator sets it under **Maintenance → Settings**, block **Attributes and fields**, field **applyUrl**. It is empty by default. For the plugin, fill in:
+```
+https://yoursite.com/?pub_id=<cx:write value="$publication.publicationID"/>
+```
+This results in links like `https://yoursite.com/?pub_id=123`.
+
+In a template, fetch the link with this CxScript:
 ```
 <cx:write value="$activity.toPublication.applyUrl" />
 ```
-See ApplyURL setting for more information: [ApplyURL](https://help.carerix.com/en/articles/10357776-applyurl)
 
+What the plugin does with that link:
+* It sends the visitor on to the vacancy page.
+* It keeps the rest of the link, like UTM codes or [`cx_applysource`](#applicant-source-tracking).
+* Add `&apply=true` to open the application form right away: `https://yoursite.com/?pub_id=123&apply=true`
+* An unknown or ended publication shows a "nothing found" page.
+
+Vacancies on another medium can get another link, for example to a job board. You do that in the ApplyURL itself, with a condition on the medium code. See [ApplyURL](https://help.carerix.com/en/articles/10357776-applyurl) in the Carerix help center.
 
 ### Custom URL in Email Templates
 If you don't want to make use of the ApplyURL (for specific variations or additional flexibility for particular cases) and want to create custom links to Publications or Application Forms in your Carerix templates, use this CxScript:
