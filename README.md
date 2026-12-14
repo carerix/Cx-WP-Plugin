@@ -463,18 +463,6 @@ To display the application form and avoid a separate application form page, use 
 Displays the job alert signup form.  
 After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
 
-How often each `frequency` sends the job alert:
-
-| Value | How often | Days |
-|---|---|---|
-| `daily` | Every day | – |
-| `bidaily` | Every 2 days | Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday... |
-| `tridaily` | Every 3 days | Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday... |
-| `twiceweekly` | Twice a week | Sunday, Wednesday, Sunday... |
-| `weekly` | Once a week | Sunday, Sunday... |
-| `biweekly` | Every 2 weeks | Every Sunday every other week |
-| `monthly` | Once a month | Every first day of the month |
-
 Requires an active email template with code `web-subscribe` in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed.
 
 **Options**
@@ -485,6 +473,18 @@ Requires an active email template with code `web-subscribe` in the Carerix syste
   optionally redirect to a specific (relative) URL after a successful signup
 - `frequency`: **`daily`** (default), `bidaily`, `tridaily`, `twiceweekly`, `weekly`, `biweekly`, `monthly`  
   optionally specify a different default time schedule for the subscriber
+
+How often each `frequency` value sends the job alert:
+
+| Value | How often | Days |
+|---|---|---|
+| `daily` | Every day | – |
+| `bidaily` | Every 2 days | Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday... |
+| `tridaily` | Every 3 days | Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday... |
+| `twiceweekly` | Twice a week | Sunday, Wednesday, Sunday... |
+| `weekly` | Once a week | Sunday, Sunday... |
+| `biweekly` | Every 2 weeks | Every Sunday every other week |
+| `monthly` | Once a month | Every first day of the month |
 
 **Example**
 
