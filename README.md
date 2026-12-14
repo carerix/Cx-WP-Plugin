@@ -1858,7 +1858,7 @@ In WordPress you can show a form for job alerts (vacancy subscription). When can
 For the following instructions you need to have Admin rights in Carerix and be familiar with [Carerix Table](https://help.carerix.com/en/articles/1810726) editing.
 
 1. Setup in Carerix: [See Job Alert guide](https://help.carerix.com/en/articles/1954170)
-2. Required email templates: `web-subscribe`, `jobalert`. Without an active `web-subscribe` the form is not shown: the page shows a short instruction instead.
+2. Required email templates: `web-subscribe`, `JobAlert`. Without an active `web-subscribe` the form is not shown: the page shows a short instruction instead.
 3. Fill in the template part `activateSubscriptionDoneMessage`, otherwise people see a blank page after clicking the activation link. See [The page after the activation link](#the-page-after-the-activation-link).
 4. Create a standalone Job Alert Subscription page, use this shortcode on a regular WordPress page (don't forget to edit the parameters):
 
