@@ -10,7 +10,7 @@ Carerix WordPress Plugin
 > See the Demo website at [plugin.carerix.com](https://plugin.carerix.com/)
 
 ## 1. Introduction
-The Carerix WordPress Plugin converts vacancies and candidates from Carerix to WordPress Posts (posts), making use of the power of WordPress.
+The Carerix WordPress Plugin converts vacancies from Carerix to WordPress Posts (posts), making use of the power of WordPress.
 Applications for each Vacancy are automatically processed in Carerix.
 This means more flexibility and a big performance boost. The plugin therefore works ideally for responsive websites, and also ensures search engine optimized vacancies on your website.
 
@@ -66,7 +66,7 @@ The Carerix WordPress plugin is the connection between the Carerix application a
    - [Cx Module – Developer Documentation](https://github.com/carerix/Cx-WP-Plugin/blob/main/README.md#cx-module--developer-documentation)
 5. [FAQ (Frequently Asked Questions)](#5-faq-frequently-asked-questions)
 6. [Support](#6-support)
-   - [System Requirements](#system-requirements-1)
+   - [System Requirements](#system-requirements)
    - [Updating the Plugin](#updating-the-plugin)
    - [Uninstall the Plugin](#uninstall-the-plugin)
 7. [Disclaimer](#disclaimer)
@@ -90,6 +90,7 @@ The Carerix WordPress plugin is the connection between the Carerix application a
    | web-dupwarn | Internal notification about a possible duplicate Candidate |
    | JobAlert | Job alert emails |
    | web-subscribe | Job alert signup confirmation |
+   | web-subscribe-nl | Newsletter signup confirmation |
 
 
 5. Connect the plugin to Carerix, see [Authorisation of the Plugin](#authorisation-of-the-plugin-for-the-specified-carerix-application)
@@ -155,13 +156,14 @@ Common use cases:
 You can create a new form and link it to the desired Job feed source. For each form you can synchronize the fields from Carerix.
 Note that you must first save the title of the form before you can synchronize. You can compose each form yourself by or (un)checking the appropriate (and/or required) fields.
 
-* Extra apply options: Set to no by default. If enabled it generates the Apply with Linkedin link
+These settings are for all forms together, under **Carerix → Application Forms → General Forms Settings**:
+
 * Address format: International / Dutch. For Dutch each field is split on it's own form field while for International the entire addres can be inserted in one textarea.
 * Agreement link (No agreement link by default):
     * Insert desired text in the “Agreement Label” and in “Agreement text” fields to display the link.
     * Insert an URL to be associated with the agreement text url. If Agreement URL field is filled it takes precedent over the Agreement text.
 * Captcha: see [Reducing spam with Captcha](#reducing-spam-with-captcha)
-* Advanced: Clear Datanodes Cache. If you made a change in the Carerix System to one of the DataNodes used here, you should clean the cache.
+* Advanced: **Refresh datanodes cache**. If you made a change in the Carerix System to one of the DataNodes used here, you should clean the cache.
 
 
 ### Reducing spam with Captcha
@@ -258,9 +260,9 @@ You can show an extra 'job flow' on the website. For example, a list of ZZP proj
 
 ## Application Forms
 
-By default a form named Form 1 is ready for use. This default form can not be changed. Create your a new form if you want to customize your application form:
-1. Each apply form can also be used for different kind of publications (see settings under [Sources](#sources --> Apply Form) )
-2. The **Synchronize with Carerix button** checks if fields that use values from the Carerix System are available. For example, if it can not find any values for the Nationality field, that field will be disabled.
+By default a form named **Default Form** is ready for use. You can edit it, but not delete it. Create a new form if you want a different application form:
+1. Each apply form can also be used for different kind of publications (see the setting **Application form to use** under [Sources](#sources))
+2. The **Check and synchronize system tables with Carerix** button checks if fields that use values from the Carerix System are available. For example, if it can not find any values for the Nationality field, that field will be disabled.
 3. Set each fields to Visible of Required
 4. You can reorder fields with drag and drop and you can drag & drop whole sections (on the right side)
 5. Copy paste the shortcode of the form to the page where you want to use it as an 'Open Application form', for example:
@@ -1806,17 +1808,25 @@ These no longer work. Remove them from your pages.
 
 The plugin automatically creates these job taxonomies in WordPress:
 
-| System Name     | Display Name         |
-|----------------|---------------------|
-| cx_country     | Country            |
-| cx_region      | Region             |
-| cx_education   | Education Level    |
-| cx_functiongroup   | Function Group     |
-| cx_function    | Function           |
-| cx_location    | Work Location      |
+| System name | Display name |
+|---|---|
+| `functiongroups` | Function group |
+| `functions` | Function |
+| `job-group` | Group job |
+| `sector` | Sector |
+| `industry` | Industry |
+| `worklocation` | Work location |
+| `region` | Region |
+| `country` | Country |
+| `education` | Education |
+| `worklevels` | Professional level |
+| `procedure` | Procedure |
+| `business-line` | Field |
+| `employment-contract` | Employment contract |
+| `hours-per-week` | Hours per week |
+| `min-salary` | Minimum salary |
+| `max-salary` | Maximum salary |
 
-
-In order to use the taxonomies as filters for the 2 types of posts, the names of the taxonomies must be distinct. Otherwise, if common, the values of the taxonomies will be displayed for both type of posts and the user will experience that after sellecting a taxonomy no result will be returned.
 
 Default resources are used to generate the names of the taxonomies. The language applied will follow the language of the plugin.
 
@@ -1843,7 +1853,7 @@ add_filter('cxwordpress_clear_taxonomies_delete_term', function (bool $delete, W
 
 
 ## Job Alert Subscription
-In WordPress you can show a form for job alerts (vacancy subscription). When candidates signup they will receive emails in the future containing vacancies that fit their selected criteria, on a daily basis.
+In WordPress you can show a form for job alerts (vacancy subscription). When candidates signup they will receive emails in the future containing vacancies that fit their selected criteria: daily by default, or as set with `frequency`.
 
 For the following instructions you need to have Admin rights in Carerix and be familiar with [Carerix Table](https://help.carerix.com/en/articles/1810726) editing.
 
@@ -1967,7 +1977,7 @@ Thank you, your subscription is confirmed.
 # 4. Advanced Features
 ## Diagnostics
 
-The jobs synchronizing process will be fully handled by the REST API. The diagnostics tool (**Wordpress Dashboard** → **Carerix** → **Settings** → **Tab Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your Wordpress site.
+The jobs synchronizing process will be fully handled by the REST API. The diagnostics tool (**Wordpress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**) will help you find possible inconsistencies between published vacancies in your Carerix system and the vacancies that are retrieved by your Wordpress site.
 
 You can review the 'active job publications' but also the available 'medium codes'.
 * General plugin (version) information (Active mediums, Open application found, etc)
@@ -2060,7 +2070,7 @@ Adds structured job data to your pages for Google Jobs search integration.
 
 2. Test Implementation
    - Open any vacancy page
-   - Use [Google Structured Data Testing Tool](https://search.google.com/test/rich-results)
+   - Use [Google Rich Results Test](https://search.google.com/test/rich-results)
    - Verify "JobPosting" entity appears
 
 ### Hiring Organization Config
@@ -2112,7 +2122,7 @@ When building a tracking URL (for example `?utm_source=LinkedIn&utm_medium=socia
 
 ### Usage Example
 ```
-https://yoursite.com/pubid/123/apply?cx_applysource=Google&cx_applytags=jobboard.nl,region&utm_source=LinkedIn&utm_medium=social
+https://yoursite.com/pubid/123?cx_applysource=Google&cx_applytags=jobboard.nl,region&utm_source=LinkedIn&utm_medium=social
 &utm_campaign=Recruiting+via+LinkedIn&utm_content=first+contact
 ```
 
@@ -2188,7 +2198,7 @@ function my_cx_post_preparation(array $postids, array $data, array $cxfields ) {
   $cx_function_name = get_the_terms($post_id, "functions")[0]->name ?? "";
   $cx_min_salary = $post_cxfields['minSalary'] + 0;
   $cx_max_salary = $post_cxfields['maxSalary'] + 0;
-  $cx_period_salary = $post_cxfields['salaryPeriodClassification']; // MonthTag = per hour, HourTag = per month, etc.
+  $cx_period_salary = $post_cxfields['salaryPeriodClassification']; // HourTag = per hour, MonthTag = per month, etc.
  
 
   // Example to update the post content
@@ -2205,7 +2215,7 @@ function my_cx_post_preparation(array $postids, array $data, array $cxfields ) {
   wp_cache_delete( $post_id, 'posts' );
 }
 
-// Add the hook with prio 3 (default) and accepting 3 arguments
+// Add the hook with priority 10 and accepting 3 arguments
 add_action( 'cxwordpress_post_updated', 'my_cx_post_preparation', 10, 3);
 
 ```
@@ -2278,7 +2288,7 @@ Jobs are displayed under the following conditions (You need Carerix administrato
     * Publication Admin tab: Closing date
     * Job: Start Date
 
-You can always verify if publications have been synced during the last sync via the diagnostics tool (**Wordpress Dashboard** → **Carerix** → **Settings** → **Tab Diagnostics**)
+You can always verify if publications have been synced during the last sync via the diagnostics tool (**Wordpress Dashboard** → **Carerix** → **Help & Diagnostics** → **Diagnostics**)
 
 
 ### Can I edit the job posts?
@@ -2324,9 +2334,11 @@ Vacancies that ended or were deleted in Carerix are always removed at the next s
 
 ### Can I create a custom text confirmation or confirmation page?
 Yes, follow these steps:
-1. Go to **Wordpress Dashboard** → **Carerix** → **Applicaton Forms** and open the desired form
-2. At the of the form select 'Confirmation message' if you want a standard confirmation text. 
-3. If you want to refer to a specific WordPress page. You can choose to enter a URL.
+1. Go to **WordPress Dashboard** → **Carerix** → **Application Forms** and open the desired form
+2. Under **Successfully Applied Message** choose one of:
+   * **Notification message in top of screen (Default)**
+   * **WordPress Page**: pick a page, or enter a URL
+   * **Custom confirmation message**: your own text
 
 ### Can I monitor conversions with Google Analytics?
 Yes, absolutely:
@@ -2345,7 +2357,7 @@ Jobs include taxonomy by Country and Region, Function and Training. Use those ta
 ### 🔴 CHECKEN: Can I use a search radius from a postal code area?
 Opmerking: de search widget is verder een beperkte widget in functionaliteit. Aangeraden wordt om zoek & filter mogelijkheden met 3rd party plugins te bouwen. Helaas kun je dan niet gebruik maken van post code radius, tenzij ontwikkelaars zelf iets bouwen.
 -->
-With the 'Carerix Search widget' it is possible to search by radius. These can be found under Wordpress → Dashboard → View → Widgets. You need WordPress editing rights. However, if you use a third party search-plugin (like Search & Filter or Jet SmartFilters) you cannot use this radius function because of technical limitations.
+With the 'Carerix Search widget' it is possible to search by radius. These can be found under Wordpress → Dashboard → Appearance → Widgets. You need WordPress editing rights. However, if you use a third party search-plugin (like Search & Filter or Jet SmartFilters) you cannot use this radius function because of technical limitations.
 See the example in https://demo.carerix.com/plugin/zoeken-filteren/
 
 ### Can I change the Layout or styling of the vacancies?
@@ -2359,7 +2371,7 @@ Yes you can! You can build a template with the use of shortcodes in combination 
 
 ### Can I offer an RSS feed of all job vacancies or by function?
 Yes, you can use standard WordPress RSS feeds. The URLs for this example:
-* /category-name/publications/feed/
+* /category/publications/feed/
 * /tag/utrecht/feed/
 
 For example https://plugin.carerix.com/category/vacatures/techniek-engineering/feed/
@@ -2376,7 +2388,7 @@ Google recommends you to provide detailed information about the vacancies. At th
 Also, Google For Jobs wants to know the address location of the jobs. Not all customers want to reveal this because it's sensitive business information. Therefor this high level of detail is left out.
 
 ### Can I customize the labels in the URL (such as ../category/, ../publications/ etc)?
-No, this is not possible
+Partly. Under **Carerix → Taxonomies → Slugs** you set the URL part of each vacancy taxonomy, and under **Carerix → Taxonomies → Translations** the name of the main category (publications). The `/category/` part itself belongs to WordPress: **Settings → Permalinks**.
 
 ### Why should I enable this: 'Reporting its location'?
 We can continue to make the plugin better and better with the necessary feedback that we receive from the plugin. No vacancy or candidate data is send, for the protection of confidential information, and it gives no performance issues.
@@ -2389,7 +2401,7 @@ You can enable the logging in Wordpress → Dashboard → Carerix → Settings �
 
 ### Where are the uploaded documents?
 Candidate documents (e.g. a CV because of a job application) are submitted to the Carerix system, but temporarily uploaded to the following folder to process it:
-{WORDPRESS-ROOT}/wp-content/plugins/CxWordpress/tmp/uploads/
+{WORDPRESS-ROOT}/wp-content/uploads/cxwp-applications-{random}/uploads/ (the folder name ends in a random code)
 After a few hours the files are automatically removed by the plugin and will only reside in the Carerix system.
 > [!WARNING]
 > Make sure you have disabled “developers logging” (see above), because candidate details (needed for debugging) are stored in the logfile too.
@@ -2428,8 +2440,9 @@ If someone alters (the code of) the plugin this will invalidate any form of supp
 ## System Requirements
 
 **Mandatory**:
-* Linux OS with Apache 2.x and Beta support for NGINX
-* PHP 7.4 - 8.3 
+* Linux with Apache 2.x, NGINX or (Open)LiteSpeed
+* WordPress 5.8 or higher
+* PHP 8.2 or higher
    * Curl
    * OpenSSL
    * JSON
@@ -2442,7 +2455,7 @@ If someone alters (the code of) the plugin this will invalidate any form of supp
     * Upload the archive you have just saved
     * Click **Install**
 * When the upload is completed, click on the **Activate Plugin** link
-* Go to the **Settings** → **Permalinks** panel and choose any of the options listed.
+* Go to the **Settings** → **Permalinks** panel and choose any structure except **Plain**.
 * Do NOT put your site url in the permalinks field. You must use one of the structure tags, or a combination of tags only.
     * Make sure you don't cache the Vacancy Posts with caching plugins like W3 total cache, Comet cache, Rocket cache.
 * Check your Administration Panels or WordPress blog to see if the Plugin is working.
