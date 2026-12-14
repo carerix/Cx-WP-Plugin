@@ -762,6 +762,12 @@ Click a shortcode to see its options and an example.
 
 Displays the final application date in the general WordPress format setting or a custom format.
 
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+
 **Example**
 
 ```
@@ -930,6 +936,7 @@ This is an advanced feature. Prepared configuration in the Carerix system is req
 | `field` | `yourcarerixfieldcode` | required | The configured code (ID) of the field to identify it in the Carerix system |
 | `separator` | any text | `, ` | Separate each item by a comma or another character. Useful for outputing multiple entries like checkboxes |
 | `type` | `string`, `date` | `string` | Formats a date field as configured in the general WordPress settings |
+| `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
 
 **Example**
 
