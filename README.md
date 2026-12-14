@@ -403,7 +403,7 @@ What changes:
 - Labels, hints and error messages of the form.
 - Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
 
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
 
 </details>
 
@@ -440,7 +440,7 @@ What changes:
 - Labels, hints and error messages of the form.
 - Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
 
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
 
 **Notes**
 
@@ -546,7 +546,7 @@ What changes:
 - Also the confirmation email, but only for people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
 - Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
 
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
 
 </details>
 
@@ -564,7 +564,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -582,7 +595,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -600,7 +626,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -618,7 +657,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -636,7 +688,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -654,7 +719,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -672,7 +750,20 @@ This is part of the vacancy publication text.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -741,7 +832,20 @@ Displays the country or countries of the vacancy.
 
 - `separator`: **`, `** (default)  
   separate each country by a comma or another character.
-- and the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -760,7 +864,20 @@ Displays the educational requirements of the vacancy.
 
 - `separator`: **`, `** (default)  
   separate each education by a comma or another character.
-- and the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -777,7 +894,20 @@ Displays the contract type of employment, e.g. Temporarily contract.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -794,7 +924,22 @@ Displays the publication end date. Please consider using `[cx_apply_until]` if y
 
 **Options**
 
-- the [common](#common-parameters) + `dateformat`
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
+- `dateformat="d,j,S,l,D,m,n,F,M,Y,y"`  
+  shows the date in a specific format instead of the default WordPress setting
 
 **Example**
 
@@ -842,7 +987,20 @@ Displays the field (area of expertise) of the vacancy.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -859,7 +1017,20 @@ Function group of the vacancy, for example "ICT professionals."
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -876,7 +1047,20 @@ The position within the function group to which the vacancy belongs, for example
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -893,7 +1077,20 @@ Displays the working hours per week.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -910,7 +1107,20 @@ Displays the industry of the vacancy, e.g. *Accountancy* (as part of the sector 
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -927,7 +1137,22 @@ Displays the date of the last working day of the employee. Field in Carerix: Job
 
 **Options**
 
-- the [common](#common-parameters) + `dateformat`
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
+- `dateformat="d,j,S,l,D,m,n,F,M,Y,y"`  
+  shows the date in a specific format instead of the default WordPress setting
 
 **Example**
 
@@ -952,7 +1177,20 @@ Displays the group(s) the vacancy is appointed to. Don't confuse this one with [
 
 - `separator`: **`, `** (default)  
   separate each group by a comma or another character.
-- and the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -969,7 +1207,22 @@ Displays the date of the first working day of the employee. Field in Carerix: Jo
 
 **Options**
 
-- the [common](#common-parameters) + `dateformat`
+- `container`: **`div`** (default), `span`  
+  wrap output in a div or span tag
+- ~~`label`: **`yes`** (default), `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: `yes`, **`no`** (default)  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
+- `dateformat="d,j,S,l,D,m,n,F,M,Y,y"`  
+  shows the date in a specific format instead of the default WordPress setting
 
 **Example**
 
@@ -992,7 +1245,20 @@ Displays the job title of the vacancy.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1027,7 +1293,20 @@ Displays the office name (agency) which is connected to the vacancy.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1044,7 +1323,20 @@ Displays the organization/company name of the vacancy.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1061,7 +1353,20 @@ Displays the hiring procedure of the vacancy, e.g. Recruitment &amp; Selection o
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1078,7 +1383,20 @@ Displays the category of the hiring procedure of the vacancy, e.g. Temporary wor
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1095,7 +1413,20 @@ Displays the required professional level.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1127,7 +1458,20 @@ Displays the region or regions of the vacancy.
 
 - `separator`: **`, `** (default)  
   separate each region by a comma or another character.
-- and the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1144,7 +1488,20 @@ Displays driving license requirement
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1161,7 +1518,20 @@ Displays the required experience (expressed in time).
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1208,7 +1578,20 @@ Displays the sector of the vacancy, e.g. Health care.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1262,7 +1645,20 @@ Displays the work location of the vacancy.
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1279,7 +1675,20 @@ Displays the postal code of the work location. It's empty if the job order is se
 
 **Options**
 
-- the [common](#common-parameters)
+- `container`: `div`, `span`  
+  wrap output in a div or span tag
+- ~~`label`: `yes`, `no`~~  
+  (deprecated) show heading tag above the content
+- `heading`: `h1` to `h6`, `div`, `span`, **`no`** (default)  
+  use particular heading tag or hide it
+- `content`: **`yes`** (default), `no`  
+  display the paragraph content
+- `class=""`  
+  use specific css class for the heading
+- `raw`: **`yes`** (default), `no`  
+  set to yes to render only the content
+- ~~`quotes`: **`double`** (default), `single`~~  
+  (deprecated) how to embed the heading tag attributes
 
 **Example**
 
@@ -1479,7 +1888,7 @@ Most vacancy shortcodes take these. Text sections show a heading by default; sin
 
 - `container`: **`div`** (default), `span`: wrap output in a div or span tag
 - ~~`label`: **`yes`** (default), `no`~~: show heading tag above the content Old, don't use it in new pages.
-- `heading`: **`h1..h4..h6`** (default), `div`, `span`, `no`: use particular heading tag or hide it
+- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`: use particular heading tag or hide it
 - `content`: **`yes`** (default), `no`: display the paragraph content
 - `class=""`: use specific css class for the heading
 - `raw`: `yes`, **`no`** (default): set to yes to render only the content
