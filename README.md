@@ -1788,34 +1788,6 @@ Forcefully generates JobPosting structured data as application/ld+json script. O
 
 </details>
 
-### Common parameters
-
-Most vacancy shortcodes take these. Text sections show a heading by default; single facts show only the value (`heading="no"`, `raw="yes"`).
-
-- `container`: **`div`** (default), `span`: wrap output in a div or span tag
-- ~~`label`: **`yes`** (default), `no`~~: show heading tag above the content Old, don't use it in new pages.
-- `heading`: `h1` to `h6` (default **`h4`**), `div`, `span`, `no`: use particular heading tag or hide it
-- `content`: **`yes`** (default), `no`: display the paragraph content
-- `class=""`: use specific css class for the heading
-- `raw`: `yes`, **`no`** (default): set to yes to render only the content
-- ~~`quotes`: **`double`** (default), `single`~~: how to embed the heading tag attributes Old, don't use it in new pages.
-- `dateformat="d,j,S,l,D,m,n,F,M,Y,y"`: shows the date in a specific format instead of the default WordPress setting
-
-For example:
-
-```
-[cx_intro_information container="div" heading="h3" class="contact-info"]
-```
-
-gives:
-
-```html
-<h3 class="cx_h3 contact-info cx2_introduction">Introduction</h3>
-<div class="contact-info cx2_introduction">
-Introduction text...
-...</div>
-```
-
 ### Deprecated shortcodes
 
 These no longer work. Remove them from your pages.
