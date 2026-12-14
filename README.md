@@ -207,7 +207,7 @@ A source decides which vacancies come from Carerix and how they look on your sit
 | Publication Excerpt | Short summary for lists and previews |
 | Publication Details Header, Body and Footer | The layout of the vacancy page |
 
-Use the [Shortcodes for Sources](#shortcodes-used-in-sources) in combination with HTML to create your own template.
+Use the [shortcodes](#shortcodes-reference) in combination with HTML to create your own template.
 
 ## Medium
 Under "Choose Medium Channels for fetching Job Publications" you tick the medium channels this source fetches. The list is read live from your Carerix app:
@@ -339,16 +339,21 @@ The logo is copied into your media library and made to fit 600 by 600 pixels. A 
 
 ## Shortcodes Reference
 
-### Application Shortcodes
-These shortcodes handle the application process.
+This list comes from the plugin itself. In WordPress you find the same list under **Carerix → Help & Diagnostics → Shortcodes**.
 
-| Shortcode & Examples | Description |
-|---------------------|-------------|
-| `[cx_open_application]` | Basic usage: Insert in any page content |
-| `[cx_open_application openFormID="XX"]` | Use specific form - Replace XX with Form ID from Carerix → Application Forms |
-| `[cx_open_application openpubid="XX"]` | Link to specific vacancy - Replace XX with Publication ID |
-| `[cx_open_application openFormID="3" openpubid="312"]` | Combine parameters for specific form and vacancy |
-| `[cx_open_application openFormID="3" form-language="fr"]` | Show the form in French, see [Form language](#form-language) |
+You can use the vacancy shortcodes in the Excerpt, Header, Body or Footer of a Source, to build your vacancy template.
+
+### Forms
+
+Forms for applying and signing up. Put them in any page or post.
+
+| Shortcode | Description | Attributes (**bold** = default, * = required) | Example |
+|---|---|---|---|
+| <code>[cx_open_application]</code> | Displays the application form for an open applicaton. In <i>Dashboard->Carerix->Application Forms</i> you can find the form ID.<br>For this functionality to work, in the Carerix system, a published job order marked as an "open application" must be present. | <code>* openformid="x"</code> replace x by the application form ID<br><code>openpubid="y"</code> optionally force to use a different Carerix publication-ID<br><code>form-language="<b>default</b>&#124;wpml&#124;xx"</code> overrides the form label language. <b>default</b> (or omit): site default. <code>wpml</code>: follow the visitor's current WPML language. <code>xx</code>: force a 2-letter language code, e.g. <code>fr</code>. | <code>[cx_open_application openformid="1"]</code><br><br><code>[cx_open_application openformid="1" form-language="fr"]</code> |
+| <code>[cx_apply_form]</code> | Displays the application form for the current vacancy post. Typically use this to display both the vacancy information and application form at the same page. | <code>form-language="<b>default</b>&#124;wpml&#124;xx"</code> overrides the form label language. <b>default</b> (or omit): follow the vacancy's language (medium code). <code>wpml</code>: follow the visitor's current WPML language. <code>xx</code>: force a 2-letter language code, e.g. <code>fr</code>.<br><i>Note: this applies to the <code>[cx_apply_form]</code> shortcode only. The <code>?apply=true</code> form URL always renders in the vacancy's own language.</i> | <code>[cx_apply_form]</code><br><br><code>[cx_apply_form form-language="wpml"]</code><br><br><code>[cx_apply_form form-language="fr"]</code> |
+| <code>[cx_apply_button]</code> | Displays the apply button which links to the application form on a separate URL. Typically, this shortcode is used under the vacancy information.<br>To display the applicaton form and avoid a separate application form page, use <code>[cx_apply_form]</code> instead. | &ndash; | <code>[cx_apply_button]</code> |
+| <code>[cx_job_alert_subscription]</code> | Displays the job alert signup form.<br>After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.<br><br>Meaning of the frequency<br> daily: Every day<br>bidaily: Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday...<br>tridaily: Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday...<br>twiceweekly: Sunday, Wednesday, Sunday...<br>weekly: Sunday, Sunday...<br>biweekly: Every Sunday every other week<br>monthly: Every first day of the month<br><br>Requires an active email template with code <code>web-subscribe</code> in the Carerix system ("Confirmation subscription job orders"). Without it, the form is not displayed. | <code>confirmation_message="abc"</code> replace abc by a suitable UI message which appears after a successful signup<br><code>confirmation_url="abc"</code> optionally redirect to a specific (relative) URL after a successful signup<br><code>frequency="<b>daily</b>&#124;bidaily&#124;tridaily&#124;twiceweekly&#124;weekly&#124;biweekly&#124;monthly"</code> optionally specify a different default time schedule for the subscriber | <code>[cx_job_alert_subscription]</code><br><br><code>[cx_job_alert_subscription confirmation_url="/thank_you/" frequency="weekly"</code> |
+| <code>[cx_newsletter_subscription]</code> | Displays a newsletter signup form for existing newsletters in the Carerix system.<br>After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.<br><br>Requirements in the Carerix system: a newsletter to subscribe to, and an active email template with code <code>web-subscribe-nl</code>. Install it via <i>Maintenance &rarr; Templates &rarr; Library</i>. Without it, the form is not displayed. | <code>* newsletterID="x"</code> set x to the corresponding newsletter ID listed in the Carerix system.<br><code>form-language="<b>default</b>&#124;wpml&#124;xx"</code> the language this form speaks: it sets the form labels, and the language of the confirmation email a new subscriber receives. <b>default</b> (or omit): the language of the page itself. <code>wpml</code>: follow the language the visitor is currently browsing in (WPML). <code>xx</code>: force a 2-letter language code, e.g. <code>en</code>.<br><i>Note: the email language is only applied to people Carerix does not know yet. Someone already on file keeps the language on their own record.</i> | <code>[cx_newsletter_subscription newsletterID="1"]</code><br><br><code>[cx_newsletter_subscription newsletterID="1" form-language="en"]</code> |
 
 #### Form language
 By default a form uses the language of the page it is on. With WPML that is the language of the vacancy or page. Without WPML it is the site language (**Settings → General → Site Language**).
@@ -372,96 +377,103 @@ The language applies to the labels, hints and error messages of the form. Choice
 
 The form behind the apply button on a vacancy page has no attribute. It always uses the default above.
 
+### Vacancy texts
 
-### Shortcodes used in Sources
-Under 'Sources' you can use many shortcodes to built your Vacancy template.
-That means you can use them in the Excerpt, Header, Body or Footer of the Publication post.
-Also see the [Common parameters](#common-parameters) to use with these shortcodes.
+The text sections of the vacancy, as written in Carerix.
 
-#### Basic shortcodes for Vacancy template
-These shortcodes are typically used in the main content sections of a vacancy.
+| Shortcode | Description | Attributes (**bold** = default, * = required) | Example |
+|---|---|---|---|
+| <code>[cx_intro_information]</code> | Displays the vacancy introduction information.<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_intro_information heading="no"]</code> |
+| <code>[cx_vacancy_information]</code> | Displays the description of the position.<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_vacancy_information]</code> |
+| <code>[cx_requirements_information]</code> | Displays the description of the requirements for the position.<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_requirements_information]</code> |
+| <code>[cx_offer_information]</code> | Displays what the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_offer_information]</code> |
+| <code>[cx_company_information]</code> | Displays the description of the organization and/or department where the vacancy is located.<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_company_information heading="h2"]</code> |
+| <code>[cx_function_contact_information]</code> | Displays the contact details for the applicant to obtain more information about the position and the organization.<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_function_contact_information]</code> |
+| <code>[cx_application_contact_information]</code> | Displays the person at the client who serves as the first point of contact.<br>This is part of the vacancy publication text. | [Common](#common-parameters) | <code>[cx_application_contact_information heading="h2"]</code> |
 
-| Shortcode | Description | Parameters |
-|-----------|-------------|------------|
-| [cx_intro_information] | Introduction text | Common parameters |
-| [cx_vacancy_information] | Position description | Common parameters  |
-| [cx_requirements_information] | Requirements description | Common parameters  |
-| [cx_offer_information] | What the employer offers | Common parameters  |
-| [cx_company_information] | Organization description | Common parameters  |
-| [cx_function_contact_information] | Contact info for questions | Common parameters  |
-| [cx_application_contact_information] | Application contact person | Common parameters  |
-| [cx_apply_button] | Apply button linking to form | - |
-| [cx_apply_form] | Embedded application form | `form-language`, see [Form language](#form-language) |
+### Vacancy details
 
-Furthermore these shortcodes can be used in vacancy templates to display job details. Some have specific parameters besides the common parameters.
+Single facts about the vacancy.
 
-| Shortcode | Description | Special Parameters |
-|-----------|-------------|-------------------|
-| [cx_job_title] | Job title | Common parameters |
-| [cx_organization] | Company/organization name | Common parameters |
-| [cx_company_logo] | Logo of the client the vacancy is for, from Carerix. See [Company logo](#company-logo) | `size="thumbnail\|medium\|large\|full" class="" alt="" raw="yes\|no"` |
-| [cx_country] | Country/countries | `separator=", "` |
-| [cx_region] | Region(s) | `separator=", "` |
-| [cx_work_location] | Work location | Common parameters |
-| [cx_work_postal_code] | Postal code | Common parameters |
-| [cx_workplace_type] | Workplace type (Remote/On site/Hybrid) | Common parameters |
-| [cx_employment] | Contract type | Common parameters |
-| [cx_hours_per_week] | Working hours | Common parameters |
-| [cx_education] | Educational requirements | `separator=", "` |
-| [cx_professional_level] | Required professional level | Common parameters |
-| [cx_function_group] | Function group | Common parameters |
-| [cx_function_position] | Position within function group | Common parameters |
-| [cx_field] | Area of expertise | Common parameters |
-| [cx_sector] | Business sector | Common parameters |
-| [cx_industry] | Industry | Common parameters |
-| [cx_salary] | Salary range | `show="csu"` |
-| [cx_publication_id] | Carerix publication ID | - |
-| [cx_vacancy_code] | Vacancy reference code | - |
-| [cx_medium] | Publication medium code | `type="code"` |
-| [cx_end_date] | Publication end date | Common parameters |
-| [cx_apply_until] | Final application date | Common parameters |
-| [cx_job_group] | Vacancy group(s) | `separator=", "` |
-| [cx_extra] | Display custom Carerix fields | `field="fieldcode" separator=", " type="string\|date"` |
-| [cx_campaign]                    | Carerix campaign signup form                                                | `sendto="recruiter@yourcompany.com", campaignid="1234", codeinname="abc"` |
-| [cx_job_end_date]                | Last working day of the employee                                            | Common parameters|
-| [cx_job_start_date]              | First working day of the employee                                           | Common parameters|
-| [cx_owner_emailaddressbusiness]  | Business email address of vacancy owner                                     | -                                                     |
-| [cx_owner_jobtitle]              | Job title of vacancy owner                                                  | -                                                     |
-| [cx_owner_mobilenumberbusiness]  | Business mobile phone number of vacancy owner                               | `type="label\|link"     `                               |
-| [cx_owner_name]                  | Name of vacancy owner                                                       | `type="name\|id"    `                                   |
-| [cx_owner_photo]                 | Photo of vacancy owner, from Carerix. See [Recruiter photo](#recruiter-photo) | `size="thumbnail\|medium\|large\|full" class="" alt="" raw="yes\|no"` |
-| [cx_owner_phonenumberbusiness]   | Business phone number of vacancy owner                                      | `type="label\|link"   `                                 |
-| [cx_owner_promotext]             | Promotional text of vacancy owner                                           | -                                                     |
-| [cx_owner_url]                   | Social/personal URL of vacancy owner                                        | `ref="UrlLinkedInTag\|...\|UrlWebsiteTag\|etc"` [ℹ️](https://help.carerix.com/en/articles/9721456-release-5-357-10-august-20)        |
-| [cx_procedure]                   | Hiring procedure of the vacancy                                             | Common parameters|
-| [cx_procedure_category]          | Category of the hiring procedure                                            | Common parameters|
-| [cx_required_drivinglicense]     | Driving license requirement                                                 | Common parameters|
-| [cx_required_experience]         | Required experience (in time)                                               | Common parameters|
-| [cx_vacancy_status]              | Vacancy status (Lead, New, Active, etc.)                                    | `type="label\|classification"`                          |
+| Shortcode | Description | Attributes (**bold** = default, * = required) | Example |
+|---|---|---|---|
+| <code>[cx_apply_until]</code> | Displays the final application date in the general WordPress format setting or a custom format. | <code>dateformat="<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/">d,j,S,l,D,m,n,F,M,Y,y</a>"]</code> shows the date in a specific format instead of the default WordPress setting | <code>[cx_apply_until]</code> |
+| <code>[cx_company_logo]</code> | Displays the client's logo for the vacancy, taken from the attachment in Carerix whose type has the tag "LogoTag" (its name differs per Carerix app, for example "Logo" or "Bedrijfs-logo"): the vacancy's own logo, or its company's when the vacancy has none.<br> This requires "Company logo" to be switched on under Carerix &rarr; Settings. The logo is copied into your media library, so it is served from your own site.<br> Outputs nothing on an anonymous vacancy, when "Always publish jobs anonymously" is on, or when there is no logo. | <code>size="thumbnail&#124;<b>medium</b>&#124;large&#124;full"</code> any registered WordPress image size<br><code>class=""</code> extra CSS class on the &lt;img&gt;<br><code>alt=""</code> alt text; defaults to the company name<br><code>raw="yes&#124;<b>no</b>"</code> use <code>yes</code> to output only the URL, for placing inside your own &lt;img src=""&gt; | <code>[cx_company_logo size="medium" class="client-logo"]</code><br> <br> &lt;img src="<code>[cx_company_logo raw='yes']</code>" alt="Our client"&gt; |
+| <code>[cx_country]</code> | Displays the country or countries of the vacancy. | <code>separator="<b>,&nbsp;</b>"</code> separate each country by a comma or another character.<br>[Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_country]</code> |
+| <code>[cx_education]</code> | Displays the educational requirements of the vacancy. | <code>separator="<b>,&nbsp;</b>"</code> separate each education by a comma or another character.<br>[Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_education]</code> |
+| <code>[cx_employment]</code> | Displays the contract type of employment, e.g. Temporarily contract. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_employment]</code> |
+| <code>[cx_end_date]</code> | Displays the publication end date. Please consider using <code>[cx_apply_until]</code> if you want to show the date of the final day applicants can apply. | [Common](#common-parameters)<br><code>dateformat=""</code>, see [Common](#common-parameters) | <code>[cx_end_date label="no" raw="no" container="span"]</code> nicely date formatted<br><br><code>[cx_end_date raw="yes"]</code> raw ODBC date |
+| <code>[cx_extra]</code> | Displays an extra/additional field that is activated in joborders or publications in the Carerix system.<br><br>Notes:<br>1) This is an advanced feature. Prepared configuration in the Carerix system is required.<br>2) In the settings of this plugin extra/additional field support must be enabled. | <code>* field="yourcarerixfieldcode"</code> the configured code (ID) of the field to identify it in the Carerix system<br><code>separator="<b>,&nbsp;</b>"</code> separate each item by a comma or another character. Useful for outputing multiple entries like checkboxes<br><code>type="<b>string</b>&#124;date"</code> formats a date field as configured in the general WordPress settings<br><code>dateformat="<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/">d,j,S,l,D,m,n,F,M,Y,y</a>"]</code> shows the date in a specific format instead of the default WordPress setting | <code>[cx_extra field="coffee_preference"]</code><br><br><code>[cx_extra field="coffee_purchase_date" type="date"]</code> |
+| <code>[cx_field]</code> | Displays the field (area of expertise) of the vacancy. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_field]</code> |
+| <code>[cx_function_group]</code> | Function group of the vacancy, for example "ICT professionals." | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_function_group]</code> |
+| <code>[cx_function_position]</code> | The position within the function group to which the vacancy belongs, for example "Network administrator" from the group "ICT professionals". | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_function_position]</code> |
+| <code>[cx_hours_per_week]</code> | Displays the working hours per week. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_hours_per_week]</code> |
+| <code>[cx_industry]</code> | Displays the industry of the vacancy, e.g. <i>Accountancy</i> (as part of the sector <i>Business services</i>). | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_industry]</code> |
+| <code>[cx_job_end_date]</code> | Displays the date of the last working day of the employee. Field in Carerix: Job -> Administration ->  End Date. | [Common](#common-parameters)<br><code>dateformat=""</code>, see [Common](#common-parameters) | <code>[cx_job_end_date label="no" container="span"]</code> nicely date formatted<br><br><code>[cx_job_end_date dateformat="F Y"]</code> date formatted as month and year<br><br><code>[cx_job_end_date raw="yes"]</code> raw ODBC date |
+| <code>[cx_job_group]</code> | Displays the group(s) the vacancy is appointed to. Don't confuse this one with [cx_function_group]. Groups are free to be defined in the Carerix system. A useful group for website purposes is <i>top vacancies</i> to use for a vacancy carousel. | <code>separator="<b>,&nbsp;</b>"</code> separate each group by a comma or another character.<br>[Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_job_group]</code> |
+| <code>[cx_job_start_date]</code> | Displays the date of the first working day of the employee. Field in Carerix: Job -> Administration ->  Start Date. | [Common](#common-parameters)<br><code>dateformat=""</code>, see [Common](#common-parameters) | <code>[cx_job_start_date label="no" container="span"]</code> nicely date formatted<br><br><code>[cx_job_start_date dateformat="F Y"]</code> date formatted as month and year<br><br><code>[cx_job_start_date raw="yes"]</code> raw ODBC date |
+| <code>[cx_job_title]</code> | Displays the job title of the vacancy. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_job_title]</code> |
+| <code>[cx_medium]</code> | Displays medium-code of the Carerix publication of the job post. | <code>type="<b>code</b>"</code> uses the mediumcode, other options reserved for future changes | <code>[cx_medium]</code> |
+| <code>[cx_office_name]</code> | Displays the office name (agency) which is connected to the vacancy. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_office_name]</code> |
+| <code>[cx_organization]</code> | Displays the organization/company name of the vacancy. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_organization]</code> |
+| <code>[cx_procedure]</code> | Displays the hiring procedure of the vacancy, e.g. Recruitment &amp; Selection or Secondment. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_procedure]</code> |
+| <code>[cx_procedure_category]</code> | Displays the category of the hiring procedure of the vacancy, e.g. Temporary work for procedure Secondment. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_procedure_category]</code> |
+| <code>[cx_professional_level]</code> | Displays the required professional level. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_professional_level]</code> |
+| <code>[cx_publication_id]</code> | Displays the Carerix publicaton ID of the current job post. | &ndash; | <code>[cx_publication_id]</code> |
+| <code>[cx_region]</code> | Displays the region or regions of the vacancy. | <code>separator="<b>,&nbsp;</b>"</code> separate each region by a comma or another character.<br>[Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_region]</code> |
+| <code>[cx_required_drivinglicense]</code> | Displays driving license requirement | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_required_drivinglicense]</code> |
+| <code>[cx_required_experience]</code> | Displays the required experience (expressed in time). | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_required_experience]</code> |
+| <code>[cx_salary]</code> | Displays the salary range. In the Carerix system the "publish salary" checkbox must be checked. | <code>show="<b>csu</b>"</code> include these elements, c=currency, s=salary (range), u=(period) unit<br><code>raw="yes&#124;<b>no</b>"</code> render as (un)formatted text | <code>[cx_salary]</code> e.g. € 2000-2500 per month<br><br><code>[cx_salary show="s"]</code> e.g. 2000-2500<br><br><code>[cx_salary show="c" raw="yes"]</code> e.g. EUR |
+| <code>[cx_sector]</code> | Displays the sector of the vacancy, e.g. Health care. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_sector]</code> |
+| <code>[cx_vacancy_code]</code> | Displays either the vacancy reference code or the vacancy ID. The reference code can be manually set in the Carerix system, but defaults to the (autogenerated) vacancy ID aka "vacancy number". | <code>type="<b>code</b>&#124;id"</code> use the reference code or the ID | <code>[cx_vacancy_code]</code> |
+| <code>[cx_vacancy_status]</code> | Displays the vacancy status like Lead, New, Active, Filled, On hold, Filled by others, Cancelled, Returned | <code>type="<b>label</b>&#124;classification"</code> use label or technical classification tag | <code>[cx_vacancy_status]</code><br><code>[cx_vacancy_status type="classification"]</code> |
+| <code>[cx_work_location]</code> | Displays the work location of the vacancy. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_work_location]</code> |
+| <code>[cx_work_postal_code]</code> | Displays the postal code of the work location. It's empty if the job order is set to anonymous in the Carerix system. | [Common](#common-parameters), with defaults <code>heading="no"</code> <code>raw="yes"</code> | <code>[cx_work_postal_code]</code> |
+| <code>[cx_workplace_type]</code> | Displays the workplace type, e.g. <i>Remote</i>, <i>On site</i> or <i>Hybrid</i> | &ndash; | <code>[cx_workplace_type]</code> |
 
+### Recruiter
 
-### Common Parameters
-Many shortcodes accept these standard parameters:
-| Parameters | Description |
-|-----------|-------------|
-| `container="div\|span"` | Wrapper element type |
-| `label="yes\|no"` | Show/hide label | 
-| `heading="h1..h6\|div\|span\|no"` | Heading element type |
-| `content="yes\|no"` | Show/hide content |
-| `class="..."` | Custom CSS classes |
-| `raw="yes\|no"` | Output raw data |
-| `dateformat="d,j,S,l,D,m,n,F,M,Y,y"` | [Dateformatting](https://wordpress.org/documentation/article/customize-date-and-time-format/) |
-| `quotes="double\|single"` | Quote style for attributes |
+The recruiter who owns the vacancy in Carerix.
 
+| Shortcode | Description | Attributes (**bold** = default, * = required) | Example |
+|---|---|---|---|
+| <code>[cx_owner_emailaddressbusiness]</code> | Displays the business emailadress of the owner/recruiter of the vacancy post (i.e., the Carerix publication). | &ndash; | <code>[cx_owner_emailaddressbusiness]</code> |
+| <code>[cx_owner_jobtitle]</code> | Displays the job title of the owner/recruiter of the vacancy post (i.e., the Carerix publication). | &ndash; | <code>[cx_owner_jobtitle]</code> |
+| <code>[cx_owner_mobilenumberbusiness]</code> | Displays the business mobile phone number of the owner/recruiter of the vacancy post (i.e., the Carerix publication). | <code>type="<b>label</b>&#124;link"</code> use <code>link</code> for a cleaned up digits only tel: link-url | <code>&lt;a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]&lt;/a&gt;</code><br> <br> This will display something like: &lt;a href="tel:+31612345678">+31 6123 45 678&lt;/a&gt; |
+| <code>[cx_owner_name]</code> | Displays the "less formal name" of the owner/recruiter of the vacancy post (i.e., the Carerix publication). | <code>type="<b>name</b>&#124;id"</code> use <code>id</code> for the Carerix user ID | <code>[cx_owner_name]</code> |
+| <code>[cx_owner_phonenumberbusiness]</code> | Displays the business phone number of the owner/recruiter of the vacancy post (i.e., the Carerix publication). | <code>type="<b>label</b>&#124;link"</code> use <code>link</code> for a cleaned up digits only tel: link-url | <code>&lt;a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]&lt;/a&gt;</code><br> <br> This will display something like: &lt;a href="tel:+31612345678">+31 6123 45 678&lt;/a&gt; |
+| <code>[cx_owner_photo]</code> | Displays the photo of the owner/recruiter of the vacancy post, taken from their Carerix profile.<br> This requires "Recruiter photo" to be switched on under Carerix &rarr; Settings. The photo is copied into your media library, so it is served from your own site.<br> If the recruiter has no photo in Carerix, this shortcode outputs nothing at all. | <code>size="<b>thumbnail</b>&#124;medium&#124;large&#124;full"</code> any registered WordPress image size<br><code>class=""</code> extra CSS class on the &lt;img&gt;<br><code>alt=""</code> alt text; defaults to the recruiter's name<br><code>raw="yes&#124;<b>no</b>"</code> use <code>yes</code> to output only the URL, for placing inside your own &lt;img src=""&gt; | <code>[cx_owner_photo size="medium" class="recruiter-portrait"]</code><br> <br> &lt;img src="<code>[cx_owner_photo raw='yes']</code>" alt="Your recruiter"&gt; |
+| <code>[cx_owner_promotext]</code> | Displays the promotional text of the owner/recruiter of the vacancy post (i.e., the Carerix publication). | &ndash; | <code>[cx_owner_promotext]</code> |
+| <code>[cx_owner_url]</code> | Displays a personal (social media) URL of the owner/recruiter of the vacancy post (i.e., the Carerix publication).<br> To ensure this works, make sure that in your Carerix system, the URL types (such as <code>UrlLinkedInTag</code>) are assigned in the "Label URL" table. Additionally, all recruiters publishing vacancies to this site should verify that their account profiles in Carerix are up to date with their (social) URLs.<br> If you do not have sufficient privileges to make these changes, ask your Carerix administrator for assistance. | <code>* ref="UrlLinkedInTag&#124;UrlXTag&#124;UrlFacebookTag&#124;UrlYouTubeTag&#124;UrlWebsiteTag&#124;UrlTiktokTag&#124;UrlInstagramTag&#124;UrlXingTag&#124;UrlPinterestTag"</code> option 1 (preferred): choice of URL type<br><code>* ref="code-field"</code> option 2: based on the code-field of the "Label URL" table.<br> <b>Note that if you fill in the code field in your Carerix system, options 1 and 3 will be neglected!</b><br><code>* ref="label-field"</code> option 3: based on the label-field entry in the "Label URL" table. However, this option is discouraged because it may lead to unexpected outcomes when labels are changed. | <code>[cx_owner_url ref="UrlLinkedInTag"]</code> |
 
-For example you can use a shortcode like this:
+### Other
+
+| Shortcode | Description | Attributes (**bold** = default, * = required) | Example |
+|---|---|---|---|
+| <code>[cx_google_for_jobs]</code> | Forcefully generates JobPosting structured data as application/ld+json script. Only use this shortcode if you are <i>completely</i> overriding WordPress single-post templates. This may be the case when using page builders like Elementor or Divi to display the vacancy information pages. | &ndash; | <code>[cx_google_for_jobs]</code> |
+
+### Common parameters
+
+Most vacancy shortcodes take these. Crossed out = still works, but don't use it in new pages.
+
+| Parameter | What it does |
+|---|---|
+| <code>container="<b>div</b>&#124;span"</code> | wrap output in a div or span tag |
+| <del><code>label="<b>yes</b>&#124;no"</code></del> | (deprecated) show heading tag above the content |
+| <code>heading="h1..<b>h4</b>..h6&#124;div&#124;span&#124;no"</code> | use particular heading tag or hide it |
+| <code>content="<b>yes</b>&#124;no"</code> | display the paragraph content |
+| <code>class=""</code> | use specific css class for the heading |
+| <code>raw="yes&#124;<b>no</b>"</code> | set to yes to render only the content |
+| <del><code>quotes="<b>double</b>&#124;single"</code></del> | (deprecated) how to embed the heading tag attributes |
+| <code>dateformat="<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/">d,j,S,l,D,m,n,F,M,Y,y</a>"]</code> | shows the date in a specific format instead of the default WordPress setting |
+
+For example:
 
 ```
-[cx_intro_information container="div" label="yes" heading="h3"
- content="yes" class="contact-info" raw="no" quotes="double"]
+[cx_intro_information container="div" heading="h3" class="contact-info"]
 ```
 
-which will result in:
+gives:
 ```
 <h3 class="cx_h3 contact-info cx2_introduction">Introduction</h3>
 <div class="contact-info cx2_introduction">
@@ -469,24 +481,19 @@ Introduction text...
 ...</div>
 ```
 
-### Deprecated Shortcodes
-The following shortcodes are no longer supported:
-- [cx_rss_for_all]
-- [cx_print_link]
+### Deprecated shortcodes
+
+These no longer work. Remove them from your pages.
+
+- [cx_brief_section]
+- [cx_campaign]
+- [cx_job_alert_subscription_link]
 - [cx_login_form]
+- [cx_print_link]
+- [cx_rss_for_all]
+- [cx_rss_for_category]
 - [cx_social_icons]
 - [cx_vacancy_number]
-- [cx_rss_for_category]
-
-### Other Shortcodes
-Shortcodes for [Application Form](#application-forms)
-\
-Shortcode for the [Job Alert Subscription](#job-alert-subscription)
-\
-Shortcode for the [Newsletter Subscription](#newsletter-subscription)
-\
-Shortcode for [Google for Jobs](#google-for-jobs-shortcode)
-
 
 ## Taxonomies
 
@@ -722,7 +729,7 @@ The vacancy headings (Introduction, Offer, etc.) follow the language of the medi
 
 You can find the feature in **Carerix Dashboard → Carerix → Settings → Additional fields**
 
-In the Carerix system extra/additional fields can be added to Job orders and Publications. Tick **"Enable additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#basic-shortcodes-for-vacancy-template) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
+In the Carerix system extra/additional fields can be added to Job orders and Publications. Tick **"Enable additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
 
 **Use case** A nice use case is a "featured/highlighted" vacancy widget to highlight some vacancies. Therefore in Carerix you need to create an additional field called "featured on website" (type single checkbox) and attach it to the “Publications entity”.
 In Carerix, recruiters can tag preferred publications as “Featured on website”.
