@@ -481,26 +481,40 @@ Requirements in the Carerix system: a newsletter to subscribe to, and an active 
 </details>
 
 #### Form language
-By default a form uses the language of the page it is on. With WPML that is the language of the vacancy or page. Without WPML it is the site language (**Settings → General → Site Language**).
 
-The `form-language` attribute changes this. It works on `[cx_apply_form]`, `[cx_open_application]` and `[cx_newsletter_subscription]`. It does not work on the Job Alert form.
+Add `form-language` to a form shortcode to choose the language the form speaks.
 
-| `form-language` | Result |
+```
+[cx_apply_form form-language="fr"]
+```
+
+**Which forms**
+
+| Form | `form-language` |
 |---|---|
-| left out, or `default` | The language of the page, as above |
-| `wpml` | The language the visitor is browsing in. Without WPML: the site language |
-| a language code, e.g. `nl` or `fr` | That language |
+| `[cx_apply_form]` | Yes |
+| `[cx_open_application]` | Yes |
+| `[cx_newsletter_subscription]` | Yes, also for the confirmation email |
+| `[cx_job_alert_subscription]` | No |
+| The form behind the apply button on a vacancy page | No, always the language of the page |
 
-```
-[cx_apply_form form-language="wpml"]
-[cx_open_application openFormID="3" form-language="fr"]
-```
+**The values**
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+**What changes**
+
+- Labels, hints and error messages of the form.
+- For the newsletter: also the confirmation email. This only applies to people Carerix doesn't know yet. Someone already in Carerix keeps the language on their own record.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+**Languages**
 
 The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts (see [How to change titles/labels?](#how-to-change-titleslabels)).
-
-The language applies to the labels, hints and error messages of the form. Choice lists that come from Carerix, such as gender and country, stay in the language of your Carerix app.
-
-The form behind the apply button on a vacancy page has no attribute. It always uses the default above.
 
 ### Vacancy texts
 
