@@ -51,20 +51,20 @@ Carerix WordPress Plugin
 # Getting started
 ## Introduction
 <a name="1-introduction"></a>
-The Carerix WordPress Plugin converts vacancies from Carerix to WordPress Posts (posts), making use of the power of WordPress.
-Applications for each Vacancy are automatically processed in Carerix.
-This means more flexibility and a big performance boost. The plugin therefore works ideally for responsive websites, and also ensures search engine optimized vacancies on your website.
+The Carerix WordPress Plugin shows your Carerix vacancies on your WordPress website. Recruiters publish a vacancy in Carerix, and the plugin puts it on the site and keeps it up to date. When someone applies on your site, the application arrives in Carerix.
+
+Each vacancy is a normal WordPress post. So it follows the design of your theme, works with other plugins and page builders, and can be found by search engines.
 
 ### Features
-* Show Carerix Vacancies (Publications) as WordPress Posts
-* Create your own (custom) layout for Vacancy posts (with shortcodes and HTML)
-* Create your own (custom) Application Form (select and reorder form fields)
-* Show multiple overviews of Vacancy posts from different sources
-* Job Alert
-* Support for Multilingual websites
-* SEO Optimized
-* Google for Jobs
+* Your own layout for the vacancy page
+* Vacancy overviews with search and filters
+* Your own application forms, also for open applications
+* Job alert and newsletter signup
 * Recruiter photo and company logo from Carerix
+* Google for Jobs
+* Multilingual websites
+* Captcha against spam
+* Tracking of where applicants come from
 * Diagnostic tools
 
 ### Roles & rights
