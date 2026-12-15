@@ -16,6 +16,7 @@ Carerix WordPress Plugin
   - [Sources](#sources)
   - [Medium](#medium)
   - [Extra Mediums](#extra-mediums)
+  - [Layout of the vacancy page](#layout-of-the-vacancy-page)
   - [Application Forms](#application-forms)
   - [Job Alert Subscription](#job-alert-subscription)
   - [Newsletter Subscription](#newsletter-subscription)
@@ -23,6 +24,7 @@ Carerix WordPress Plugin
   - [Recruiter photo](#recruiter-photo)
   - [Company logo](#company-logo)
   - [Taxonomies](#taxonomies)
+  - [Vacancy overview with search and filters](#vacancy-overview-with-search-and-filters)
   - [Featured vacancies](#featured-vacancies)
 - **[Multiple languages](#multiple-languages)**
   - [Multilingual Websites](#multilingual-websites)
@@ -105,14 +107,23 @@ Open the vacancy on your site, click the apply button, fill in the form and send
 The candidate only gets a confirmation email when the email template `web-confirm` is set up, see [Email templates](#email-templates).
 
 ### What's next
-That's the whole round trip. What you can change next:
-* adding or removing fields on the [application form](#application-forms)
-* an open application form, for people who want to apply without a specific vacancy, see [`[cx_open_application]`](#cx_open_application)
-* changing the layout of the vacancy page, in the [source](#sources)
-* a vacancy overview with search and filters, made with a search/filter plugin and the vacancy taxonomies, see [How to search / filter by taxonomy?](#how-to-search--filter-by-taxonomy)
-* a [job alert](#job-alert-subscription) or [newsletter](#newsletter-subscription) signup form
-* vacancies in more languages with WPML, see [Multilingual Websites](#multilingual-websites)
-* more [medium channels](#extra-mediums), for example a second flow of vacancies
+That's the whole round trip. Most websites continue with:
+* **Application form:** [add or remove fields](#application-forms), change the order of fields and sections, or move a field to another section
+* **Open application:** a form for people who want to apply without a specific vacancy, see [`[cx_open_application]`](#cx_open_application)
+* **Vacancy page:** change the layout, in the source or in your theme, see [Layout of the vacancy page](#layout-of-the-vacancy-page)
+* **Recruiter:** show the [name, contact details, social media links](#recruiter) and [photo](#recruiter-photo) on the vacancy page
+* **Vacancy overview:** let visitors search and filter, see [Vacancy overview with search and filters](#vacancy-overview-with-search-and-filters)
+* **Job alert:** add a [signup form](#job-alert-subscription) for new vacancies by email
+* **Google:** turn on [Google for Jobs](#google-for-jobs) and submit the [vacancy sitemap](#can-i-submit-a-sitemap-to-google-search-console) in Google Search Console
+
+More options:
+* [Captcha](#reducing-spam-with-captcha) against spam
+* The [URL (slug)](#vacancy-url-slug) of your vacancies
+* [Form appearance](#settings-of-a-custom-application-form): Classic or Flexbox layout, labels and address format
+* [Additional fields](#featured-vacancies) from Carerix on your vacancies
+* Conversion tracking with the [JavaScript `cx` object](#javascript-cx-object-for-tracking-scripts)
+* Vacancies in more languages with WPML, see [Multilingual Websites](#multilingual-websites)
+* More [medium channels](#extra-mediums), for example for a second flow of vacancies
 
 # Installation and connection
 <a name="installation--configuration"></a>
@@ -250,11 +261,29 @@ A source decides which vacancies come from Carerix and how they look on your sit
 | Choose Medium Channels for fetching Job Publications | The Carerix medium channels to fetch vacancies from, see [Medium](#medium) |
 | Application form to use | The application form for vacancies of this source |
 | Create Job Post Title as | `Title` or `Title - Location` |
-| Job Post Slug structure | How the URL of a vacancy is built |
+| Job Post Slug structure | How the URL of a vacancy is built, see [Vacancy URL (slug)](#vacancy-url-slug) |
 | Publication Excerpt | Short summary for lists and previews |
-| Publication Details Header, Body and Footer | The layout of the vacancy page |
+| Publication Details Header, Body and Footer | The layout of the vacancy page, see [Layout of the vacancy page](#layout-of-the-vacancy-page) |
 
 Use the [shortcodes](#shortcodes-reference) in combination with HTML to create your own template.
+
+### Vacancy URL (slug)
+Choose how the URL of a vacancy is built under **Job Post Slug structure** in the source. Pick a ready-made structure, or choose **Custom Slug Structure** and combine these tags:
+
+| Tag | Value |
+|---|---|
+| `%jobtitle%` | Job title |
+| `%worklocation%` | Work location |
+| `%region%` | Region |
+| `%country%` | Country |
+| `%vacancy_code%` | Vacancy code/number |
+| `%vacancy_id%` | Vacancy ID |
+| `%publication_id%` | Publication ID |
+
+For example, `%jobtitle%-%worklocation%` gives `junior-business-consultant-london`.
+
+* The WordPress permalink structure (**Settings → Permalinks**) must contain `%postname%`.
+* After **Save Changes** the sync also changes the URLs of vacancies that are already on your site. So choose the structure before you share links.
 
 ## Medium
 Under "Choose Medium Channels for fetching Job Publications" you tick the medium channels this source fetches. The list is read live from your Carerix app:
@@ -289,13 +318,31 @@ You can show an extra 'vacancy flow' on the website. For example, a list of ZZP 
 - Use WordPress tags/categories to display vacancies
 
 
+## Layout of the vacancy page
+There are two ways to build the vacancy page. Both use the [shortcodes](#shortcodes-reference).
+
+### In the source
+Go to **Carerix → Sources**, open the source and edit **Publication Details Header**, **Body** and **Footer** with HTML and shortcodes. Your theme shows the result as the text of the post. This is the easiest way, and each source can have its own layout.
+
+The texts are built during the sync. Click **Save Changes** and wait for the sync to finish to see your change.
+
+### In your theme
+Use this when you want full control over the design. Make a template for single posts in your (child) theme, or in a page builder like Elementor or Divi, and place the shortcodes in it. Let the template apply only to posts in the vacancy category, so your news posts keep their own layout.
+
+Changes show right away, without a sync. If your template doesn't show the post content, the layout in the source isn't used. Then also add:
+* [`[cx_apply_form]`](#cx_apply_form), for the application form. The form behind `[cx_apply_button]` needs the post content to show.
+* [`[cx_google_for_jobs]`](#cx_google_for_jobs), if you use Google for Jobs.
+
 ## Application Forms
 
 By default a form named **Default Form** is ready for use. You can edit it, but not delete it. Create a new form if you want a different application form:
 1. Each apply form can also be used for different kinds of publications (see the setting **Application form to use** under [Sources](#sources))
 2. The **Check and synchronize system tables with Carerix** button checks if fields that use values from the Carerix System are available. For example, if it cannot find any values for the Nationality field, that field will be disabled.
 3. Set each field to Visible or Required
-4. You can reorder fields with drag and drop and you can drag & drop whole sections (on the right side)
+4. Change the order with drag and drop, then save the form:
+   * **Fields:** drag a field up or down, or to another section. Fields that belong to another field move along with it.
+   * **Sections:** drag whole sections in the **Section Order** box on the right.
+   * **Start over:** click **Reset Ordering to Plugin Defaults**.
 5. Copy and paste the shortcode of the form to the page where you want to use it as an 'Open Application form', for example:
 ```
 [cx_open_application openformid="2"]
@@ -311,6 +358,8 @@ Note that you must first save the title of the form before you can synchronize. 
 
 These settings are for all forms together, under **Carerix → Application Forms → General Forms Settings**:
 
+* CSS layout: **Classic** or **Flexbox**. Flexbox is the recommended one. With Flexbox you can also set the width of each field in the application form.
+* Form fields labels style: labels outside the fields, or as placeholders inside them.
 * Address format: International / Dutch. For Dutch each field is split into its own form field, while for International the entire address can be inserted in one textarea.
 * Agreement link (No agreement link by default):
     * Insert desired text in the “Agreement Label” and “Agreement Text” fields to display the link.
@@ -576,6 +625,16 @@ add_filter('cxwordpress_clear_taxonomies_delete_term', function (bool $delete, W
 }, 10, 2);
 ```
 
+
+## Vacancy overview with search and filters
+Vacancies are normal WordPress posts. So you can build an overview with the post list of your theme or page builder, and add filters with a search/filter plugin, like Search & Filter or JetSmartFilters.
+
+1. Make a page with a list of posts, and limit it to the vacancy category. Otherwise your news posts show up too.
+2. Add filters on the [taxonomies](#taxonomies), for example `functions`, `region` or `education`. They suit checkboxes and dropdowns.
+3. Need a range, like a salary slider? Filter on a custom field (meta key), for example `minSalary` or `maxSalary`. They are only filled when the salary is public in Carerix.
+4. Fields you added in Carerix yourself can be used too, see [Additional fields](#featured-vacancies).
+
+The text in the list comes from **Publication Excerpt** in the [source](#source-settings).
 
 ## Featured vacancies
 
@@ -2418,7 +2477,7 @@ Yes, absolutely:
 Also see [Applicant Source Tracking](#applicant-source-tracking) for tracking candidates in Carerix throughout their application process.
 
 ### How to search / filter by taxonomy?
-Vacancies have taxonomies like Country, Region, Function and Education, see [Taxonomies](#taxonomies). Use them in the search and filter widgets of other plugins.
+Vacancies have taxonomies like Country, Region, Function and Education, see [Taxonomies](#taxonomies). Use them in the search and filter widgets of other plugins, see [Vacancy overview with search and filters](#vacancy-overview-with-search-and-filters).
 
 <!-- 
 ### 🔴 CHECKEN: Can I use a search radius from a postal code area?
