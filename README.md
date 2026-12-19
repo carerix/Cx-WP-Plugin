@@ -1961,18 +1961,20 @@ In the Carerix system the "publish salary" checkbox must be checked.
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `show` | letters, see what it does | `csu` | Include these elements, c=currency, s=salary (range), u=(period) unit |
+| `show` | letters, see what it does | `cs` | Include these elements, c=currency, s=salary (range), u=(period) unit |
 | `raw` | `yes`, `no` | `no` | Render as (un)formatted text |
 
 **Example**
 
 ```
 [cx_salary]
+[cx_salary show="csu"]
 [cx_salary show="s"]
 [cx_salary show="c" raw="yes"]
 ```
 
-`[cx_salary]`: e.g. € 2000-2500 per month  
+`[cx_salary]`: e.g. € 2000-2500  
+`[cx_salary show="csu"]`: e.g. € 2000-2500 per month  
 `[cx_salary show="s"]`: e.g. 2000-2500  
 `[cx_salary show="c" raw="yes"]`: e.g. EUR
 
