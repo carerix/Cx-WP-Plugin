@@ -790,7 +790,7 @@ https://yoursite.com/pubid/123?cx_applysource=Google&cx_applytags=jobboard.nl,re
 ### Set the source with JavaScript
 Go to **WP Admin → Carerix → Settings → Conversion tracking**. You can copy the code examples from that page. `cx` is loaded at the bottom of the page, so use it after the page has loaded. All its functions: [JavaScript `cx` object](#javascript-cx-object-for-tracking-scripts).
 
-- `cx.setApplySource("linkedin")` and `cx.setApplyTags("paid,regionA")` set the source and the tags. An empty value is ignored.
+- `cx.setApplySource("linkedin")` and `cx.setApplyTags("paid,regionA")` set the source and the tags. An empty value keeps what is stored, except a Google Analytics Client ID: that one is removed.
 - `cx.getGaClientIDWithTimestamp()` gives the visitor's own Google Analytics Client ID. It is empty when the visitor refused analytics cookies.
 
 To store the Client ID in the match, put this in "Trackingcode vacancy apply page":
@@ -803,7 +803,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 ```
-It replaces a source that came from a link.
+It replaces a source that came from a link. If the visitor refused analytics cookies, a Client ID stored earlier is removed, and a source from a link stays.
 
 ### Match Details in Carerix
 
