@@ -858,45 +858,16 @@ Forms for applying and signing up. Put them in any page or post.
 Click a shortcode to see its options and an example.
 
 <details>
-<summary><a name="cx_open_application"></a><code>[cx_open_application]</code> &nbsp; Application form for an open application.</summary>
+<summary><a name="cx_apply_button"></a><code>[cx_apply_button]</code> &nbsp; Apply button which links to the application form on a separate URL.</summary>
 
-Displays the application form for an open application. In *Dashboard->Carerix->Application Forms* you can find the form ID.
-
-**Requirements**
-
-For this functionality to work, in the Carerix system, a published job marked as an "open application" must be present.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `openformid` | `x` | required | Replace x by the application form ID |
-| `openpubid` | `y` | – | Optionally force to use a different Carerix publication-ID |
-| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
+Displays the apply button which links to the application form on a separate URL. Typically, this shortcode is used under the vacancy information.  
+To display the application form and avoid a separate application form page, use `[cx_apply_form]` instead.
 
 **Example**
 
 ```
-[cx_open_application openformid="1"]
-[cx_open_application openformid="1" form-language="fr"]
+[cx_apply_button]
 ```
-
-**Form language**
-
-Add `form-language` to choose the language the form speaks.
-
-| You write | The form speaks |
-|---|---|
-| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
-| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
-| a language code, like `nl` or `fr` | That language, always. |
-
-What changes:
-
-- Labels, hints and error messages of the form.
-- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
-
-The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
 
 </details>
 
@@ -909,7 +880,7 @@ Displays the application form for the current vacancy post. Typically use this t
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
+| `form-language` | `default`, `wpml`, `nl`, `fr` | `default` | The language of the form, see **Form language** below. Any other language code works too. |
 
 **Example**
 
@@ -943,24 +914,22 @@ The form behind the apply button on a vacancy page has no `form-language`. It al
 </details>
 
 <details>
-<summary><a name="cx_apply_button"></a><code>[cx_apply_button]</code> &nbsp; Apply button which links to the application form on a separate URL.</summary>
-
-Displays the apply button which links to the application form on a separate URL. Typically, this shortcode is used under the vacancy information.  
-To display the application form and avoid a separate application form page, use `[cx_apply_form]` instead.
-
-**Example**
-
-```
-[cx_apply_button]
-```
-
-</details>
-
-<details>
 <summary><a name="cx_job_alert_subscription"></a><code>[cx_job_alert_subscription]</code> &nbsp; Job alert signup form.</summary>
 
 Displays the job alert signup form.  
 After filling in, the subscriber will first receive an email (sent from the Carerix system) with a mandatory confirmation link before the subscription becomes active.
+
+How often each `frequency` value sends the job alert:
+
+| Value | Meaning |
+|---|---|
+| `daily` | Every day |
+| `bidaily` | Every 2 days (Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday...) |
+| `tridaily` | Every 3 days (Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday...) |
+| `twiceweekly` | Twice a week (Sunday, Wednesday, Sunday...) |
+| `weekly` | Once a week (Sunday, Sunday...) |
+| `biweekly` | Every 2 weeks (Every Sunday every other week) |
+| `monthly` | Once a month (Every first day of the month) |
 
 **Requirements**
 
@@ -970,21 +939,11 @@ Requires an active email template with code `web-subscribe` in the Carerix syste
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `confirmation_message` | `abc` | – | Replace abc by a suitable UI message which appears after a successful signup |
-| `confirmation_url` | `abc` | – | Optionally redirect to a specific (relative) URL after a successful signup |
+| `confirmation_message` | any text | – | A suitable UI message which appears after a successful signup |
+| `confirmation_url` | any text | – | Optionally redirect to a specific (relative) URL after a successful signup |
 | `frequency` | `daily`, `bidaily`, `tridaily`, `twiceweekly`, `weekly`, `biweekly`, `monthly` | `daily` | Optionally specify a different default time schedule for the subscriber |
-
-How often each `frequency` value sends the job alert:
-
-| Value | How often | Days |
-|---|---|---|
-| `daily` | Every day | – |
-| `bidaily` | Every 2 days | Sunday, Tuesday, Thursday, Saturday, Monday, Wednesday, Friday, Sunday... |
-| `tridaily` | Every 3 days | Sunday, Wednesday, Saturday, Tuesday, Friday, Monday, Thursday, Sunday... |
-| `twiceweekly` | Twice a week | Sunday, Wednesday, Sunday... |
-| `weekly` | Once a week | Sunday, Sunday... |
-| `biweekly` | Every 2 weeks | Every Sunday every other week |
-| `monthly` | Once a month | Every first day of the month |
+| `layout` | any text | – | The order and width of the form fields, like `email:1/1;firstname:1/2,lastname:1/2;functions:1/2,regions:1/2;`. A row ends with `;`, fields in a row are split by `,`. A width is 1/1, 1/2, 1/3 or 2/3; without one, 2 or 3 fields share the row and more than 3 each take the full width. It must hold `email`, `lastname` and `functions`. The widths need the Flexbox layout (*Carerix → Application Forms → General Forms Settings → CSS layout*); the order also works without it. |
+| `groupid` | any text | – | Advanced: the ID of a job alert group in Carerix (an item in the Group candidate table). Use it when you have more than one, for example one per language. The plugin sends it along as `nid`. It only works when your `web-subscribe` template puts `nid` in the confirm link, with `<cx:parameter name="nid" value="$activity.toEmployee.transient.nid"/>`. Without `groupid`, Carerix picks the group by its frequency tag. |
 
 **Example**
 
@@ -1014,7 +973,7 @@ Requirements in the Carerix system: a newsletter to subscribe to, and an active 
 | Option | Values | Default | What it does |
 |---|---|---|---|
 | `newsletterID` | `x` | required | Set x to the corresponding newsletter ID listed in the Carerix system. |
-| `form-language` | `default`, `wpml`, a language code | `default` | The language of the form, see **Form language** below. |
+| `form-language` | `default`, `wpml`, `nl`, `fr` | `default` | The language of the form, see **Form language** below. Any other language code works too. |
 
 **Example**
 
@@ -1043,6 +1002,49 @@ The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code s
 
 </details>
 
+<details>
+<summary><a name="cx_open_application"></a><code>[cx_open_application]</code> &nbsp; Application form for an open application.</summary>
+
+Displays the application form for an open application. In *Dashboard->Carerix->Application Forms* you can find the form ID.
+
+**Requirements**
+
+For this functionality to work, in the Carerix system, a published job marked as an "open application" must be present.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `openformid` | `x` | required | Replace x with the application form ID |
+| `openpubid` | `y` | – | Optionally force to use a different Carerix publication-ID |
+| `form-language` | `default`, `wpml`, `nl`, `fr` | `default` | The language of the form, see **Form language** below. Any other language code works too. |
+
+**Example**
+
+```
+[cx_open_application openformid="1"]
+[cx_open_application openformid="1" form-language="fr"]
+```
+
+**Form language**
+
+Add `form-language` to choose the language the form speaks.
+
+| You write | The form speaks |
+|---|---|
+| nothing, or `default` | The language of the page. With WPML: the language of that vacancy or page. Without WPML: the site language (**Settings → General → Site Language**). |
+| `wpml` | The language the visitor is browsing in. Without WPML: the site language. |
+| a language code, like `nl` or `fr` | That language, always. |
+
+What changes:
+
+- Labels, hints and error messages of the form.
+- Not the choice lists that come from Carerix, like gender and country. Those stay in the language of your Carerix app.
+
+The plugin has texts for `en`, `nl`, `de`, `fr`, `es` and `pl`. Any other code shows English, unless you add your own texts for that language in your child theme.
+
+</details>
+
 ### Vacancy texts
 
 The text sections of the vacancy, as written in Carerix.
@@ -1050,9 +1052,9 @@ The text sections of the vacancy, as written in Carerix.
 Click a shortcode to see its options and an example.
 
 <details>
-<summary><a name="cx_intro_information"></a><code>[cx_intro_information]</code> &nbsp; Vacancy introduction information.</summary>
+<summary><a name="cx_application_contact_information"></a><code>[cx_application_contact_information]</code> &nbsp; Person at the client who serves as the first point of contact.</summary>
 
-Displays the vacancy introduction information.  
+Displays the person at the client who serves as the first point of contact.  
 This is part of the vacancy publication text.
 
 **Options**
@@ -1062,102 +1064,16 @@ This is part of the vacancy publication text.
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
-[cx_intro_information heading="no"]
+[cx_application_contact_information heading="h2"]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><a name="cx_vacancy_information"></a><code>[cx_vacancy_information]</code> &nbsp; Description of the position.</summary>
-
-Displays the description of the position.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_vacancy_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><a name="cx_requirements_information"></a><code>[cx_requirements_information]</code> &nbsp; Description of the requirements for the position.</summary>
-
-Displays the description of the requirements for the position.  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_requirements_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
-</details>
-
-<details>
-<summary><a name="cx_offer_information"></a><code>[cx_offer_information]</code> &nbsp; What the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).</summary>
-
-Displays what the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).  
-This is part of the vacancy publication text.
-
-**Options**
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
-| `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
-
-**Example**
-
-```
-[cx_offer_information]
-```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1174,18 +1090,16 @@ This is part of the vacancy publication text.
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_company_information heading="h2"]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1202,8 +1116,10 @@ This is part of the vacancy publication text.
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1211,16 +1127,12 @@ This is part of the vacancy publication text.
 [cx_function_contact_information]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
-<summary><a name="cx_application_contact_information"></a><code>[cx_application_contact_information]</code> &nbsp; Person at the client who serves as the first point of contact.</summary>
+<summary><a name="cx_intro_information"></a><code>[cx_intro_information]</code> &nbsp; Vacancy introduction information.</summary>
 
-Displays the person at the client who serves as the first point of contact.  
+Displays the vacancy introduction information.  
 This is part of the vacancy publication text.
 
 **Options**
@@ -1230,18 +1142,94 @@ This is part of the vacancy publication text.
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
-[cx_application_contact_information heading="h2"]
+[cx_intro_information heading="no"]
 ```
 
-**Notes**
+</details>
 
-`label` and `quotes` still work, but are old. Don't use them in new pages.
+<details>
+<summary><a name="cx_offer_information"></a><code>[cx_offer_information]</code> &nbsp; What the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).</summary>
+
+Displays what the client or intermediary offers the applicant (e.g. salary, bonus, training opportunities).  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
+
+**Example**
+
+```
+[cx_offer_information]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_requirements_information"></a><code>[cx_requirements_information]</code> &nbsp; Description of the requirements for the position.</summary>
+
+Displays the description of the requirements for the position.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
+
+**Example**
+
+```
+[cx_requirements_information]
+```
+
+</details>
+
+<details>
+<summary><a name="cx_vacancy_information"></a><code>[cx_vacancy_information]</code> &nbsp; Description of the position.</summary>
+
+Displays the description of the position.  
+This is part of the vacancy publication text.
+
+**Options**
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
+| `content` | `yes`, `no` | `yes` | Display the paragraph content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
+
+**Example**
+
+```
+[cx_vacancy_information]
+```
 
 </details>
 
@@ -1311,19 +1299,17 @@ Displays the country or countries of the vacancy.
 | `separator` | any text | `, ` | Separate each country by a comma or another character. |
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_country]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1339,9 +1325,11 @@ Displays the educational requirements of the vacancy.
 | `separator` | any text | `, ` | Separate each education by a comma or another character. |
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1349,16 +1337,12 @@ Displays the educational requirements of the vacancy.
 [cx_education]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
-<summary><a name="cx_employment"></a><code>[cx_employment]</code> &nbsp; Contract type of employment, e.g. Temporarily contract.</summary>
+<summary><a name="cx_employment"></a><code>[cx_employment]</code> &nbsp; Contract type of employment, e.g. Temporary contract.</summary>
 
-Displays the contract type of employment, e.g. Temporarily contract.
+Displays the contract type of employment, e.g. Temporary contract.
 
 **Options**
 
@@ -1366,19 +1350,17 @@ Displays the contract type of employment, e.g. Temporarily contract.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_employment]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1394,9 +1376,11 @@ Displays the publication end date. Please consider using `[cx_apply_until]` if y
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
 | `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1408,16 +1392,12 @@ Displays the publication end date. Please consider using `[cx_apply_until]` if y
 `[cx_end_date label="no" raw="no" container="span"]`: nicely date formatted  
 `[cx_end_date raw="yes"]`: raw ODBC date
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
-<summary><a name="cx_extra"></a><code>[cx_extra]</code> &nbsp; Extra/additional field that is activated in joborders or publications in the Carerix system.</summary>
+<summary><a name="cx_extra"></a><code>[cx_extra]</code> &nbsp; Extra/additional field that is activated in jobs or publications in the Carerix system.</summary>
 
-Displays an extra/additional field that is activated in joborders or publications in the Carerix system.
+Displays an extra/additional field that is activated in jobs or publications in the Carerix system.
 
 **Requirements**
 
@@ -1428,7 +1408,7 @@ This is an advanced feature. Prepared configuration in the Carerix system is req
 | Option | Values | Default | What it does |
 |---|---|---|---|
 | `field` | `yourcarerixfieldcode` | required | The configured code (ID) of the field to identify it in the Carerix system |
-| `separator` | any text | `, ` | Separate each item by a comma or another character. Useful for outputing multiple entries like checkboxes |
+| `separator` | any text | `, ` | Separate each item by a comma or another character. Useful for outputting multiple entries like checkboxes |
 | `type` | `string`, `date` | `string` | Formats a date field as configured in the general WordPress settings |
 | `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
 
@@ -1452,19 +1432,17 @@ Displays the field (area of expertise) of the vacancy.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_field]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1479,19 +1457,17 @@ Function group of the vacancy, for example "ICT professionals."
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_function_group]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1506,19 +1482,17 @@ The position within the function group to which the vacancy belongs, for example
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_function_position]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1533,19 +1507,17 @@ Displays the working hours per week.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_hours_per_week]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1560,9 +1532,11 @@ Displays the industry of the vacancy, e.g. *Accountancy* (as part of the sector 
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1570,16 +1544,12 @@ Displays the industry of the vacancy, e.g. *Accountancy* (as part of the sector 
 [cx_industry]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
 <summary><a name="cx_job_end_date"></a><code>[cx_job_end_date]</code> &nbsp; Date of the last working day of the employee.</summary>
 
-Displays the date of the last working day of the employee. Field in Carerix: Job -> Administration ->  End Date.
+Displays the date of the last working day of the employee. Field in Carerix: Job -> Administration -> End Date.
 
 **Options**
 
@@ -1588,9 +1558,11 @@ Displays the date of the last working day of the employee. Field in Carerix: Job
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
 | `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1604,16 +1576,12 @@ Displays the date of the last working day of the employee. Field in Carerix: Job
 `[cx_job_end_date dateformat="F Y"]`: date formatted as month and year  
 `[cx_job_end_date raw="yes"]`: raw ODBC date
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
-<summary><a name="cx_job_group"></a><code>[cx_job_group]</code> &nbsp; Group(s) the vacancy is appointed to.</summary>
+<summary><a name="cx_job_group"></a><code>[cx_job_group]</code> &nbsp; Group(s) the vacancy is assigned to.</summary>
 
-Displays the group(s) the vacancy is appointed to. Don't confuse this one with [cx_function_group]. Groups are free to be defined in the Carerix system. A useful group for website purposes is *top vacancies* to use for a vacancy carousel.
+Displays the group(s) the vacancy is assigned to. Don't confuse this one with [cx_function_group]. Groups are free to be defined in the Carerix system. A useful group for website purposes is *top vacancies* to use for a vacancy carousel.
 
 **Options**
 
@@ -1622,9 +1590,11 @@ Displays the group(s) the vacancy is appointed to. Don't confuse this one with [
 | `separator` | any text | `, ` | Separate each group by a comma or another character. |
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1632,16 +1602,12 @@ Displays the group(s) the vacancy is appointed to. Don't confuse this one with [
 [cx_job_group]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
 <summary><a name="cx_job_start_date"></a><code>[cx_job_start_date]</code> &nbsp; Date of the first working day of the employee.</summary>
 
-Displays the date of the first working day of the employee. Field in Carerix: Job -> Administration ->  Start Date.
+Displays the date of the first working day of the employee. Field in Carerix: Job -> Administration -> Start Date.
 
 **Options**
 
@@ -1650,9 +1616,11 @@ Displays the date of the first working day of the employee. Field in Carerix: Jo
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `h4` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
 | `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `no` | Set to yes to render only the content |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `no` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
 | `dateformat` | `d,j,S,l,D,m,n,F,M,Y,y` ([formats](https://wordpress.org/documentation/article/customize-date-and-time-format/)) | – | Shows the date in a specific format instead of the default WordPress setting |
+| ~~`label`~~ | `yes`, `no` | `yes` | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1665,10 +1633,6 @@ Displays the date of the first working day of the employee. Field in Carerix: Jo
 `[cx_job_start_date label="no" container="span"]`: nicely date formatted  
 `[cx_job_start_date dateformat="F Y"]`: date formatted as month and year  
 `[cx_job_start_date raw="yes"]`: raw ODBC date
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1683,9 +1647,11 @@ Displays the job title of the vacancy.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1693,22 +1659,18 @@ Displays the job title of the vacancy.
 [cx_job_title]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
-<summary><a name="cx_medium"></a><code>[cx_medium]</code> &nbsp; Medium-code of the Carerix publication of the job post.</summary>
+<summary><a name="cx_medium"></a><code>[cx_medium]</code> &nbsp; Medium code of the Carerix publication of the vacancy post.</summary>
 
-Displays medium-code of the Carerix publication of the job post.
+Displays medium code of the Carerix publication of the vacancy post.
 
 **Options**
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `type` | letters, see what it does | `code` | Uses the mediumcode, other options reserved for future changes |
+| `type` | `code` | `code` | Uses the medium code, other options reserved for future changes |
 
 **Example**
 
@@ -1729,19 +1691,17 @@ Displays the office name (agency) which is connected to the vacancy.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_office_name]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1756,19 +1716,17 @@ Displays the organization/company name of the vacancy.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_organization]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1783,19 +1741,17 @@ Displays the hiring procedure of the vacancy, e.g. Recruitment &amp; Selection o
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_procedure]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1810,19 +1766,17 @@ Displays the category of the hiring procedure of the vacancy, e.g. Temporary wor
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_procedure_category]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1837,9 +1791,11 @@ Displays the required professional level.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1847,16 +1803,12 @@ Displays the required professional level.
 [cx_professional_level]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
-<summary><a name="cx_publication_id"></a><code>[cx_publication_id]</code> &nbsp; Carerix publication ID of the current job post.</summary>
+<summary><a name="cx_publication_id"></a><code>[cx_publication_id]</code> &nbsp; Carerix publication ID of the current vacancy post.</summary>
 
-Displays the Carerix publication ID of the current job post.
+Displays the Carerix publication ID of the current vacancy post.
 
 **Example**
 
@@ -1878,9 +1830,11 @@ Displays the region or regions of the vacancy.
 | `separator` | any text | `, ` | Separate each region by a comma or another character. |
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -1888,16 +1842,12 @@ Displays the region or regions of the vacancy.
 [cx_region]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
 <summary><a name="cx_required_drivinglicense"></a><code>[cx_required_drivinglicense]</code> &nbsp; Driving license requirement</summary>
 
-Displays driving license requirement
+Displays the driving license requirement.
 
 **Options**
 
@@ -1905,19 +1855,17 @@ Displays driving license requirement
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_required_drivinglicense]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1932,19 +1880,17 @@ Displays the required experience (expressed in time).
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_required_experience]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -1961,7 +1907,7 @@ In the Carerix system the "publish salary" checkbox must be checked.
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `show` | letters, see what it does | `cs` | Include these elements, c=currency, s=salary (range), u=(period) unit |
+| `show` | `c`, `s`, `u`, `cs`, `csu` | `cs` | Include these elements, c=currency, s=salary (range), u=(period) unit |
 | `raw` | `yes`, `no` | `no` | Render as (un)formatted text |
 
 **Example**
@@ -1991,19 +1937,17 @@ Displays the sector of the vacancy, e.g. Health care.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_sector]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -2057,9 +2001,11 @@ Displays the work location of the vacancy.
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
@@ -2067,16 +2013,12 @@ Displays the work location of the vacancy.
 [cx_work_location]
 ```
 
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
-
 </details>
 
 <details>
 <summary><a name="cx_work_postal_code"></a><code>[cx_work_postal_code]</code> &nbsp; Postal code of the work location.</summary>
 
-Displays the postal code of the work location. It's empty if the job order is set to anonymous in the Carerix system.
+Displays the postal code of the work location. It's empty if the job is set to anonymous in the Carerix system.
 
 **Options**
 
@@ -2084,19 +2026,17 @@ Displays the postal code of the work location. It's empty if the job order is se
 |---|---|---|---|
 | `heading` | `h1` to `h6`, `div`, `span`, `no` | `no` | Use particular heading tag or hide it |
 | `content` | `yes`, `no` | `yes` | Display the paragraph content |
-| `container` | `div`, `span` | – | Wrap output in a div or span tag |
-| `class` | any text | – | Use specific css class for the heading |
-| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content |
+| `container` | `div`, `span` | `div` | Wrap output in a div or span tag |
+| `class` | any text | – | Use specific css class for the heading and the content |
+| `raw` | `yes`, `no` | `yes` | Set to yes to render only the content. The heading still shows, unless you add `heading="no"` |
+| ~~`label`~~ | `yes`, `no` | – | (deprecated) show heading tag above the content |
+| ~~`quotes`~~ | `double`, `single` | `double` | (deprecated) how to embed the heading tag attributes |
 
 **Example**
 
 ```
 [cx_work_postal_code]
 ```
-
-**Notes**
-
-`label` and `quotes` still work, but are old. Don't use them in new pages.
 
 </details>
 
@@ -2115,7 +2055,7 @@ Displays the workplace type, e.g. *Remote*, *On site* or *Hybrid*
 
 ### Recruiter
 
-The recruiter who owns the vacancy in Carerix.
+The recruiter who owns the publication in Carerix.
 
 Click a shortcode to see its options and an example.
 
@@ -2154,13 +2094,15 @@ Displays the business mobile phone number of the owner/recruiter of the vacancy 
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `type` | `label`, `link` | `label` | Use `link` for a cleaned up digits only tel: link-url |
+| `type` | `label`, `link` | `label` | Use `link` for a cleaned-up, digits-only tel: link URL |
 
 **Example**
 
 ```
-<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
+<a href="[cx_owner_mobilenumberbusiness type='link']">[cx_owner_mobilenumberbusiness]</a>
 ```
+
+`<a href="[cx_owner_mobilenumberbusiness type='link']">[cx_owner_mobilenumberbusiness]</a>`: This will display something like: &lt;a href="tel:+31612345678"&gt;+31 6123 45 678&lt;/a&gt;
 
 </details>
 
@@ -2192,13 +2134,15 @@ Displays the business phone number of the owner/recruiter of the vacancy post (i
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `type` | `label`, `link` | `label` | Use `link` for a cleaned up digits only tel: link-url |
+| `type` | `label`, `link` | `label` | Use `link` for a cleaned-up, digits-only tel: link URL |
 
 **Example**
 
 ```
 <a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>
 ```
+
+`<a href="[cx_owner_phonenumberbusiness type='link']">[cx_owner_phonenumberbusiness]</a>`: This will display something like: &lt;a href="tel:+31612345678"&gt;+31 6123 45 678&lt;/a&gt;
 
 </details>
 
@@ -2256,7 +2200,7 @@ If you do not have sufficient privileges to make these changes, ask your Carerix
 | Option | Values | Default | What it does |
 |---|---|---|---|
 | `ref` | `UrlLinkedInTag`, `UrlXTag`, `UrlFacebookTag`, `UrlYouTubeTag`, `UrlWebsiteTag`, `UrlTiktokTag`, `UrlInstagramTag`, `UrlXingTag`, `UrlPinterestTag` | required | Option 1 (preferred): choice of URL type |
-| `ref` | `code-field` | required | Option 2: based on the code-field of the "Label URL" table. **Note that if you fill in the code field in your Carerix system, options 1 and 3 will be neglected!** |
+| `ref` | `code-field` | required | Option 2: based on the code-field of the "Label URL" table. **Note that if you fill in the code field in your Carerix system, options 1 and 3 are ignored!** |
 | `ref` | `label-field` | required | Option 3: based on the label-field entry in the "Label URL" table. However, this option is discouraged because it may lead to unexpected outcomes when labels are changed. |
 
 **Example**
