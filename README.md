@@ -149,7 +149,7 @@ More options:
 * When the upload is completed, click on the **Activate Plugin** link
 * Go to the **Settings** → **Permalinks** panel and choose any structure except **Plain**.
 * Do NOT put your site URL in the permalinks field. You must use one of the structure tags, or a combination of tags only.
-    * Make sure you don't cache the Vacancy Posts with caching plugins like W3 Total Cache, Comet Cache, WP Rocket.
+    * Most caching plugins clear a vacancy page by themselves after each sync. If yours keeps showing old vacancy content, exclude the vacancy posts from caching, or try a different caching plugin.
 * Check your Administration Panels or WordPress blog to see if the Plugin is working.
 * Then [connect the plugin to Carerix](#authorisation-of-the-plugin-for-the-specified-carerix-application).
 
