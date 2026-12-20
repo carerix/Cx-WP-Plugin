@@ -399,6 +399,38 @@ Still getting spam with the internal engine? Switch to Google reCAPTCHA v3. It s
 > When Google can't be reached or the keys are wrong, the form shows an error and nothing is sent. The reason is in the plugin log when logging is on, see [How to enable logging](#how-to-enable-logging-and-where-is-the-logfile).
 
 
+### Extension fields: additional fields for the application form
+A web builder can add extension fields to the application form in the theme's code. The answers go straight to the candidate or the match in Carerix.
+
+```php
+add_filter( 'cxwordpress/v1/applicationform/extension_fields', function ( array $fields ): array {
+    $fields['region'] = [
+        'type'     => 'select',
+        'label'    => [ 'nl' => 'In welke regio wil je werken?', 'en' => 'Which region do you want to work in?' ],
+        'options'  => 'carerix',
+        'required' => true,
+        'after'    => 'lastName',
+        'targets'  => [ [ 'to' => 'candidate', 'field' => 'attribute:regio' ] ],
+    ];
+    return $fields;
+} );
+```
+
+| Key | What it does |
+|---|---|
+| `type` | `text`, `email`, `number`, `tel`, `textarea`, `date`, `select`, `radio`, `checkbox` or `checkboxes` (tick any number). |
+| `label` | One text, or a text per language: `[ 'nl' => .., 'en' => .. ]`. |
+| `options` | For `select`, `radio` and `checkboxes`: your own list `[ value => label ]`, or `'carerix'` for the values of the Carerix list the answer goes to. |
+| `required` | `true` or `false` (default). |
+| `forms` | `'vacancy'`, `'open'` or `'both'` (default). |
+| `after` / `section` | Right after a standard field (`lastName`, `cv`, ...), or at the end of a section. Default: the end of the form. |
+| `targets` | Where the answer goes: `'to' => 'candidate'` or `'match'`, and `'field'` = a field, or `attribute:<Code>` for an additional field in Carerix. `'write'`: `set` (default), `set_if_empty`, or `prepend_line` for the notes. |
+
+**Notes**
+The answers are written after Carerix has accepted the application. When Carerix is busy, the plugin tries again later; after a day the answer goes to the notes instead.
+The extension fields are listed, read only, under **Carerix → Application Forms**, when you edit a form.
+A field with a mistake is skipped and written to the plugin log. The form keeps working.
+
 ## Job Alert Subscription
 In WordPress you can show a form for job alerts (vacancy subscription). When candidates sign up they will receive emails in the future containing vacancies that fit their selected criteria: daily by default, or as set with `frequency`.
 
@@ -638,9 +670,9 @@ The text in the list comes from **Publication Excerpt** in the [source](#source-
 
 ## Featured vacancies
 
-You can find the feature in **WordPress Dashboard → Carerix → Settings → Additional fields**
+You can find the feature in **WordPress Dashboard → Carerix → Settings → Extra vacancy fields**
 
-In the Carerix system extra/additional fields can be added to Jobs and Publications. Tick **"Enable Additional Carerix fields support"** on the **Additional fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
+In the Carerix system extra/additional fields can be added to Jobs and Publications. Tick **"Enable extra vacancy fields"** on the **Extra vacancy fields** tab and save. The information from these custom fields can then be displayed in your vacancies with the [`[cx_extra]`](#vacancy-details) shortcode. You can also use it as options in a "vacancy-listing search & filter" widget.
 
 **Use case:** a "featured/highlighted" vacancy widget to highlight some vacancies. For this, create in Carerix an additional field called "featured on website" (type single checkbox) and attach it to the “Publications entity”.
 In Carerix, recruiters can tag preferred publications as “Featured on website”.
