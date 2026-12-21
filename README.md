@@ -402,6 +402,8 @@ Still getting spam with the internal engine? Switch to Google reCAPTCHA v3. It s
 ### Extension fields: additional fields for the application form
 A web builder can add extension fields to the application form in the theme's code. The answers go straight to the candidate or the match in Carerix.
 
+**Beta**: tested and ready to use, but details may still change in a later release. Changes are always in the changelog.
+
 ```php
 add_filter( 'cxwordpress/v1/applicationform/extension_fields', function ( array $fields ): array {
     $fields['region'] = [
@@ -430,6 +432,14 @@ add_filter( 'cxwordpress/v1/applicationform/extension_fields', function ( array 
 The answers are written after Carerix has accepted the application. When Carerix is busy, the plugin tries again later; after a day the answer goes to the notes instead.
 The extension fields are listed, read only, under **Carerix → Application Forms**, when you edit a form.
 A field with a mistake is skipped and written to the plugin log. The form keeps working.
+
+**One answer to both the candidate and the match**
+Use `'to' => [ 'candidate', 'match' ]`. The additional field needs the same Code on both in Carerix.
+- A text field works right away.
+- For a list, use the names of the values in your `options`, such as `'Yes' => 'Yes, I do'`, not their ids. Use the name in the default language of your Carerix. When the candidate and the match each have their own list, the ids are different.
+- `'options' => 'carerix'` works for one of the two only. Need both? Make two extension fields.
+
+Give every additional field of the candidate its own Code, and do the same for the match. When a Code is used twice, only the last field is used, and the plugin log says so.
 
 ## Job Alert Subscription
 In WordPress you can show a form for job alerts (vacancy subscription). When candidates sign up they will receive emails in the future containing vacancies that fit their selected criteria: daily by default, or as set with `frequency`.
