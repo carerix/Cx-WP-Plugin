@@ -426,6 +426,7 @@ add_filter( 'cxwordpress/v1/applicationform/extension_fields', function ( array 
 | `required` | `true` or `false` (default). |
 | `forms` | `'vacancy'`, `'open'` or `'both'` (default). |
 | `after` / `section` | Right after a standard field (`lastName`, `cv`, ...), or at the end of a section. Default: the end of the form. |
+| `width` | With the **Flexbox** layout: `full` (1/1, default), `half` (1/2), `third` (1/3) or `twothird` (2/3). Fields that fit together share a row; in a narrow form they get wider by themselves. With the **Classic** layout it does nothing: every field has its own row. |
 | `targets` | Where the answer goes: `'to' => 'candidate'` or `'match'`, and `'field'` = a field, or `attribute:<Code>` for an additional field in Carerix. `'write'`: `set` (default), `set_if_empty`, or `prepend_line` for the notes. |
 
 **Notes**
